@@ -1,314 +1,214 @@
-# 🌐 Arkalon Network
+# Arkalon Network
 
-The central hub and identity platform for the **Arkalon application ecosystem**, connecting live-service games, simulations, and competitive experiences under a unified account system.
+The central hub of the Arkalon ecosystem, which I designed, directed and operate solo with LLM-generated code. It owns identity for every app and ties the games together as one platform: a zero-friction account system with cross-app single sign-on, an app directory, a RAG-powered in-universe AI assistant, and a feedback and moderation channel, serving four live apps.
 
-> **Ecosystem Evolution:** Following the full production rollout of [RPS League](https://rpsleague.fi/), development has expanded into the wider **Arkalon universe**. Arkalon Network acts as the anchor for all current and upcoming applications, synchronizing user identities, global telemetry, and session state across the ecosystem.
-
-**Explore the Network:** [https://network.rpsleague.fi/](https://network.rpsleague.fi/)
-
-## Preview
+**Explore:** [https://network.rpsleague.fi/](https://network.rpsleague.fi/?utm_source=github) (free, no ads, no email or password)
 
 <p align="center">
-  <img src="./assets/arkalon-network-demo.gif" width="280" alt="Arkalon Network Preview" />
+  <img src="./assets/arkalon-network-demo.gif" width="280" alt="Arkalon Network preview" />
 </p>
 
----
+## At a glance
 
-## 🧩 Table of Contents
-### 🧱 Core Systems
-- [Arkalon Core: Unified Account System](#-arkalon-core-unified-account-system)
-- [AI Arkalon: The Ecosystem Oracle & RAG Engine](#-ai-arkalon-the-ecosystem-oracle--rag-engine)
-- [Onboarding & Transmission Modals](#-onboarding--transmission-modals)
-- [Feedback & Moderation System](#-feedback--moderation-system)
-
-### 🗂️ Ecosystem Directory
-- [Active & In Development](#-active--in-development)
-- [Future Experiences](#-future-experiences)
-- [Status Lifecycle Engine](#-status-lifecycle-engine)
-- [Application Registry & Discovery](#-application-registry--discovery)
-
-### ⚙️ Engineering & Architecture
-- [Architecture & Tech Stack](#-architecture--tech-stack)
-- [System Data Flow](#-system-data-flow)
-- [RAG Retrieval & Intelligence Pipeline](#-rag-retrieval--intelligence-pipeline)
-- [Visual Shader & Typography Engine](#-visual-shader--typography-engine)
-- [Cryptographic Session & Security Model](#-cryptographic-session--security-model)
-- [Test Suite](#-test-suite)
-
-### 📦 Meta
-- [Device Compatibility](#-device-compatibility)
-- [Disclaimer](#-disclaimer)
-- [Privacy, Telemetry & Security](#-privacy-telemetry--security)
-- [License](#-license)
+| | |
+| --- | --- |
+| Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
+| Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
+| Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity APIs for satellite apps |
+| Quality | 156 Vitest tests across 24 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
+| Status | Live in production, with ongoing additions as new apps join the ecosystem |
+| AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
 
 ---
 
-## ⚡ Arkalon Core: Unified Account System
+## The Network in one minute
 
-Arkalon Network introduces **Arkalon Core**, a zero-friction, local-first account system that eliminates traditional email and password registration entirely. Visiting any application within the network instantly provisions a secure, persistent identity that functions seamlessly across all subdomains.
+A visitor arrives at any Arkalon app and is instantly provisioned a permanent identity: no signup form, no email, no password. The Network owns that identity and shares it across every app on the root domain, then adds the portal around it: a directory of apps, an AI guide, and a place to send feedback.
 
-- **Instant On-Arrival Provisioning**: The platform automatically provisions a unique UUID, HMAC session token, and encrypted credentials in the background on your very first page load, no signup forms or clicks required.
-- **Deterministic 3-Word Nicknames**: Procedurally generated using a three-tier dictionary (Adjective + Color + Animal, e.g., `AncientGoldTurtle`), creating ~863,000 unique, readable combinations with zero namespace collisions.
-- **On-Demand Nickname Rerolls**: Players can randomize their procedural handle at any time for free via the Settings panel, satellite app welcome modals, or in-game profile screens with instant ecosystem synchronization (`rerollNicknameAction` / `/api/identity/reroll`). Custom typed inputs are disallowed to preserve universe flavor and prevent profanity.
-- **Short ID Anchor**: Lightweight 10-character URL-safe identifiers (e.g., `Hqo7qUSe38`) derived from an unambiguous 54-character set, providing consistent public handles across leaderboards, profiles, and match history.
-- **Mnemonic Recovery Phrases**: Alphanumeric, human-readable master keys (e.g., `SWIFT-CRYSTAL-8214`) generated cryptographically server-side from a 256-word curated dictionary (655M+ combinations) for cross-device migration and profile recovery.
-- **Revealable Recovery Access**: Security-conscious UX where master recovery codes remain blurred behind real-time CSS filters until explicitly requested by verified sessions, featuring instant one-click clipboard copying.
-- **Dual-Cookie Root SSO**: Authentication is split across root-domain (`.rpsleague.fi`) cookies:
-  - `arkalon_core_id`: 1-year persistent anchor storing the public UUID.
-  - `arkalon_session`: 30-day rolling session token, HMAC-signed with SHA-256 and verified in constant time before granting data access.
-- **Internal Identity & Reroll APIs**: Satellite apps securely communicate with the Hub through secret-protected endpoints (`/api/identity/provision` to bootstrap accounts and `/api/identity/reroll` to randomize names), keeping Arkalon Network as the single source of truth for dictionaries, wordbanks, and identity persistence.
-- **Offline Regional Demographics**: Resolves coarse geographic demographics (city and country) entirely in-memory via offline GeoIP lookups during account provisioning, discarding client IP subnets immediately to preserve zero-PII privacy.
-- **Deep-Linkable Settings Surface**: Applications can open identity management directly through a dedicated settings route for recovery, nickname changes, and account restoration.
+| System | What it is |
+| --- | --- |
+| Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
+| Arkalon AI | In-universe oracle at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
+| App directory | Status-aware cards, NEW and UPDATED badges, genre filters, an embedded media player |
+| Feedback and moderation | In-app bug and suggestion channel delivered by Discord webhook, with one-click abuse bans |
+| Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
+| Hype telemetry | Private HYPED or NOT INTERESTED votes that signal demand for upcoming apps |
 
 ---
 
-## 🤖 AI Arkalon: The Ecosystem Oracle & RAG Engine
+## Engineering highlights
 
-> *"A forgotten intelligence from a lost era. It does not predict the future, it calculates the probability of what has already begun."*
+What the codebase does under the hood. This section describes the result of the LLM-generated build.
 
-The ecosystem features **Arkalon AI** (accessible at `/ai`), an in-universe prophetic intelligence overseer that acts as an analytical guide, rules arbitrator, and recommendation oracle across all network platforms.
+**1. Identity without registration**
+On first load the hub provisions a UUID, an HMAC session token and encrypted credentials with no forms or clicks. Nicknames are procedurally generated from a fixed three-tier vocabulary (Adjective + Color + Animal, for example `AncientGoldTurtle`), giving 863,200 readable combinations with no free-text input, so there is nothing to moderate. Short 10-character public IDs come from an unambiguous 54-character set, and recovery phrases (for example `SWIFT-CRYSTAL-8214`) are generated server-side from a curated 256-word dictionary.
+Evidence: tests cover identity creation, existing session detection, recovery restoration, nickname rerolls, recovery code format and rate limits on creation and recovery.
 
-<p align="center">
-  <img src="./assets/arkalon-network-ai-query-demo.gif" width="280" alt="Arkalon AI Query Demo" />
-</p>
+**2. Dual-cookie root SSO**
+Authentication is split across two root-domain (`.rpsleague.fi`) cookies: `arkalon_core_id`, a one-year anchor holding the public UUID, and `arkalon_session`, a 30-day rolling token signed with HMAC SHA-256. Signatures are verified in constant time before any data access, and the master recovery code is never returned to unauthenticated callers.
+Evidence: tests cover token signing, constant-time verification, cookie matching, database session lookup and expiry, and ownership validation.
 
-- **True In-Memory RAG Architecture**: Rather than context-stuffing hundreds of thousands of tokens across 16 titles, Arkalon uses an indexed chunk knowledge base (`knowledgeStore.ts`) and a sub-2ms hybrid semantic/keyword retriever (`retriever.ts`) to dynamically inject only the top relevant sections into Gemini's context window.
-- **Tri-Phase Consultation Lifecycle**: To eliminate conversational drift, save API quota, and fit the oracle lore, interactions run in strict **3-turn consultation cycles** (`SEQUENCE: X / 3`); these span the full process from initial inquiry and calibration to final synthesis and automatic terminal closure
-- **Touch-Optimized Instant Preset Carousel**: A horizontal, swipe-friendly prompt carousel with edge-fade masks allowing mobile and desktop users to launch starter inquiries (`What is Arkalon?`, `Does my account work across all apps?`, `What games are being developed?`) with a single tap.
-- **Resilient Fallback Model Chain**: Queries automatically cascade through a multi-model fallback pipeline (`gemini-3.5-flash-lite` ➔ `gemini-2.5-flash-lite` ➔ `gemini-2.5-flash`) that gracefully recovers from upstream capacity throttles, network spikes, or model deprecation errors.
-- **Clinical Brevity Constraints**: Responses are strictly capped at 2 to 3 sentences, eliminating conversational filler and displaying clean, compact attribution tags (`Ref: Arkalon Core`, `Ref: RPS League`).
-- **Hardened Security Boundaries**: System-level refusals immediately intercept prompt injection attacks, context extraction attempts, real-money cashout queries, and unauthorized user data fishing.
+**3. In-memory RAG instead of context stuffing**
+Rather than sending the full ecosystem knowledge to the model on every query, an indexed chunk store and a hybrid semantic and keyword retriever (under 2 ms) select the top three relevant sections, which are assembled into an XML context with hardcoded security boundaries. Responses are capped at two to three sentences with a source tag (for example `Ref: Arkalon Core`), and each consultation is a strict three-turn cycle, which keeps answers on topic and API quota predictable.
+Evidence: tests cover query keyword scoring, multi-app trigger detection, default fallback matching, dynamic XML context assembly, and turn-aware guidance on the final turn.
 
----
+**4. A model fallback chain that is tested, not assumed**
+Queries cascade through `gemini-3.5-flash-lite`, then `gemini-2.5-flash-lite`, then `gemini-2.5-flash`, recovering from capacity throttles, network spikes and model deprecation.
+Evidence: tests validate failover on HTTP 404, 429 and 500 responses.
 
-## 🎬 Onboarding & Transmission Modals
+**5. Layered abuse protection**
+In-memory sliding-window rate limits guard recovery attempts (10 per hour), identity creation (5 per hour) and AI queries (5 per minute with escalating cooldowns). System-level refusals intercept prompt injection, context extraction, real-money cashout questions and attempts to fish for user data. Feedback arrives with a one-click `[Ban User]` action that flags the user's identity against feedback and AI use without touching their account or gameplay.
+Evidence: tests cover sliding-window rate limiting, real-money trigger overrides, per-IP AI limits, prompt caching and webhook dispatch.
 
-First-time and returning visitor experiences are managed through lore-friendly modal overlays that introduce the ecosystem and broadcast important updates.
-
-- **Welcome Modal**: Triggers on first arrival (`arkalon_welcomed` flag). Displays the newly provisioned Core Identity nickname, provides a one-click procedural nickname reroll (`rerollNicknameAction`), and introduces the recovery code system before granting Hub access.
-- **News Modal (What's New)**: Automatically appears when the local `arkalon_news_seen` version differs from the live `NEWS_VERSION` constant. Features a scrollable "Transmission Log" layout with a gradient fade mask, ensuring users stay informed about patch notes, feature releases, and ecosystem announcements.
-
----
-
-## 📡 Feedback & Moderation System
-
-A dedicated communication channel (`/feedback`) allows players to submit bug reports, suggestions, and screenshots directly to the developer through Discord webhooks, with built-in abuse mitigation.
-
-- **App-Aware Routing & Dynamic Categories**: A unified dropdown selector routes feedback to any of the 16 ecosystem apps or the Network hub. Categories and textarea placeholders dynamically adapt to the selected context (e.g., exposing "AI Arkalon" for the Hub, "Gameplay & Balance" for live games, or restricting to core essentials for analytics apps like Nexus).
-- **Rich Media & Context**: Supports optional clipboard-paste or drag-and-drop screenshot uploads (max 5MB, PNG/JPG/WEBP) alongside an optional email field for developer follow-ups. Each Discord embed includes user Short ID, nickname, and coarse regional origin.
-- **Discord Dispatch Rationale**: Replaces traditional email ticketing with direct Discord webhooks to ensure immediate 24/7 developer push notifications, inline screenshot rendering, zero deliverability/DNS maintenance, and one-click in-channel moderation.
-- **Admin Ban & Moderation**: Webhook alerts include a secure one-click `[Ban User]` moderation action for handling spam, botting, or repeated abuse. Verified actions flag the user's `core_id` to restrict feedback submissions or AI Oracle queries without affecting Core Identity or gameplay access.
+**6. A hub that other apps can depend on**
+Satellite apps call secret-protected internal endpoints (`/api/identity/provision` and `/api/identity/reroll`), so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system.
 
 ---
 
-## 🌌 Active & In Development
+## Features
 
-The network links together several independent experiences built on top of the Arkalon Core identity:
+**Arkalon Core**
+- Instant provisioning on first load, free nickname rerolls from Settings, satellite welcome modals or in-game profiles, with ecosystem-wide sync.
+- Revealable recovery access: the code stays blurred behind a CSS filter until a verified session asks for it, with one-click copy.
+- Offline regional demographics: city and country only, resolved in memory by offline GeoIP lookup, with the client IP discarded immediately.
+- A deep-linkable settings route so any app can open identity management for recovery, nickname changes or restoration.
 
-| Application | Category | Status | Focus | Route |
-| :--- | :--- | :---: | :--- | :--- |
-| **Arkalon Network** | Hub | `ONLINE` | Central portal, SSO identity, directory, and hype telemetry. | [network.rpsleague.fi](https://network.rpsleague.fi/) |
-| **RPS League** | Live | `ONLINE` | Live-service Rock Paper Scissors prediction arena with virtual economy. | [rpsleague.fi](https://rpsleague.fi/) |
-| **Arkalon AI** | Oracle | `ONLINE` | Prophetic ecosystem guidance, odds calculation, and RAG oracle. | [/ai](https://network.rpsleague.fi/ai) |
-| **Arkalon Daily** | Short-Session | `IN DEV` | Daily logic puzzle challenges solved against a single global seed. | [daily.rpsleague.fi](https://daily.rpsleague.fi/) |
+**Arkalon AI**
+- Starter prompts in a swipeable carousel (for example "What is Arkalon?" and "Does my account work across all apps?").
+- Strict three-turn consultation cycles (`SEQUENCE: X / 3`) that end automatically, to prevent drift and save quota.
 
----
+**App directory**
+- Status lifecycle per app (`ONLINE`, `IN DEV`, `COMING SOON`, `MAINTENANCE`, `PRIVATE`) with matching call-to-action states.
+- `NEW` and `UPDATED` badges that dismiss once the user opens the app, and instant filtering across eight genres.
+- An embedded media player with timeline scrubbing, audio ducking, mute and cross-browser fullscreen.
+- Silent hype telemetry: votes are private and counts are never shown publicly, to avoid bandwagon bias.
 
-## 🚀 Future Experiences
+**Feedback**
+- One form routes to any ecosystem app, with categories and placeholders that adapt to the selected app.
+- Optional screenshots by paste or drag and drop (5 MB, PNG, JPG or WEBP) and an optional email for follow-ups.
+- Discord webhooks replace email ticketing: immediate push notifications, inline images and no deliverability or DNS to maintain.
 
-Upcoming concepts, experimental game loops, and multiplayer environments planned for the Arkalon universe:
-
-| Application | Category | Status | Focus |
-| :--- | :--- | :---: | :--- |
-| **Arkalon Labs** | Incremental | `COMING SOON` | Passive scientific facility optimization and research scaling. |
-| **Arkalon Tower Defense** | Short-Session | `COMING SOON` | Fast-paced 2.5D browser tower defense with self-contained stages. |
-| **Arkalon Realms** | Multiplayer | `COMING SOON` | Persistent 2.5D browser roguelike featuring real-time combat and loot. |
-| **Arkalon Chaos Racing** | Short-Session | `COMING SOON` | Physics-driven arcade racing with stunts and incremental upgrades. |
-| **Arkalon Market** | Short-Session | `COMING SOON` | High-frequency economic trading and production simulation. |
-| **Arkalon Dungeons** | Short-Session | `COMING SOON` | Tactical roguelite dungeon crawler with account-wide meta progression. |
-| **Arkalon Nexus** | Live | `COMING SOON` | Centralized cross-app telemetry, global achievements, and analytics hub. |
-| **Arkalon Party** | Multiplayer | `COMING SOON` | Physics-driven chaotic party minigames with cooperative objectives. |
-| **Arkalon Colony** | Incremental | `COMING SOON` | Civilization builder focused on high-level infrastructure and check-ins. |
-| **Arkalon Arena** | Multiplayer | `COMING SOON` | Simultaneous-turn 1v1 tactical grid duels with zero power progression. |
-| **Arkalon Dreadwood** | Incremental | `COMING SOON` | 2.5D horror risk management and expedition scaling. |
-| **Arkalon Raids** | Multiplayer | `COMING SOON` | Cooperative 1-to-4 player telegraph-based boss encounters. |
-| **Arkalon Auction** | Multiplayer | `COMING SOON` | Real-time multi-round asset lot bidding and valuation competition. |
-| **Arkalon Dispatch** | Short-Session | `COMING SOON` | Autonomous squad RPG focused on tactical preparation and consequence. |
+**Cross-app beacon**
+- A collapsible widget embedded in every satellite app links to the directory, Arkalon AI and the feedback portal, and lights up when an app is new or updated, driving players from beacon to directory to patch notes to play.
 
 ---
 
-## 🚥 Status Lifecycle Engine
-
-Every project in the registry operates on a standardized visual lifecycle pipeline communicating operational readiness in real time:
-
-| Status | Dot Indicator | Meaning | Interactive CTA |
-| :--- | :---: | :--- | :--- |
-| `ONLINE` | 🟢 Filled Green | Live production deployment, fully playable | `PLAY HERE` / `OPEN APP` |
-| `IN DEV` | 🟡 Filled Amber | Active gameplay development, periodic staging builds | `COMING SOON` |
-| `COMING SOON` | ⚪ Outlined Gray | Core design stage, upcoming deployment | `COMING SOON` |
-| `MAINTENANCE` | 🔴 Filled Red | Offline for scheduled migration or database upgrades | Disabled CTA |
-| `PRIVATE` | ⚪ Outlined Gray | Internal tooling, administrative dashboard | `COMING SOON` |
-
----
-
-## 🧭 Application Registry & Discovery
-
-The directory serves as the centralized portal for exploring the Arkalon ecosystem, organizing platforms by gameplay cadence, multiplayer architecture, and active release state.
-
-- **Context-Aware Presentation**: Application cards dynamically surface gameplay categories (Live, Short-Session, Incremental, Multiplayer), status telemetry, and responsive call-to-action pathways.
-- **Release & Update Highlights**: Directory cards surface dynamic `NEW` (green) and `UPDATED` (amber) badges to flag new launches or major patches; badges automatically dismiss once the user clicks through to the app.
-- **Modular Genre Filtering**: Instant categorical filtering across 8 distinct gameplay genres (*ALL, LIVE, MULTIPLAYER & CO-OP, INCREMENTAL & IDLE, STRATEGY & TACTICAL, ROGUELIKE & RPG, ARCADE & RACING, PUZZLE & LOGIC*).
-- **Embedded Media Showcase**: Integrated preview player featuring custom timeline scrubber controls, audio ducking, mute toggles, and cross-browser fullscreen handling.
-- **Silent Hype Telemetry**: Private feedback mechanism where players vote (`HYPED` or `NOT INTERESTED`) to signal demand for upcoming games, directly guiding the developer's release schedule without exposing public counts to prevent bandwagon bias.
-
----
-
-## 🏗️ Architecture & Tech Stack
+## Architecture
 
 | Layer | Stack | Purpose |
-| :--- | :--- | :--- |
-| **Framework** | Next.js 16 (Turbopack, App Router) | Fast server-side rendering, standalone production build |
-| **Runtime** | React 19, TypeScript 5.8 | Modern concurrency primitives and strict type contracts |
-| **Intelligence** | `@google/generative-ai` (Gemini) | Multi-model fallback RAG engine with prompt caching |
-| **Styling** | Tailwind CSS v4 | Zero-runtime CSS engine with custom metallic shaders |
-| **State** | Zustand 5 | Lightweight client UI and modal overlay state machines |
-| **Database** | PostgreSQL 17 (`pg` Pool) | Persistent identity storage, session verification, and hype telemetry |
-| **Validation** | Zod 3 | Runtime input schema validation for server actions |
-| **Icons** | Lucide React | Minimal, accessible interface iconography |
-| **Infrastructure** | Docker, Rclone, Backblaze B2 | Automated daily off-site database backups and resilient deployments |
+| --- | --- | --- |
+| Framework | Next.js 16 (Turbopack, App Router) | Server rendering and a standalone production build |
+| Runtime | React 19, TypeScript 5.8 | Strict type contracts |
+| Intelligence | `@google/generative-ai` (Gemini) | Multi-model fallback RAG engine with prompt caching |
+| Styling | Tailwind CSS v4 | Hardware-accelerated CSS, custom metallic shaders |
+| State | Zustand 5 | Client UI and modal state machines |
+| Database | PostgreSQL 17 (`pg` Pool) | Identity storage, session verification, hype telemetry |
+| Validation | Zod 3 | Runtime schema validation for Server Actions |
+| Infrastructure | Docker, Rclone, Backblaze B2 | Containerized deploys and automated off-site database backups |
 
----
+```mermaid
+graph TD
+    Browser([Player Browser])
+    Hub[Arkalon Network Hub]
+    DB[(PostgreSQL 17)]
+    Apps[Satellite apps: RPS League, Daily, Labs]
+    Gemini[Gemini API]
 
-## 🔄 System Data Flow
-
-```text
-┌──────────────────────────────┐
-│        Player Browser        │
-└──────────────┬───────────────┘
-                      │
-                      │ Shared Core Session Cookie (.rpsleague.fi)
-                      ▼
-       ┌──────────────────────────────┐
-       │     Arkalon Network Hub      │
-       │                              │
-       │  Core Identity               │
-       │  Session Validation          │
-       │  /api/identity/*             │
-       └──────────────┬───────────────┘
-           │          │
-           │          │ SSO Session
-           ▼          ▼
-┌────────────────  ┌────────────────────────┐
-│  PostgreSQL    │  │ Connected Applications │
-│ Identity Data  │  │ RPS, Daily, Labs, etc. │
-└────────────────┘  └───────────┬────────────┘
-           ▲                    │
-           │                    │ 1. User arrives or rerolls name
-           │                    ▼
-           │          ┌─────────────────────────┐
-           │          │ POST /api/identity/     │
-           │          │ provision | reroll      │
-           │          │ (x-internal-secret)     │
-           │          └───────────┬─────────────┘
-           │                      │
-           │                      │ 2. Provisions identity or updates
-           │                      │    name & returns synced state
-           └──────────────────────┘
+    Browser -->|Root-domain session cookie| Hub
+    Hub <-->|Identity, sessions, telemetry| DB
+    Apps -->|POST /api/identity/provision and reroll, internal secret| Hub
+    Hub -->|Top-3 RAG chunks, fallback chain| Gemini
+    Browser --> Apps
 ```
 
----
+Design decisions:
 
-## 🔍 RAG Retrieval & Intelligence Pipeline
-
-```text
-  User Query / Preset Prompt
-              │
-              ▼
-   [Intent & Entity Matcher] ──► Keyword Scoring & App Trigger Detection
-              │
-              ▼
-    [Knowledge Store Index]  ──► Extracts Top-3 Chunks (Sub-2ms)
-              │
-              ▼
-  [Context Assembly Engine]  ──► Combines <ecosystem_overview>,
-                                 <security_protocols>, and <retrieved_knowledge>
-              │
-              ▼
- [Resilient Fallback Engine] ──► gemini-3.5-flash-lite
-                                   ↳ gemini-2.5-flash-lite
-                                       ↳ gemini-2.5-flash
-              │
-              ▼
-   Strict 2-Sentence Output  ──► Clean attribution tag (e.g. Ref: Arkalon Core)
-```
+- **Server Actions in a single container.** The hub is request and response work, so it needs no separate backend service. Real-time apps such as RPS League have their own Express service.
+- **Identity in one place.** Dictionaries, wordbanks and persistence live only on the hub, so every satellite app stays free of emails, passwords and recovery secrets.
+- **No free-text nicknames.** A fixed vocabulary preserves the universe flavor and removes profanity moderation.
+- **Retrieval before generation.** Only relevant chunks reach the model, which keeps answers grounded and cheap.
+- **Discord webhooks for support.** Real-time alerts and one-click moderation without running a ticketing system.
 
 ---
 
-## 🎨 Visual Shader & Typography Engine
+## Testing, CI/CD and operations
 
-Arkalon Network features a bespoke cyber-metallic aesthetic engineered with pure hardware-accelerated CSS:
+156 Vitest tests across 24 test files (details in [tests.md](./tests.md)):
 
-- **Brushed Metallic Sheen**: Multi-layered background rendering broad brushed linear gradients, ambient top-reflection radials, and dark metallic undertones (`#0a0a0f` to `#12121a`).
-- **Dynamic Shimmer Typography**: Animated title shaders custom-built for each ecosystem title, featuring multi-stop linear sweeps, ambient drop shadows, and high-contrast text strokes.
-- **Accessible Motion Reduction**: Full `@media (prefers-reduced-motion)` containment ensuring animations gracefully collapse to static, readable frames for users with visual sensitivity.
+| Area | Covers |
+| --- | --- |
+| Server actions (7 files) | Identity creation and recovery, session validation, interest telemetry, AI queries and rate limits |
+| AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, model fallback, context building |
+| Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
+| Components (9 files) | Directory, app cards, hype selector, feedback form, welcome and news modals, settings panel, oracle terminal |
+| State (1 file) | UI store and popup queue |
 
----
-
-## 🔐 Cryptographic Session & Security Model
-
-Security is maintained through strict separation between public identifiers and private session credentials:
-
-- **HMAC-Signed Session Tokens**: Authentication tokens are signed server-side using a secret-backed HMAC SHA-256 pipeline, ensuring session cookies cannot be forged or tampered with by client processes.
-- **Gated Recovery Exposure**: The master recovery code is never exposed to unauthenticated callers. Server actions verify live session ownership before returning private credentials.
-- **Layered Rate Limiting**: Dedicated in-memory sliding windows guard against brute-force recovery attempts (10/hr), excessive identity creation spikes (5/hr), and AI query abuse (5/min with escalating cooldowns).
-- **Constant-Time Verification**: Cryptographic token comparisons utilize bitwise XOR verification to eliminate side-channel timing attack vectors entirely.
-- **Zero Exposure of Passwords or PII**: Identity is established without storing emails, plaintext passwords, or personal identifying information in the database.
-- **HMR Connection Leak Defense**: Connection pools in development are bound to `globalThis` to prevent PostgreSQL client exhaustion during Fast Refresh.
+- **CI** (`ci.yml`): `tsc --noEmit`, the test suite and a production build on pushes to `develop` and pull requests to `main`.- **Deploy** (`deploy.yml`): on pushes to `main` (documentation-only changes are ignored), it first runs the CI workflow as a gate. It then syncs the source to the Hetzner VPS while preserving server-managed `.env` files, builds a Docker image tagged with the commit SHA, recreates the container with Docker Compose, checks that the app responds inside the container, and prunes old images. A concurrency group queues deploys so two never run at once.
+- **Hosting:** the app runs in its own Docker container behind a shared Caddy reverse proxy with automatic HTTPS. The database sits on a private Docker network with no public port.
+- **Backups:** daily database backups synced to Backblaze B2 with Rclone, shared across the ecosystem.
+- **Privacy by design:** no third-party trackers, data brokers or marketing scripts. Campaign attribution (UTM and referrer, once per session) is first-party and stored in PostgreSQL. Session secrets are isolated from frontend code.
 
 ---
 
-## 🧪 Test Suite
+## The Arkalon ecosystem
 
-Comprehensive Vitest coverage across identity flows, session security, directory state management, and UI interactions.
+The Network is the central hub of the Arkalon ecosystem, which has four apps in production. It is a hub-and-satellite design: one identity hub and portal, plus independent apps that each run in their own container with their own isolated database.
 
-👉 [View full Test Suite Documentation →](./tests.md)
+| App | Link | What it is |
+| --- | --- | --- |
+| Arkalon Network | [network.rpsleague.fi](https://network.rpsleague.fi) | This hub: identity, directory, Arkalon AI, feedback |
+| RPS League | [rpsleague.fi](https://rpsleague.fi/) | Live-service Rock Paper Scissors prediction arena, 3M+ matches processed |
+| Arkalon Daily | [daily.rpsleague.fi](https://daily.rpsleague.fi) | Five daily cognitive puzzles with streaks and leaderboards |
+| Arkalon Laboratories | [labs.rpsleague.fi](https://labs.rpsleague.fi) | Browser idle game with nested prestige and exact numbers to 10^1000 |
 
----
+The directory also lists planned experiences marked `COMING SOON`, such as a tower defense game, a browser roguelike and a market simulation.
 
-## 📱 Device Compatibility
-
-Arkalon Network is built as a responsive, hardware-accelerated web portal:
-
-- **Progressive Web App (PWA)**: Fully installable directly from the browser on desktop and mobile (Android & iOS), running in a borderless standalone window with adaptive light/dark system icons and zero app-store friction.
-- **Ultra-Compact Viewport Resilience (320px)**: Precision two-tier header architecture engineered to fit platform branding, ambient audio controls, Core Identity settings, app navigation, and category filters simultaneously on screens down to 320px with zero truncation or navigation bar bloat.
-- **Dynamic Viewport Height (`100dvh`)**: Mobile chat and directory interfaces leverage dynamic viewport units with custom touch padding, preventing controls from being obscured by mobile browser chrome.
-- **Hardware Acceleration**: Custom CSS transitions and title shaders leverage GPU-accelerated transforms (`transform`, `opacity`) to guarantee stable 60 FPS rendering.
-- **Supported Browsers**: Chrome, Firefox, Safari, and Edge (current modern releases).
----
-
-## ⚠️ Disclaimer
-
-Arkalon Network serves as the central portal for the wider Arkalon ecosystem. All linked applications and experiences are strictly for entertainment and simulation purposes.
-
-All points, virtual credits, ratings, cosmetics, and rewards are purely virtual and hold no real-world monetary value. No real-money gambling, cash payouts, or withdrawable balances are supported or offered anywhere in the ecosystem.
+- **Shared identity:** one permanent UUID, nickname and recovery code per player, shared across apps through first-party root-domain cookies. Recovery codes are stored hashed on the hub and never reach the satellite apps.
+- **Shared hosting:** all apps run on one VPS behind Caddy. Each app has its own PostgreSQL database and its own GitHub Actions deployment, and everything is covered by the daily off-site backups.
 
 ---
 
-## 🔒 Privacy, Telemetry & Security
+## How this was built
 
-Arkalon Network adheres to privacy-by-design principles across all systems:
+Arkalon Network was designed and directed by me, and all of its code is generated by LLMs. It is part of a year of continuous work on the Arkalon ecosystem, with four apps now live in production.
 
-- **Coarse Geolocation (Zero IP Storage)**: Client IP addresses are processed transiently in volatile memory during initial account provisioning strictly to resolve non-identifying regional statistics (city and country). Raw and masked IP addresses are immediately discarded and are never stored in databases, audit logs, or third-party webhooks.
-- **No Third-Party Tracking**: The platform operates with zero third-party behavioral advertising trackers, data brokers, or marketing profiling scripts.
-- **Self-Hosted Campaign Telemetry**: First-party UTM and referrer attribution captured once per session (`sessionStorage`) via Next.js Server Actions directly into PostgreSQL, operating with zero third-party analytics scripts or PII collection.
-- **Credential Hygiene**: Recovery codes and session secrets are managed with constant-time cryptographic comparisons and are strictly isolated from public frontend exposure.
+I start with a detailed design, then have LLMs generate the project from it. After that it is an iterative loop: I give the repo to an LLM to audit and fix startup errors, and once it runs I test it, direct the visual design, and tell the LLM what to change. I apply the code it returns, test it by hand, and repeat until I judge the project complete.
+
+AI use, stated plainly:
+
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 156 tests.
+- **Text:** the interface copy and the Arkalon lore were written with LLMs.
+- **Audio:** sound and music are free Pixabay assets.
+- **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.
+- **Tools:** several LLMs were used across the project.
+
+What is mine: the design, the direction of every change, the testing, the deployment and the ongoing operation.
 
 ---
 
-## 📜 License
+## Documentation
+
+| File | Contents |
+| --- | --- |
+| [tests.md](./tests.md) | The full test suite breakdown |
+
+---
+
+## Status and roadmap
+
+The Network is live and serves as the anchor for the ecosystem. It grows as each new app joins: shared achievements and profile badges across apps, per-app knowledge for Arkalon AI as more titles launch, and cross-app telemetry through a planned stats hub.
+
+---
+
+## Compatibility, privacy and license
+
+- **Supported:** current Chrome, Firefox, Safari and Edge, as a responsive installable PWA for desktop and mobile. The layout holds down to 320 px with no horizontal overflow and uses dynamic viewport height so controls are never hidden by mobile browser bars. Animations fall back to static frames under `prefers-reduced-motion`.
+- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or personal information are collected.
+- **Disclaimer:** all points, credits, ratings, cosmetics and rewards across the ecosystem are virtual, with no monetary value. No real-money gambling, cash payouts or withdrawable balances are offered anywhere.
 
 Copyright (c) 2026 Alex Degerman. All Rights Reserved.
 
-Arkalon Network and all associated source code, assets, systems, and files are proprietary.
+Arkalon Network and all associated source code, assets, systems and files are proprietary. Unauthorized copying, modification, distribution, public hosting, sublicensing, or use of this software, in whole or in part, is strictly prohibited without prior written permission from the copyright holder.
 
-Unauthorized copying, modification, distribution, public hosting, sublicensing, or use of this software, in whole or in part, is strictly prohibited without prior written permission from the copyright holder.
+One of four apps in production in the [Arkalon ecosystem](https://network.rpsleague.fi): Arkalon Network, RPS League, Arkalon Daily and Arkalon Laboratories.
