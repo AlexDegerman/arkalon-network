@@ -30,9 +30,9 @@ The Arkalon Network is the central hub and identity anchor for the entire Arkalo
   - Status: ONLINE (Live playable game at https://daily.rpsleague.fi)
 
 4. ARKALON LABS
-  - Purpose: Incremental idle game focused on scientific facility optimization and research scaling.
-  - Features: Passive progression, anomaly research, mathematical scaling, long-term offline gains.
-  - Status: IN DEV (Route: https://labs.rpsleague.fi)
+  - Purpose: Sci-fi research facility incremental idle game with exact-number scaling up to 10^1000.
+  - Features: 20 equipment tiers, 44 research nodes, 3 nested prestige layers, 20 relics, an 8-probe excavation fleet, 24 restricted-run challenges, spatial anomalies, and up to 24-hour offline simulation.
+  - Status: ONLINE (Live playable game at https://labs.rpsleague.fi)
 
 5. ARKALON AI (The Oracle)
   - Purpose: Ancient time-lost prophetic intelligence terminal bridging system logic and player guidance.

@@ -29,21 +29,22 @@ export const REGISTRY: ArkalonApp[] = [
     route: 'https://daily.rpsleague.fi',
     ctaLabel: 'PLAY HERE',
     public: true,
-    badge: { type: 'new', id: 'daily-v1.0' }
+    badge: { type: null, id: 'daily-v1.0' }
   },
   {
     slug: 'labs',
     name: 'Arkalon Labs',
     shortDescription:
-      'Incremental idle game - facility optimization and research scaling.',
+      'Sci-fi research facility idle game with nested prestige, challenges, and 10^1000 scaling.',
     extendedDescription:
-      'An incremental idle game focused on passive facility optimization, research, and long-term infrastructure scaling. Players manage an isolated scientific base to study mathematical anomalies and expand technological output.',
-    status: 'development',
+      'A sci-fi research facility idle game featuring 20 equipment tiers, 44 research nodes, three nested prestige layers, 20 relics, an 8-probe excavation fleet, and 24 restricted-run challenges. Powered by an exact BigInt engine capable of scaling to 10^1000 without losing precision.',
+    previewMediaUrl: '/labs-showcase.mp4',
+    status: 'online',
     categories: ['incremental', 'idle', 'simulation', 'strategy'],
     route: 'https://labs.rpsleague.fi',
-    ctaLabel: 'COMING SOON',
+    ctaLabel: 'PLAY HERE',
     public: true,
-    badge: { type: null, id: 'labs-v1.0' }
+    badge: { type: 'new', id: 'labs-v1.0' }
   },
   {
     slug: 'tower-defense',
@@ -52,7 +53,7 @@ export const REGISTRY: ArkalonApp[] = [
       '2.5D browser tower defense with fast 1-to-3 minute stages.',
     extendedDescription:
       'A 2.5D browser-based tower defense game with self-contained stages that take 1 to 3 minutes to complete. It favors positioning, path management, and tower synergy over grinding upgrades or memorizing massive rosters.',
-    status: 'coming_soon',
+    status: 'development',
     categories: ['tower-defense', 'strategy', 'tactical'],
     route: 'https://td.rpsleague.fi',
     ctaLabel: 'COMING SOON',

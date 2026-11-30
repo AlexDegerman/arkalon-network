@@ -1,15 +1,25 @@
 export const NEWS_ITEMS = [
   {
-  id: 'v1.0-daily-launch',
-  date: 'September 29, 2026',
-  title: 'Arkalon Daily is Live!',
-  notes: [
-    'Five daily cognitive puzzles: Recall, Surge, Cipher, Strike, and Depths, each resetting at midnight UTC.',
-    'Deterministic seeds: every player receives the identical challenge each day, with one attempt per puzzle.',
-    'Server-authoritative scoring on a 0 to 100 scale with global leaderboards, streaks, and shareable result cards.',
-    'Zero friction: anonymous Core Identity on arrival, no accounts, no ads, no payments.'
-  ]
-},
+    id: 'v1.0-labs-launch',
+    date: 'November 30, 2026',
+    title: 'Arkalon Laboratories is Live!',
+    notes: [
+      'Sci-fi research facility idle simulator featuring 20 equipment tiers, 44 research nodes, and 3 nested prestige layers.',
+      '24 restricted-run challenges, an 8-probe excavation fleet, 20 collectible relics, and endless mode scaling to 10^1000.',
+      'Exact BigInt math, stepped 24-hour offline simulation, and cross-app Arkalon Core identity sync.'
+    ]
+  },
+  {
+    id: 'v1.0-daily-launch',
+    date: 'September 29, 2026',
+    title: 'Arkalon Daily is Live!',
+    notes: [
+      'Five daily cognitive puzzles: Recall, Surge, Cipher, Strike, and Depths, each resetting at midnight UTC.',
+      'Deterministic seeds: every player receives the identical challenge each day, with one attempt per puzzle.',
+      'Server-authoritative scoring on a 0 to 100 scale with global leaderboards, streaks, and shareable result cards.',
+      'Zero friction: anonymous Core Identity on arrival, no accounts, no ads, no payments.'
+    ]
+  },
   {
     id: 'v1.0-network-launch',
     date: 'September 19, 2026',
