@@ -160,7 +160,7 @@ The Network is the central hub of the Arkalon ecosystem, which has four apps in 
 | Arkalon Network | [network.rpsleague.fi](https://network.rpsleague.fi) | This hub: identity, directory, Arkalon AI, feedback |
 | RPS League | [rpsleague.fi](https://rpsleague.fi/) | Live-service Rock Paper Scissors prediction arena, 3M+ matches processed |
 | Arkalon Daily | [daily.rpsleague.fi](https://daily.rpsleague.fi) | Five daily cognitive puzzles with streaks and leaderboards |
-| Arkalon Laboratories | [labs.rpsleague.fi](https://labs.rpsleague.fi) | Browser idle game with nested prestige and exact numbers to 10^1000 |
+| Arkalon Laboratories | [labs.rpsleague.fi](https://labs.rpsleague.fi) | Sci-fi incremental management game with nested prestige and BigInt scaling to 10^1000 |
 
 The directory also lists planned experiences marked `COMING SOON`, such as a tower defense game, a browser roguelike and a market simulation.
 

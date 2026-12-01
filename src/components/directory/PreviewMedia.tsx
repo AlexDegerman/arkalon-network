@@ -14,6 +14,7 @@ import { useMusicStore } from '@/app/stores/musicStore'
 type Props = {
   url: string
   appName: string
+  variant?: 'portrait' | 'landscape'
 }
 
 function formatTime(seconds: number): string {
@@ -23,12 +24,12 @@ function formatTime(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`
 }
 
-export function PreviewMedia({ url, appName }: Props) {
+export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  const [isPlaying, setIsPlaying] = useState(true)
-  const [isMuted, setIsMuted] = useState(true)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [isMuted, setIsMuted] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -57,6 +58,8 @@ export function PreviewMedia({ url, appName }: Props) {
     const video = videoRef.current
     if (!video) return
     if (video.paused) {
+      video.muted = false
+      setIsMuted(false)
       video.play().catch(() => {})
     } else {
       video.pause()
@@ -122,7 +125,11 @@ export function PreviewMedia({ url, appName }: Props) {
     <div
       ref={containerRef}
       onClick={togglePlay}
-      className={`relative w-40 sm:w-52 aspect-320/670 max-w-full overflow-hidden rounded-xl border shadow-xl cursor-pointer group select-none bg-black ${
+      className={`relative ${
+        variant === 'landscape'
+          ? 'w-full aspect-video'
+          : 'w-40 sm:w-52 aspect-320/670 max-w-full'
+      } overflow-hidden rounded-xl border shadow-xl cursor-pointer group select-none bg-black ${
         isFullscreen
           ? 'w-full h-full max-w-none flex items-center justify-center rounded-none border-0'
           : ''
@@ -135,8 +142,6 @@ export function PreviewMedia({ url, appName }: Props) {
         ref={videoRef}
         src={url}
         aria-label={`${appName} preview`}
-        autoPlay
-        muted
         loop
         playsInline
         preload="metadata"

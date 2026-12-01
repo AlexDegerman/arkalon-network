@@ -116,12 +116,12 @@ export default function ShowcasePage() {
 
         <p className="text-xs sm:text-sm text-(--text-secondary) max-w-2xl leading-relaxed">
           A multi-application universe unified by zero-friction root identity,
-          real-time Server-Sent Events, BigInt mathematics, and deterministic
-          daily challenge engines.
+          real-time Server-Sent Events, BigInt mathematics, active-first
+          incremental gameplay, and deterministic daily challenge engines.
         </p>
       </header>
 
-      {/* Phone Mockup Video Player (Centered, exact 320x670 aspect ratio) */}
+      {/* Ecosystem Overview Video (Portrait, exact 320x670 aspect ratio) */}
       <section className="w-full flex justify-center mb-10 sm:mb-14">
         <div
           className="relative w-full max-w-[320px] sm:max-w-90 aspect-320/670 rounded-[2.2rem] overflow-hidden border-2 sm:border-4 bg-black shadow-2xl"
@@ -138,6 +138,28 @@ export default function ShowcasePage() {
             className="w-full h-full object-contain bg-black"
           >
             <source src="/brand/showcase.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </section>
+
+      {/* Arkalon Labs Video (16:9) */}
+      <section className="w-full max-w-7xl px-0 sm:px-4 flex justify-center mb-10 sm:mb-14">
+        <div
+          className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden border-2 bg-black shadow-2xl"
+          style={{
+            borderColor: 'var(--border-active)',
+            boxShadow: '0 0 50px rgba(99, 102, 241, 0.15)'
+          }}
+        >
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster="/labs-showcase.jpg"
+            className="w-full h-full object-contain bg-black"
+          >
+            <source src="/labs-showcase.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
@@ -179,8 +201,8 @@ export default function ShowcasePage() {
           <ShowcaseAppCard
             name="ARKALON LABS"
             titleClass="title-labs"
-            category="Sci-Fi Idle Simulator"
-            description="20-tier research facility idle game with 44 research nodes, three nested prestige layers, and BigInt scaling to 10^1000."
+            category="Sci-Fi Incremental Management"
+            description="Build and optimize a research facility through 20 equipment tiers, 44 research nodes, three nested prestige layers, and automation, with BigInt scaling to 10^1000."
             href="https://labs.rpsleague.fi"
           />
         </div>

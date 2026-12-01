@@ -35,9 +35,9 @@ export const REGISTRY: ArkalonApp[] = [
     slug: 'labs',
     name: 'Arkalon Labs',
     shortDescription:
-      'Sci-fi research facility idle game with nested prestige, challenges, and 10^1000 scaling.',
+      'Sci-fi incremental management game with nested prestige, research, challenges, and 10^1000 scaling.',
     extendedDescription:
-      'A sci-fi research facility idle game featuring 20 equipment tiers, 44 research nodes, three nested prestige layers, 20 relics, an 8-probe excavation fleet, and 24 restricted-run challenges. Powered by an exact BigInt engine capable of scaling to 10^1000 without losing precision.',
+      'A sci-fi incremental management game focused on building and optimizing a research facility through 20 equipment tiers, 44 research nodes, three nested prestige layers, 20 relics, an 8-probe excavation fleet, and 24 challenges. Powered by an exact BigInt engine capable of scaling to 10^1000 without losing precision.',
     previewMediaUrl: '/labs-showcase.mp4',
     status: 'online',
     categories: ['incremental', 'idle', 'simulation', 'strategy'],

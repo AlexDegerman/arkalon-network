@@ -417,6 +417,7 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'arkalon labs',
       'labs',
       'idle game',
+      'incremental game',
       'facility',
       'research points',
       'offline progress',
