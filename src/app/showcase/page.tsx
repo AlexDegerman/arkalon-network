@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Arkalon Ecosystem Showcase',
     description:
-      'Video demonstration and architecture showcase of Arkalon Network, RPS League, and Arkalon Daily.',
+      'Video demonstration and architecture showcase of Arkalon Network, RPS League, Arkalon Daily, and Arkalon Laboratories.',
     url: 'https://network.rpsleague.fi/showcase',
     siteName: 'Arkalon Network',
     images: [
@@ -151,7 +151,7 @@ export default function ShowcasePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <ShowcaseAppCard
             name="ARKALON NETWORK"
             titleClass="g-dqgs"
@@ -174,6 +174,14 @@ export default function ShowcasePage() {
             category="Cognitive Puzzle Platform"
             description="Five daily logic challenges generated from deterministic HMAC-SHA256 seeds with server-authoritative scoring."
             href="https://daily.rpsleague.fi"
+          />
+
+          <ShowcaseAppCard
+            name="ARKALON LABS"
+            titleClass="title-labs"
+            category="Sci-Fi Idle Simulator"
+            description="20-tier research facility idle game with 44 research nodes, three nested prestige layers, and BigInt scaling to 10^1000."
+            href="https://labs.rpsleague.fi"
           />
         </div>
       </section>

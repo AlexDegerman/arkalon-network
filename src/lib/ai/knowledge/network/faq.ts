@@ -21,7 +21,7 @@ A: Yes. Arkalon Core session cookies are first-party cookies scoped to the root 
 --- ARKALON CORE IDENTITY & SECURITY ---
 
 Q: Do I need to create separate accounts for each Arkalon game?
-A: No. Arkalon Core provides unified Single Sign-On (SSO) across all applications. Generating an identity on the Network automatically recognizes your session across RPS League, Arkalon Daily, and upcoming releases.
+A: No. Arkalon Core provides unified Single Sign-On (SSO) across all applications. Generating an identity on the Network automatically recognizes your session across RPS League, Arkalon Daily, Arkalon Labs, and upcoming releases.
 
 Q: Can I customize my nickname with my own custom text?
 A: No. Nicknames are generated procedurally in the Adjective+Color+Animal format to maintain thematic flavor and eliminate namespace collisions. You can reroll your nickname at any time for free using the Reroll button in Settings.
@@ -98,7 +98,7 @@ A: Interest metrics are strictly private developer telemetry. Public vote counts
 --- FEEDBACK, BUG REPORTS, & SUPPORT ---
 
 Q: How do I report a bug or glitch?
-A: Navigate to the centralized Arkalon Network [Feedback](/feedback) page. You can select the affected application (e.g., [**RPS League**](https://rpsleague.fi), [**Arkalon Daily**](https://daily.rpsleague.fi), [**Arkalon Network**](https://network.rpsleague.fi), or "Any App"), select "Bug Report", describe the issue, and optionally attach or paste a screenshot (up to 5MB).
+A: Navigate to the centralized Arkalon Network [Feedback](/feedback) page. You can select the affected application (e.g., [**RPS League**](https://rpsleague.fi), [**Arkalon Daily**](https://daily.rpsleague.fi), [**Arkalon Labs**](https://labs.rpsleague.fi), [**Arkalon Network**](https://network.rpsleague.fi), or "Any App"), select "Bug Report", describe the issue, and optionally attach or paste a screenshot (up to 5MB).
 
 Q: How do I submit suggestions or feedback?
 A: Open the [Feedback](/feedback) page from the Hub directory navigation. Choose your target app and select "Feature Request", "General Feedback", "Gameplay & Balance", or "Visuals & Audio" to route your feedback directly to the developer.

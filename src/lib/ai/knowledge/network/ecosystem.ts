@@ -30,9 +30,24 @@ The Arkalon Network is the central hub and identity anchor for the entire Arkalo
   - Status: ONLINE (Live playable game at https://daily.rpsleague.fi)
 
 4. ARKALON LABS
-  - Purpose: Sci-fi research facility incremental idle game with exact-number scaling up to 10^1000.
-  - Features: 20 equipment tiers, 44 research nodes, 3 nested prestige layers, 20 relics, an 8-probe excavation fleet, 24 restricted-run challenges, spatial anomalies, and up to 24-hour offline simulation.
-  - Status: ONLINE (Live playable game at https://labs.rpsleague.fi)
+- Purpose: Sci-fi research facility incremental idle game with exact-number scaling up to 10^1000, driven entirely by passive equipment production with no clicking mechanic.
+- Core Loop: 20 generator tiers across four equipment classes (Computation, Energy, Reality, Arkalon), quantity milestones with Century Mutations, bulk buying with exact BigInt geometric pricing, and a Yield% live production share display.
+- Progression Systems:
+  * Research Matrix: 44 nodes (40 standard across 4 branches + 4 Infinite repeatables), up to 3 parallel study slots, a Study Queue with sort presets, and the O6 prerequisite bypass.
+  * Generator Modules: Output Boost, Cost Discount, and Cross-Boost tracks with 10 cross-generator synergy links, Maxed Set bonuses, and Overdrive caps scaling to Lv250.
+  * Prestige: Three nested tiers — Reality Recalibration (AR), Timeline Severance (CF), Singular Synthesis (OS) — with 32 permanent shop upgrades, Resonance Memory, and 12 automation systems including Smart Auto-Prestige.
+  * Relics & Artifacts: 20 collectible relics across 5 rarities and 4 classes, class resonance bonuses, loadout presets, and an Artifact Dust economy.
+  * Excavation: Up to 8 sub-space probes scanning 5 sectors for Dust and relics, with modular subsystems, veteran ranks, and deterministic pity.
+  * Anomalies: 4 Standard, 4 Operation, and 2 Fused temporary boost events with buff power scaling, duration overflow, and the Particle Collider for on-demand ignition.
+  * Synthesizers: 4 secondary buildings producing Artifact Dust and Operation Points for the relic and operations economies.
+  * Megaprojects: Chronos Array, Arkalon Matrix Mirror, Omega Singularity Sphere, and the repeatable Arkalon Dyson Swarm for endless progression.
+  * Anomalous Operations: Rotating 90-day cosmic epochs with permanent artifacts, cosmic sinks, and cosmic titles.
+  * Challenges: 24 restricted-run challenges (12 Standard, 8 Advanced, 4 Extreme) plus a custom Mutator Sandbox.
+- Meta: 7 Progression Eras, 33 achievements each granting +1% global RP, named number tiers up to Trequinquagintillion (10^162), and scientific notation option.
+- Victory & Endgame: Omega Convergence fires at 10^162 lifetime RP with Node O10 complete; Endless Mode continues toward the 10^1000 hard ceiling via Dyson Swarm levels.
+- Platform: Free to play, no ads or purchases. Shared Arkalon Core SSO identity. Autosaves locally every 5s, cloud syncs every 60s. Installable PWA with single-tab guard. Offline simulation up to 24 hours at variable efficiency.
+- Economy: All points strictly virtual with zero monetary value. No real-money transactions, no trading, no cash-out.
+- Status: ONLINE (Live playable game at https://labs.rpsleague.fi)
 
 5. ARKALON AI (The Oracle)
   - Purpose: Ancient time-lost prophetic intelligence terminal bridging system logic and player guidance.

@@ -23,6 +23,23 @@ import { faq as rpsFaq } from '../knowledge/rpsleague/faq'
 
 // Daily Knowledge
 import { dailyInfo } from '../knowledge/daily/daily'
+import { labsOverview } from '../knowledge/labs/overview'
+import { labsGenerators } from '../knowledge/labs/generators'
+import { labsModules } from '../knowledge/labs/modules'
+import { labsSynthesizers } from '../knowledge/labs/synthesizers'
+import { labsResearch } from '../knowledge/labs/research'
+import { labsPrestige } from '../knowledge/labs/prestige'
+import { labsPrestigeUpgrades } from '../knowledge/labs/prestigeUpgrades'
+import { labsAutomation } from '../knowledge/labs/automation'
+import { labsRelics } from '../knowledge/labs/relics'
+import { labsAnomalies } from '../knowledge/labs/anomalies'
+import { labsExcavation } from '../knowledge/labs/excavation'
+import { labsMegaprojects } from '../knowledge/labs/megaprojects'
+import { labsOperations } from '../knowledge/labs/operations'
+import { labsChallenges } from '../knowledge/labs/challenges'
+import { labsProgression } from '../knowledge/labs/progression'
+import { labsSettings } from '../knowledge/labs/settings'
+import { labsFaq } from '../knowledge/labs/faq'
 
 export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
   // --- NETWORK ECOSYSTEM & IDENTITY ---
@@ -391,6 +408,347 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'shaders'
     ],
     content: dailyInfo
+  },
+  {
+    id: 'labs:overview',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Overview',
+    keywords: [
+      'arkalon labs',
+      'labs',
+      'idle game',
+      'facility',
+      'research points',
+      'offline progress',
+      'bigint',
+      'omega convergence',
+      'endless mode',
+      'free to play',
+      'arkalon core',
+      'pwa'
+    ],
+    content: labsOverview
+  },
+  {
+    id: 'labs:generators',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Generators',
+    keywords: [
+      'generators',
+      'equipment',
+      'research desk',
+      'server cluster',
+      'quantum computer',
+      'neural core',
+      'reality engine',
+      'singularity reactor',
+      'arkalon interface',
+      'infinite simulation',
+      'universal constructor',
+      'existence compiler',
+      'dimensional folder',
+      'chronos synchronizer',
+      'vacuum fluctuator',
+      'dark matter synthesizer',
+      'stellar harvester',
+      'galactic engine',
+      'multiversal conduit',
+      'planck epoch projector',
+      'chaos weaver',
+      'absolute void compressor',
+      'milestones',
+      'century mutations',
+      'bulk buy',
+      'max all',
+      'yield'
+    ],
+    content: labsGenerators
+  },
+  {
+    id: 'labs:modules',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Generator Modules',
+    keywords: [
+      'generator modules',
+      'modules',
+      'output boost',
+      'cost discount',
+      'cross-boost',
+      'synergy links',
+      'overdrive',
+      'maxed set',
+      'upgrade all',
+      'module cap'
+    ],
+    content: labsModules
+  },
+  {
+    id: 'labs:synthesizers',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Synthesizers',
+    keywords: [
+      'synthesizers',
+      'dust condenser',
+      'sub-space dredger',
+      'cosmic telemetry array',
+      'entropic crucible',
+      'artifact dust',
+      'operation points',
+      'particle collider',
+      'probe scan speed'
+    ],
+    content: labsSynthesizers
+  },
+  {
+    id: 'labs:research',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Research Matrix',
+    keywords: [
+      'research',
+      'research matrix',
+      'research nodes',
+      'study time',
+      'research queue',
+      'parallel research',
+      'infinite nodes',
+      'computation branch',
+      'energy branch',
+      'reality branch',
+      'arkalon branch',
+      'o6 bypass',
+      'node o10'
+    ],
+    content: labsResearch
+  },
+  {
+    id: 'labs:prestige',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Prestige',
+    keywords: [
+      'prestige',
+      'reality recalibration',
+      'timeline severance',
+      'singular synthesis',
+      'arkalon resonance',
+      'chronal fractures',
+      'omni-spars',
+      'resonance memory',
+      'prestige reset',
+      'ar gain',
+      'cf gain',
+      'os gain'
+    ],
+    content: labsPrestige
+  },
+  {
+    id: 'labs:prestige-upgrades',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Prestige Upgrades',
+    keywords: [
+      'prestige upgrades',
+      'ar upgrades',
+      'cf upgrades',
+      'os upgrades',
+      'quantum overdrive',
+      'harmonic resonance cap',
+      'challenge accelerant',
+      'bulk procurement',
+      'deep research slots',
+      'the automated lab'
+    ],
+    content: labsPrestigeUpgrades
+  },
+  {
+    id: 'labs:automation',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Automation',
+    keywords: [
+      'automation',
+      'auto-buy',
+      'auto-research',
+      'auto-module buyer',
+      'auto-prestige',
+      'auto-dyson swarm',
+      'auto-launch probe',
+      'smart auto-prestige',
+      'pps stall',
+      'multiplier mode',
+      'fixed ar mode'
+    ],
+    content: labsAutomation
+  },
+  {
+    id: 'labs:relics',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Relics',
+    keywords: [
+      'relics',
+      'relic slots',
+      'relic levels',
+      'artifact dust',
+      'void compass',
+      'class resonance',
+      'loadout presets',
+      'relic master',
+      'relic pity'
+    ],
+    content: labsRelics
+  },
+  {
+    id: 'labs:anomalies',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Anomalies',
+    keywords: [
+      'anomalies',
+      'quantum surge',
+      'temporal distortion',
+      'containment breach',
+      'arkalon resonance anomaly',
+      'operation anomalies',
+      'fused anomalies',
+      'buff power',
+      'anomaly duration',
+      'particle collider'
+    ],
+    content: labsAnomalies
+  },
+  {
+    id: 'labs:excavation',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Excavation',
+    keywords: [
+      'excavation',
+      'probes',
+      'safe sectors',
+      'unstable rifts',
+      'void depths',
+      'singularity rift',
+      'omega horizon',
+      'aegis shielding',
+      'tachyon thrusters',
+      'deep-core siphon',
+      'veteran ranks',
+      'probe salvage'
+    ],
+    content: labsExcavation
+  },
+  {
+    id: 'labs:megaprojects',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Megaprojects',
+    keywords: [
+      'megaprojects',
+      'chronos array',
+      'arkalon matrix mirror',
+      'matrix mirror',
+      'omega singularity sphere',
+      'omega sphere',
+      'dyson swarm',
+      'allocation',
+      'construction cost',
+      'spacetime siphon'
+    ],
+    content: labsMegaprojects
+  },
+  {
+    id: 'labs:operations',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Anomalous Operations',
+    keywords: [
+      'anomalous operations',
+      'operations',
+      'operation points',
+      'cosmic retuning',
+      'chrono-freeze flux',
+      'solar flare overload',
+      'gravity sink collapse',
+      'matrix inversion',
+      'operation artifacts',
+      'empirical compass',
+      'chronos loom',
+      'anomalous lens',
+      'arkalon core synapse',
+      'cosmic sinks',
+      'singularity attunement',
+      'temporal extension',
+      'cosmic titles'
+    ],
+    content: labsOperations
+  },
+  {
+    id: 'labs:challenges',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Challenges',
+    keywords: [
+      'challenges',
+      'standard challenges',
+      'advanced challenges',
+      'extreme challenges',
+      'mutator sandbox',
+      'challenge target',
+      'challenge snapshot',
+      'challenge rewards',
+      'challenge accelerant',
+      'void protocol',
+      'final observation',
+      'recursive collapse',
+      'manual labor',
+      'blind research',
+      'telemetry starvation'
+    ],
+    content: labsChallenges
+  },
+  {
+    id: 'labs:progression',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Progression',
+    keywords: [
+      'progression',
+      'eras',
+      'achievements',
+      'number tiers',
+      'victory',
+      'endless mode',
+      'omega convergence',
+      'offline progression'
+    ],
+    content: labsProgression
+  },
+  {
+    id: 'labs:settings',
+    appSlug: 'labs',
+    title: 'Arkalon Labs Settings',
+    keywords: [
+      'settings',
+      'themes',
+      'notation',
+      'volume',
+      'save',
+      'export save',
+      'import save',
+      'hard reset',
+      'hotkeys',
+      'tab guard',
+      'pwa install'
+    ],
+    content: labsSettings
+  },
+  {
+    id: 'labs:faq',
+    appSlug: 'labs',
+    title: 'Arkalon Labs FAQ',
+    keywords: [
+      'labs faq',
+      'how to play labs',
+      'labs help',
+      'restore progress',
+      'reset labs',
+      'labs nickname',
+      'labs offline',
+      'labs bugs',
+      'labs feedback'
+    ],
+    content: labsFaq
   }
-  // Future apps (e.g. labs, td, realms) plug directly into this registry
+  // Future apps (e.g. td, realms) plug directly into this registry
 ]
