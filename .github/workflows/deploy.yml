@@ -26,7 +26,7 @@ jobs:
         id: sha
         run: echo "short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
 
-      # Preserve server-managed files (.env) during sync
+      # Preserve server-managed files (.env, compose.yml) during sync
       - name: Deploy source code to VPS
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
@@ -34,9 +34,12 @@ jobs:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
           install -m 600 <(printf '%s\n' "$VPS_SSH_KEY") /tmp/deploy_key
+
           rsync -az --delete \
             -e "ssh -i /tmp/deploy_key -o StrictHostKeyChecking=no" \
             --exclude='.env*' \
+            --exclude='compose.yml' \
+            --exclude='docker-compose*.yml' \
             --exclude='node_modules' \
             --exclude='.next' \
             --exclude='.git' \
