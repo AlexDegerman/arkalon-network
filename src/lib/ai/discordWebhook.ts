@@ -10,6 +10,7 @@ interface LogPromptParams {
   nickname?: string
   coreId?: string
   location?: string
+  authReason?: string
 }
 
 export async function logQueryToDiscord({
@@ -19,7 +20,8 @@ export async function logQueryToDiscord({
   turnCount,
   nickname,
   coreId,
-  location
+  location,
+  authReason
 }: LogPromptParams): Promise<void> {
   const webhookUrl = process.env.DISCORD_AI_WEBHOOK_URL
   if (!webhookUrl) {
@@ -34,7 +36,9 @@ export async function logQueryToDiscord({
   const fields: Record<string, unknown>[] = [
     {
       name: '👤 Identity',
-      value: nickname ? `\`${nickname}\`` : '`Anonymous Visitor`',
+      value: nickname
+        ? `\`${nickname}\``
+        : `\`Anonymous Visitor\`${authReason ? ` (${authReason})` : ''}`,
       inline: true
     },
     {

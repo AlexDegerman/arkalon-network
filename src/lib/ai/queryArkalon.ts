@@ -91,9 +91,12 @@ export async function queryArkalonAction(
     let nickname: string | undefined
     let coreId: string | undefined
     let location: string | undefined
-
+    let authReason: string | undefined
     try {
       const ownership = await validateOwnership()
+      if (!ownership.valid) {
+        authReason = ownership.reason
+      }
       if (ownership.valid) {
         coreId = ownership.coreId
         const banned = await isBanned(ownership.coreId, 'ai')
@@ -121,7 +124,10 @@ export async function queryArkalonAction(
           location = [town, country].filter(Boolean).join(', ') || undefined
         }
       }
-    } catch {}
+    } catch (err) {
+      console.error('[queryArkalonAction:identity]', err)
+      authReason = 'error'
+    }
 
     const userTurnCount = parsed.data.filter((m) => m.role === 'user').length
 
@@ -147,7 +153,8 @@ export async function queryArkalonAction(
         turnCount: userTurnCount,
         nickname,
         coreId,
-        location
+        location,
+        authReason
       })
     })().catch(() => {})
 

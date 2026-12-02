@@ -14,9 +14,8 @@ export async function buildContext(
   query: string,
   turnCount: number = 1
 ): Promise<{ context: string; source: string }> {
-  const activeApps = PUBLIC_APPS.filter(
-    (app) => app.status === 'online' || app.status === 'development'
-  )
+  const liveApps = PUBLIC_APPS.filter((app) => app.status === 'online')
+  const inDevApps = PUBLIC_APPS.filter((app) => app.status === 'development')
   const upcomingApps = PUBLIC_APPS.filter((app) => app.status === 'coming_soon')
 
   const relevantChunks = retrieveRelevantChunks(query, 3)
@@ -41,12 +40,15 @@ export async function buildContext(
       ${turnGuidance}
 
       <ecosystem_overview>
-        <active_applications>
-          ${activeApps.map((app) => `<app slug="${app.slug}" name="${app.name}" status="${app.status}" url="${app.route}">${app.shortDescription}</app>`).join('\n    ')}
-        </active_applications>
-        <upcoming_applications>
-          ${upcomingApps.map((app) => `<app slug="${app.slug}" name="${app.name}" url="${app.route}">${app.shortDescription}</app>`).join('\n    ')}
-        </upcoming_applications>
+        <live_applications note="deployed and playable — the only apps that may be linked">
+        ${liveApps.map((app) => `<app slug="${app.slug}" name="${app.name}" status="${app.status}" url="${app.route}">${app.shortDescription}</app>`).join('\n')}
+        </live_applications>
+        <in_development note="actively being built but NOT live — no public URL exists, never link">
+        ${inDevApps.map((app) => `<app slug="${app.slug}" name="${app.name}" status="${app.status}">${app.shortDescription}</app>`).join('\n')}
+        </in_development>
+        <upcoming_applications note="design/experimental phase only — NOT in active development, no public URL, never link">
+        ${upcomingApps.map((app) => `<app slug="${app.slug}" name="${app.name}" status="${app.status}">${app.shortDescription}</app>`).join('\n')}
+      </upcoming_applications>
         <system_routes>
           <route name="Hub Directory" url="https://network.rpsleague.fi" path="/" />
           <route name="Feedback &amp; Bug Reports" url="https://network.rpsleague.fi/feedback" path="/feedback" />
