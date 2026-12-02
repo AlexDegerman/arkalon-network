@@ -41,8 +41,6 @@ jobs:
             --exclude='.vscode' \
             --exclude='assets' \
             --exclude='*.log' \
-            --exclude='*.mp4' \
-            --exclude='*.gif' \
             ./ "${VPS_USER}@${VPS_HOST}:/opt/arkalon/arkalon-network/"
           rm -f /tmp/deploy_key
 
