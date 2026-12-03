@@ -100,7 +100,8 @@ describe('createCoreIdentityAction', () => {
       'TestNickname',
       'Short123',
       null,
-      null
+      null,
+      'network'
     )
     expect(setCoreIdCookie).toHaveBeenCalledWith('new-uuid')
     expect(setSessionCookie).toHaveBeenCalledWith('signed-token')
