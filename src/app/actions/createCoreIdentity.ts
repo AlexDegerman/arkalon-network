@@ -64,7 +64,8 @@ export async function createCoreIdentityAction(): Promise<CreateIdentityResult> 
       nickname,
       shortId,
       town,
-      country
+      country,
+      'network'
     )
 
     // Store only the token hash server-side while keeping the signed token client-side
