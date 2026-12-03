@@ -21,7 +21,15 @@ export async function createCoreIdentity(
       country || null
     ]
   )
-  return result.rows[0].id
+  const coreId = result.rows[0].id
+  console.log('[INFO] New Arkalon Core identity provisioned', {
+    coreId,
+    shortId,
+    nickname,
+    signupTown: town ?? null,
+    signupCountry: country ?? null
+  })
+  return coreId
 }
 
 export async function updateLastSeen(coreId: string): Promise<void> {
