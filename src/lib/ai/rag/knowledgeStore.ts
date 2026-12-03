@@ -632,7 +632,9 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'tachyon thrusters',
       'deep-core siphon',
       'veteran ranks',
-      'probe salvage'
+      'probe salvage',
+      'dust',
+      'artifact dust'
     ],
     content: labsExcavation
   },
