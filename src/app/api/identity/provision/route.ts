@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    let body: { coreId?: string } = {}
+    let body: { coreId?: string; sourceApp?: string } = {}
     try {
       body = await req.json()
     } catch {}
@@ -39,7 +39,16 @@ export async function POST(req: Request) {
     const recoveryCode = generateRecoveryCode()
     const nickname = generateNickname()
     const shortId = generateShortId()
-    const coreId = await createCoreIdentity(recoveryCode, nickname, shortId)
+    const sourceApp =
+      typeof body.sourceApp === 'string' ? body.sourceApp.slice(0, 32) : null
+    const coreId = await createCoreIdentity(
+      recoveryCode,
+      nickname,
+      shortId,
+      null,
+      null,
+      sourceApp
+    )
 
     const sessionToken = signSessionToken(coreId)
     const sessionTokenHash = hashSessionToken(sessionToken)
