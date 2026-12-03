@@ -137,7 +137,10 @@ export default function ShowcasePage() {
             poster="/brand/showcase.png"
             className="w-full h-full object-contain bg-black"
           >
-            <source src="/brand/showcase.mp4" type="video/mp4" />
+            <source
+              src="/brand/showcase.mp4"
+              type='video/mp4; codecs="avc1.640020, mp4a.40.2"'
+            />
             Your browser does not support the video tag.
           </video>
         </div>
@@ -159,7 +162,10 @@ export default function ShowcasePage() {
             poster="/labs-showcase.jpg"
             className="w-full h-full object-contain bg-black"
           >
-            <source src="/labs-showcase.mp4" type="video/mp4" />
+            <source
+              src="/labs-showcase.mp4"
+              type='video/mp4; codecs="avc1.640020, mp4a.40.2"'
+            />
             Your browser does not support the video tag.
           </video>
         </div>
