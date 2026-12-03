@@ -65,7 +65,7 @@ A: Unlocked by completing EC4, it lets you compose custom restriction sets from 
 Q: Do relics reset on prestige?
 A: No. Unlocked relics, levels, presets, and Artifact Dust persist through all three prestige tiers. Tier II and Tier III empty your sockets but keep the collection, so use Loadout Presets to re-equip in one click.
 Q: How do I farm Artifact Dust?
-A: Dust Condensers and Sub-Space Dredgers produce it passively, scaled by run Era, Dyson Swarm levels, and the Relic Master achievement, and probe scans award it directly. Dust upgrades relics and powers the Particle Collider.
+A: Buy Dust Condensers (10,000 RP each, +1 Dust/min) in the Synthesizers tab, the second tab beside Generators in the Facility Equipment panel. The tab appears once Relics & Artifacts unlocks, which requires resolving your first anomaly or completing Node O1. Dust income scales with run Era, Dyson Swarm levels, and the Relic Master achievement; Sub-Space Dredgers and Excavation probe scans add more. Dust upgrades relics and powers the Particle Collider.
 Q: How do I get the Void Compass relic?
 A: It is excavation-exclusive, dropping from Unstable Rifts, Void Depths, Singularity Rift, and Omega Horizon scans, with deterministic pity guaranteeing it by your 8th completed risk-sector scan. Duplicate rolls convert to bonus Dust.
 Q: Which probes should I run?

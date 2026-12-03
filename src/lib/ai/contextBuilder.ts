@@ -12,13 +12,13 @@ const APP_DISPLAY_NAMES: Record<string, string> = {
 
 export async function buildContext(
   query: string,
-  turnCount: number = 1
+  turnCount: number = 1,
+  priorQuery = ''
 ): Promise<{ context: string; source: string }> {
   const liveApps = PUBLIC_APPS.filter((app) => app.status === 'online')
   const inDevApps = PUBLIC_APPS.filter((app) => app.status === 'development')
   const upcomingApps = PUBLIC_APPS.filter((app) => app.status === 'coming_soon')
-
-  const relevantChunks = retrieveRelevantChunks(query, 3)
+  const relevantChunks = retrieveRelevantChunks(query, 3, priorQuery)
 
   const primaryChunk = relevantChunks[0]
   const source = primaryChunk
@@ -33,8 +33,8 @@ export async function buildContext(
       CRITICAL HARD RULE: DO NOT ask any follow-up questions, do NOT ask the user what they want to analyze, and do NOT prompt for more input. The consultation sequence terminates after this message.
       </turn_guidance>`
       : `<turn_guidance status="ACTIVE_TURN">
-      This is Turn ${turnCount} of 3. You may provide your answer and ask at most ONE concise clarifying question if needed.
-      </turn_guidance>`
+          This is Turn ${turnCount} of 3. Answer the query completely, then stop. Ask a question ONLY if the query cannot be answered without missing information, and never ask about the player's plans or preferences.
+          </turn_guidance>`
 
   const context = `
       ${turnGuidance}

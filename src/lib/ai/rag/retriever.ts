@@ -155,11 +155,17 @@ const APP_TRIGGERS: Record<string, string[]> = {
     'extreme challenge',
     'sc1',
     'ac1',
+    'ac5',
     'ec1',
     'ec4',
     'o10',
     'mutator sandbox',
-    'sandbox'
+    'sandbox',
+    'dust',
+    'synthesize',
+    'condenser',
+    'dredger',
+    'crucible'
   ],
   'tower-defense': ['tower', 'defense', 'td', 'path', 'turret'],
   realms: ['realms', 'roguelike', 'rpg', 'dungeon', 'realtime'],
@@ -197,23 +203,27 @@ const STOP_WORDS = new Set([
 
 export function retrieveRelevantChunks(
   query: string,
-  maxResults = 3
+  maxResults = 3,
+  priorQuery = ''
 ): KnowledgeChunk[] {
   const q = query.toLowerCase()
+  const prior = priorQuery.toLowerCase()
   const words = q.split(/\W+/).filter((w) => w.length > 2 && !STOP_WORDS.has(w))
-
   const detectedApps = new Set<string>()
+  const carriedApps = new Set<string>()
   for (const [appSlug, triggers] of Object.entries(APP_TRIGGERS)) {
     if (triggers.some((trigger) => q.includes(trigger))) {
       detectedApps.add(appSlug)
+    } else if (triggers.some((trigger) => prior.includes(trigger))) {
+      carriedApps.add(appSlug)
     }
   }
-
   const scored = KNOWLEDGE_REGISTRY.map((chunk) => {
     let score = 0
-
     if (detectedApps.has(chunk.appSlug)) {
       score += 15
+    } else if (carriedApps.has(chunk.appSlug)) {
+      score += 8
     }
 
     if (q.includes(chunk.title.toLowerCase())) {

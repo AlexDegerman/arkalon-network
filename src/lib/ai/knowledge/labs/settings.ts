@@ -145,8 +145,9 @@ Core hotkeys:
 7. AUTO-PRESTIGE CALIBRATION (3 Trigger Modes)
 ================================================================================
 Smart Auto-Prestige is an OS-gated automation system that executes
-Tier I, II, or III prestiges automatically when configured thresholds
+Tier I and Tier II prestiges automatically when configured thresholds
 are met. Each tier has an independent toggle in the Automation panel.
+Tier III Singular Synthesis is always performed manually.
 
 TRIGGER MODES (Tier I only):
 
@@ -163,7 +164,7 @@ TRIGGER MODES (Tier I only):
     Triggers only when RP/sec growth stalls at <= 1% over a 15-second
     rolling window, after a minimum 45-second run.
 
-SAFETY GUARDS (applied to all 3 tiers):
+SAFETY GUARDS (applied to both automated tiers):
 
   MINIMUM RUN DURATION: 15 seconds — prevents prestige spam on boot.
   MEGAPROJECT HOLD: One-time megaprojects with active allocation or
@@ -177,19 +178,14 @@ SAFETY GUARDS (applied to all 3 tiers):
     Pause" aborts the prestige and disables the tier's auto-prestige
     toggle.
 
-TIER II / III THRESHOLDS:
-
-  Tier II triggers when projected CF >= \`autoPrestigeTargetCF\` (default 10).
-  Tier III triggers when projected OS >= \`autoPrestigeTargetOS\` (default 10).
-
-  \`autoPrestigeWaitForHigher\` (HOLD T2, default: true): While Tier III
-  auto-prestige is enabled and unlocked, Tier II auto-prestige is held
-  so the run climbs straight to Singular Synthesis.
+TIER II THRESHOLD:
+Tier II triggers when projected CF >= \`autoPrestigeTargetCF\` (default 10).
+When both tiers qualify simultaneously, Tier II executes first.
 
 ================================================================================
 8. AUTOMATION SUITE (12 Toggleable Systems)
 ================================================================================
-The Automation slice holds 12 boolean toggles. Each automation has a
+The Automation slice holds 11 boolean toggles. Each automation has a
 dedicated interval (1-5 seconds) and only runs when the tab is the
 active owner. Shop-driven automations are suspended when
 \`prestigeUpgradesDisabled\` is active.
@@ -227,7 +223,7 @@ AUTO-LAUNCH PROBE — 1s interval, SC12 Tier 3.
 AUTO-DYSON SWARM — 1s interval, OS \`auto_dyson_swarm\`.
   Activates the Arkalon Dyson Swarm megaproject whenever the bay is idle.
 
-AUTO-PRESTIGE TIER I / II / III — 1s interval, OS-gated.
+AUTO-PRESTIGE TIER I / II — 1s interval, OS-gated.
   See section 7 for full calibration rules.
 
 ================================================================================

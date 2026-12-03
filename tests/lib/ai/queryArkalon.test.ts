@@ -61,7 +61,7 @@ describe('queryArkalonAction', () => {
       expect(result.source).toBe('Arkalon Core')
     }
 
-    expect(buildContext).toHaveBeenCalledWith('What is Arkalon?', 1)
+    expect(buildContext).toHaveBeenCalledWith('What is Arkalon?', 1, '')
     expect(generateWithFallback).toHaveBeenCalled()
     expect(setCache).toHaveBeenCalled()
   })
@@ -126,8 +126,12 @@ describe('queryArkalonAction', () => {
     const result = await queryArkalonAction(messages)
 
     expect(result.status).toBe('success')
-    // Expect 2 user turns to be passed to buildContext
-    expect(buildContext).toHaveBeenCalledWith('Tell me about Daily.', 2)
+    // Expect 2 user turns and the prior user query to be passed to buildContext
+    expect(buildContext).toHaveBeenCalledWith(
+      'Tell me about Daily.',
+      2,
+      'what games exist?'
+    )
   })
 
   it('returns error when fallback model chain throws an unhandled error', async () => {

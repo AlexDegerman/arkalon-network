@@ -129,11 +129,18 @@ export async function queryArkalonAction(
       authReason = 'error'
     }
 
-    const userTurnCount = parsed.data.filter((m) => m.role === 'user').length
-
+    const userTurnCount = parsed.data.filter(
+      (m) => m.role === 'user'
+    ).length
+    const priorQuery = parsed.data
+      .slice(0, -1)
+      .filter((m) => m.role === 'user')
+      .map((m) => m.content.toLowerCase())
+      .join(' ')
     const { context, source: fallbackSource } = await buildContext(
       latestMessage,
-      userTurnCount
+      userTurnCount,
+      priorQuery
     )
     const rawResponse = await generateWithFallback(parsed.data, context)
 

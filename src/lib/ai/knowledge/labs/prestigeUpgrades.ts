@@ -1,6 +1,6 @@
 export const labsPrestigeUpgrades = `
 SYSTEM DEFINITIONS: ARKALON LABS PRESTIGE UPGRADE SHOPS
-The three prestige tiers each fund a permanent upgrade shop: 15 Arkalon Resonance (AR) upgrades, 11 Chronal Fracture (CF) upgrades, and 6 Omni-Spar (OS) upgrades, for 32 total. Every purchase is permanent within its tier's retention rules and immediately recalculates facility output.
+The three prestige tiers each fund a permanent upgrade shop: 15 Arkalon Resonance (AR) upgrades, 11 Chronal Fracture (CF) upgrades, and 5 Omni-Spar (OS) upgrades, for 31 total. Every purchase is permanent within its tier's retention rules and immediately recalculates facility output.
 --- COST FORMULA ---
 - One-time upgrades (max level 1) cost their flat base price.
 - Multi-level upgrades without an exponential factor scale linearly: baseCost x (currentLevel + 1). Level 1 of a 10 AR upgrade costs 10 AR, level 2 costs 20 AR, level 10 costs 100 AR.
@@ -38,7 +38,7 @@ Auto-Upgrade Relics | 35 CF | 1 | Automatically upgrades unlocked relics with Ar
 Megaproject Efficiency | 35 CF (linear) | 3 | Megaproject construction costs -10% per level (-30% at Lv3).
 Deep Research Slots | 40 CF | 1 | Unlocks the 3rd parallel research slot, which must study a different branch from the other two.
 Auto-Module Buyer | 50 CF | 1 | Buys the single cheapest affordable module upgrade every second.
---- OMNI-SPAR SHOP (6 UPGRADES) ---
+--- OMNI-SPAR SHOP (5 UPGRADES) ---
 The OS shop opens after your first Singular Synthesis. Every OS upgrade survives all future prestiges.
 Name | Base Cost | Max Level | Effect
 Dimensional Transcendence | 5 OS | 1 | Cost growth factors -0.05 on every generator, down to the 1.01 floor.
@@ -46,7 +46,6 @@ The Automated Lab | 8 OS | 1 | Unlocks Smart Auto-Prestige for Tier I with Fixed
 Exponential Catalyst | 10 OS | 1 | Adds +0.15 + 0.08 x log10(1 + total OS earned) to the production exponent, capped at +0.75.
 Auto-Dyson Swarm | 12 OS | 1 | Automatically starts Arkalon Dyson Swarm construction whenever the megaproject bay is idle.
 Automated Timeline Severance | 20 OS | 1 | Auto-executes Tier II prestiges at your target CF yield. Requires The Automated Lab.
-Automated Singular Synthesis | 30 OS | 1 | Auto-executes Tier III prestiges at your target OS yield. Requires Automated Timeline Severance.
 --- RETENTION ACROSS PRESTIGE ---
 - Tier I keeps every AR, CF, and OS upgrade.
 - Tier II zeroes your AR balance but keeps all AR and CF upgrades, banking your counted AR as the permanent Resonance Memory floor first.
@@ -61,7 +60,7 @@ Automated Singular Synthesis | 30 OS | 1 | Auto-executes Tier III prestiges at y
 --- RELIC & AUTOMATION HOOKS ---
 - Spending 50 total AR awards Relic 7 (Sierpinski Gasket Node). Spending 10 total OS awards Relic 18 (Galactic Hub).
 - Six shop purchases unlock automation toggles directly: Auto-Buy (Basic), Auto-Research Queue, Auto-Module Buyer, Auto-Buy Synthesizers, Auto-Upgrade Relics, and Auto-Dyson Swarm.
-- The three OS automation upgrades chain in order: The Automated Lab, then Automated Timeline Severance, then Automated Singular Synthesis.
+- The two OS automation upgrades chain in order: The Automated Lab, then Automated Timeline Severance. Tier III Singular Synthesis is always performed manually.
 - Node E5 (+0.5% global RP per counted AR) and Super-Symmetry both scale with the Harmonic Resonance Cap, so raising the cap multiplies the value of every AR spent.
 Q: What should I buy with my first 5 AR?
 A: Two levels of Generator Priming (2 AR then 3 AR) gives 1.82x output immediately, and because spent AR still counts toward the passive bonus you lose nothing by spending it.

@@ -494,6 +494,9 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'cosmic telemetry array',
       'entropic crucible',
       'artifact dust',
+      'dust',
+      'relic dust',
+      'synthesize',
       'operation points',
       'particle collider',
       'probe scan speed'

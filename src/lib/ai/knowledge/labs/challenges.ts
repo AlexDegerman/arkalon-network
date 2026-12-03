@@ -9,8 +9,9 @@ Arkalon Laboratories features 24 restricted-run challenges across three tiers, p
 - Persistent Carry-Over: Permanent module levels, AR/CF/OS upgrades (unless disabled), unlocked relics (unless disabled), achievements, and past challenge rewards remain active. Prestige starter perks and retained research are suppressed inside challenges, and megaproject construction is suspended.
 - Challenge Accelerant (AR upgrade, 250 AR): Reduces challenge RP targets by 25% (suspended in AC2 and EC1, where prestige upgrades are disabled).
 - Readiness Benchmarks: Cards compare your peak lifetime RP against the next target (weighted for heavy restrictions) to show TRIVIAL, READY, DOABLE, BRUTAL, or IMPOSSIBLE, alongside fastest completion time.
+- Starting Capital: Every challenge run begins with 35 RP multiplied by the run's generator cost multiplier, so cost-inflated challenges stay playable from the first purchase. AC5 (10x costs) therefore starts with 350 RP, covering the first two Research Desks at 150 and 173 RP.
+- Research-Gated Capital: AC1 and AC8 start with 200 RP instead, or 6,000 RP once SC2 Tier 1 is complete, so a study can be funded before any generator output exists.
 - AC1 and AC8 include a free 30-second Telemetry Calibration study so research-gated production never softlocks.
-- Arkalon provides rules, restrictions, carry-over mechanics, and readiness context, but does not give direct step-by-step challenge solutions.
 --- STANDARD CHALLENGES (SC1-SC12) ---
 - SC1 Manual Labor (3 tiers, base 1M RP): No generators above Tier 3. Reward: 2x compounding base output to Tiers 1-3 and +5% global RP per tier.
 - SC2 Blind Research (3 tiers, base 5M RP): Research disabled. Reward: Tier-1 nodes instant (0s) inside challenges, -10% all study times, and +10% global RP per tier.
@@ -29,7 +30,7 @@ Arkalon Laboratories features 24 restricted-run challenges across three tiers, p
 - AC2 Closed System (3 tiers, base 10^12 RP): Prestige upgrades disabled. Reward: AR upgrade effectiveness +20% per tier.
 - AC3 Chronal Freeze (3 tiers, base 10^10 RP): Research timers only tick while an anomaly is active (at 5x speed). Reward: -20% all research study times per tier.
 - AC4 Depth Restriction (3 tiers, base 10^18 RP): Only generators 1-5 available. Reward: Generators 1-5 base output tripled per tier.
-- AC5 Module Overload (3 tiers, base 10^20 RP): Installed module levels doubled, but generator costs 10x. Reward: Core module cap raised by +1 per tier (max Level 8).
+- AC5 Module Overload (3 tiers, base 10^20 RP): Installed module levels are doubled and generator costs are 10x. Modules stay unlocked and purchasable for the whole run; only SC4, EC1, and EC4 disable them. Reward: Core module cap raised by +1 per tier (max Level 8).
 - AC6 Relic Dependency (3 tiers, base 10^16 RP): Base generator output replaced by 2% per equipped relic level (0 without relics). Reward: +1 free relic level to all unlocked relics per completion and unlocks Auto-Equip Relic.
 - AC7 Anomaly Storm (3 tiers, base 10^14 RP): Anomalies spawn every 60s and last 10s. Reward: +15% anomaly buff power per tier.
 - AC8 Combined Entropy (1 tier, 10^22 RP): AC1 + AC3 combined. Reward: +1 research queue slot and +0.1 global production exponent.

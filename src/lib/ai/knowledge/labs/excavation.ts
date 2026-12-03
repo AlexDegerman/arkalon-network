@@ -37,11 +37,11 @@ The installed subsystem persists on the probe between expeditions and is preserv
 5 Apex Drone | 15 | +25% | 1.5x
 Only successful expeditions count toward rank. Effective success chance is the sector base rate plus the rank bonus, hard-capped at 95%, so risk sectors always retain a failure chance.
 --- YIELD MULTIPLIERS ---
-Probe Dust = sector roll x veteran rank multiplier x Siphon (1.5 if installed) x Era bonus x Dyson Swarm bonus x Relic Master bonus x speed overflow.
+Probe Dust = sector roll x veteran rank multiplier x Siphon (1.5 if installed) x Era bonus x Dyson Swarm bonus x Relic Master bonus x speed overflow x Stellar Cartograph (1.1 if owned).
 - Era bonus: +50% per current run Era above Era 1 (Era 7 = 4x). Resets with your run on prestige.
 - Dyson Swarm: +25% per Swarm level, permanent.
 - Relic Master achievement (all 20 relics): +15%.
-Probe Operation Points = sector roll x veteran rank multiplier x speed overflow only. Era, Swarm, and the Entropic Crucible amplifier do not apply to probe yields.
+Probe Operation Points = sector roll x veteran rank multiplier x Harmonic Seals (+5% per Seal) x Epoch Anchor (1.15 if owned) x Stellar Cartograph (1.1 if owned). Era, Swarm, speed overflow, and the Entropic Crucible amplifier do not apply to probe Operation Points.
 --- FAILURE, SALVAGE & REPAIR ---
 A failed scan pays salvage Dust instead of the full yield: 0 in Safe Sectors and Unstable Rifts, 40 in Void Depths, 150 in Singularity Rift, and 600 in Omega Horizon, scaled by Era, Dyson Swarm, and speed overflow. The probe then enters its repair cycle and cannot launch until it completes. Aegis Shielding halves that downtime, which is the standard subsystem for Omega Horizon farming.
 --- VOID COMPASS PITY & DUPLICATE SALVAGE ---

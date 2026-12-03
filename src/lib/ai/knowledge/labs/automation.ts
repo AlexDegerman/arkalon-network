@@ -1,7 +1,7 @@
 export const labsAutomation = `
 SYSTEM DEFINITIONS: ARKALON LABS AUTOMATION SUITE
-Automation is a set of 12 independent toggles managed in the Automation panel inside the Prestige workspace (Tier I tab). The panel appears after your first Reality Recalibration; each system stays locked until its specific prestige upgrade or challenge reward is earned. Every toggle runs on its own interval inside the 100ms simulation tick.
---- THE 12 SYSTEMS (Name | Interval | Unlock | Behavior) ---
+Automation is a set of 11 independent toggles managed in the Automation panel inside the Prestige workspace (Tier I tab). The panel appears after your first Reality Recalibration; each system stays locked until its specific prestige upgrade or challenge reward is earned. Every toggle runs on its own interval inside the 100ms simulation tick.
+--- THE 11 SYSTEMS (Name | Interval | Unlock | Behavior) ---
 Auto-Buy (Basic) | 5s | AR Auto-Buy (Basic), 75 AR | Buys 1 unit of the cheapest affordable generator, respecting active challenge tier, type, and quantity limits.
 Auto-Buy (Optimal) | 2s | SC6 Asset Cap Tier 3 | Buys the generator with the highest marginal RP/sec per RP spent, limited by your RP reserve percentage.
 Auto-Buy Synthesizers | 5s | CF Auto-Buy Synthesizers, 20 CF | Buys 1 unit of the cheapest affordable unlocked Synthesizer.
@@ -12,21 +12,19 @@ Auto-Upgrade Relics | 1s | CF Auto-Upgrade Relics, 35 CF | Upgrades the cheapest
 Auto-Launch Probe (Safe) | 1s | SC12 Total Isolation Tier 3 | Launches every idle probe to your selected sector, preserving each probe's installed subsystem.
 Auto-Dyson Swarm | 1s | OS Auto-Dyson Swarm, 12 OS | Starts Arkalon Dyson Swarm construction whenever the megaproject bay is idle.
 Auto-Prestige Tier I | 1s | OS The Automated Lab, 8 OS | Executes Tier I resets according to your Smart Auto-Prestige calibration.
-Auto-Prestige Tier II | 1s | OS Automated Timeline Severance, 20 OS | Executes Timeline Severance once the projected CF gain reaches your target (default 10 CF).
-Auto-Prestige Tier III | 1s | OS Automated Singular Synthesis, 30 OS | Executes Singular Synthesis once the projected OS gain reaches your target (default 10 OS).
+Auto-Prestige Tier II | 1s | OS Automated Timeline Severance, 20 OS | Executes Timeline Severance once the projected CF gain reaches your target (default 10 CF). Tier III Singular Synthesis is always performed manually.
 --- SMART AUTO-PRESTIGE CALIBRATION ---
 Three selectable Tier I trigger modes, configured in the Automation panel:
 - Fixed AR: fires when the projected AR gain reaches your target (1 to 10,000,000, default 1,000).
 - Multiplier (default): fires when the projected gain reaches your ratio multiplied by a baseline of max(current AR, 25% of Resonance Memory). Ratio range 1-100 in 0.5 steps, default 2x, with a floor of 25 AR and a ceiling of 1.5 Billion AR.
 - PPS Stall: fires after 45 seconds of run time when RP/sec growth stalls at 1% or less across a rolling 15-second window.
-Tier II and Tier III use simple target-yield inputs (1 to 1,000,000, default 10 each). When several tiers qualify simultaneously the highest tier executes first: III, then II, then I.
+Tier II uses a simple target-yield input (1 to 1,000,000, default 10 CF). When both tiers qualify simultaneously, Tier II executes first.
 --- SAFETY GUARDS ---
 - Minimum run length: no auto-prestige fires before 15 seconds of run time, preventing instant reset loops with Chronal Anchor.
 - Cancelable countdown: every trigger opens a 3-second countdown banner with a Cancel & Pause button that switches the responsible automation toggle off.
 - Anomaly grace: while an anomaly has more than 10 seconds remaining, the countdown is held so a reset never destroys an active buff.
 - One-time megaprojects: an active Chronos Array, Matrix Mirror, or Omega Sphere with allocation or absorbed RP always pauses auto-prestige.
 - Dyson Swarm hold: HOLD always pauses auto-prestige while the Swarm is building; SMART (default) only holds when the Swarm can finish within 5 minutes at the current allocation.
-- Hold Tier II: with Tier III automation armed, the HOLD T2 toggle (default on) suppresses Tier II resets so the run climbs straight to Singular Synthesis.
 --- RESERVES & CAPS ---
 Shown once Auto-Buy (Optimal) or Auto-Upgrade Relics is unlocked:
 - Optimal RP Reserve: 0-90% in 5% steps, default 25%. Auto-Buy Optimal only spends the remainder, keeping a liquid buffer for manual purchases.
@@ -35,8 +33,8 @@ Shown once Auto-Buy (Optimal) or Auto-Upgrade Relics is unlocked:
 --- AUTO-LAUNCH TARGETING ---
 Once SC12 Tier 3 is complete, the Excavation bay shows an Auto-Launch Target selector listing every unlocked sector. The chosen sector persists, falls back to Safe Sectors if the target is locked, and each probe keeps its own subsystem (Aegis Shielding, Tachyon Thrusters, or Deep-Core Siphon) on every automatic launch.
 --- PERSISTENCE & CHALLENGES ---
-- All 12 toggles and every calibration value survive Tier I, Tier II, and Tier III prestiges and are stored in your save.
-- Tier III wipes economic upgrades but preserves the six quality-of-life unlocks, so Auto-Buy (Basic), Auto-Research Queue, Auto-Module Buyer, Auto-Buy Synthesizers, and Auto-Upgrade Relics keep working after a Singular Synthesis.
+- All 11 toggles and every calibration value survive Tier I, Tier II, and Tier III prestiges and are stored in your save.
+- Tier III wipes economic upgrades but preserves the six quality-of-life purchases (the five automations below plus Bulk Procurement), so Auto-Buy (Basic), Auto-Research Queue, Auto-Module Buyer, Auto-Buy Synthesizers, and Auto-Upgrade Relics keep working after a Singular Synthesis.
 - Challenge-earned automations (Auto-Buy Optimal, Auto-Equip Relic, Auto-Launch Probe) never depend on prestige upgrades and stay available in every run.
 - AC2 Closed System and EC1 Void Protocol suspend all shop-driven automations for the duration of the run.
 - Auto-prestige is blocked inside every challenge. EC3 Recursive Collapse instead force-resets the run every 5 minutes regardless of your automation settings.

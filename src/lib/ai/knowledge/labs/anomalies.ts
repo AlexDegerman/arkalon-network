@@ -4,7 +4,8 @@ Anomalies are temporary facility-wide surge events that multiply production, res
 --- SPAWN TIMING ---
 - Base spawn window: a random interval between 180 and 360 seconds (3-6 minutes) of facility runtime.
 - Neural Pipeline (AR upgrade, 5 levels): multiplies both ends of the window by 0.95 per level, about 23% shorter at Lv5.
-- Anomalous Lens (Operation artifact, 3,000 PTS): multiplies the window by 0.9.
+- Anomalous Lens (Operation artifact, 15,000 PTS): multiplies the window by 0.9.
+- Void Antenna (Operation artifact, 600,000 PTS): multiplies the window by 0.9.
 - Quantum Die (Relic 6) equipped: -1 second per relic level from the minimum, with a hard floor of 120 seconds.
 - Node O3 (Predictive Synchronization) reveals a live countdown to the next anomaly in the header and footer, and fires an alert with 10 seconds remaining.
 - Anomaly spawn countdowns survive prestige with a 30-second minimum, so a reset never wipes an imminent surge.
@@ -15,12 +16,12 @@ Containment Breach | 20% | 45s | 2.5x global RP production.
 Arkalon Resonance | 20% | 60s | 2x global RP production.
 Temporal Distortion automatically rerolls into Quantum Surge when research is disabled or all 40 standard nodes are already complete, so a spawn is never wasted.
 --- OPERATION ANOMALIES (20% OF SPAWNS ONCE OPERATIONS IS ONLINE) ---
-Each replaces a standard spawn and matches the currently aligned 90-day epoch phase, including manual retunes. All four have a 60-second base duration and equal selection weight within their group.
+Each replaces a standard spawn and matches the currently aligned 3-day epoch phase. Phases rotate automatically and cannot be manually retuned. All four have a 60-second base duration and equal selection weight within their group.
 Chrono-Freeze Flux | 2x RP production and 3x research speed | Ice-blue fracture visuals.
 Solar Flare Overload | 3x output to Energy-class generators only | Golden corona visuals.
 Gravity Sink Collapse | 2.5x global RP production | Violet gravity rings.
 Matrix Inversion | 2x the Arkalon Resonance portion of your multiplier | Matrix code streams.
-While any Operation anomaly is active, Cosmic Telemetry Arrays generate Operation Points 3x faster. Standard and Fused anomalies do not trigger this boost.
+While any Operation anomaly is active, Cosmic Telemetry Arrays generate Operation Points 2x faster. Standard and Fused anomalies do not trigger this boost.
 --- FUSED ANOMALIES (ERA 5+, 10^60 LIFETIME RP) ---
 Once the run passes 10^60 RP, 20% of spawns roll a Fused anomaly instead, chosen 50/50:
 Singularity Surge [Fused] | 60s | 4x global RP production.
@@ -33,6 +34,7 @@ Duration bonuses add onto the base duration, with Node E7 applying first as a mu
 - Temporal Extension cosmic sink: +1s per level, up to 30 levels.
 - Arkalon Matrix Mirror Phase 3: +5s.
 - SC5 challenge reward: +3s per completed tier (3 tiers).
+- Phase Prism (Operation artifact): +10s to Operation anomaly durations.
 - Reality Warden achievement (50 anomalies resolved): +10s.
 Effective duration is clamped between 5 and 180 seconds. Anything above the 180s ceiling is not lost: it converts into buff power instead.
 --- BUFF POWER SCALING & DURATION OVERFLOW ---
@@ -70,9 +72,9 @@ A: Quantum Surge and Singularity Surge [Fused] give the largest raw production j
 Q: Why did my anomaly only last 3 minutes when I stacked so much duration?
 A: Duration hard-caps at 180 seconds. Every extra second above that converts into +2% buff power, so the investment still pays out as a stronger multiplier.
 Q: How do I get anomalies more often?
-A: Neural Pipeline (AR), the Anomalous Lens operation artifact, and an equipped Quantum Die all shorten the spawn window, down to a 120-second floor. The Particle Collider bypasses the timer entirely for Dust.
+A: Neural Pipeline (AR), the Anomalous Lens and Void Antenna operation artifacts, and an equipped Quantum Die all shorten the spawn window, down to a 120-second floor. The Particle Collider bypasses the timer entirely for Dust.
 Q: Do Fused anomalies replace normal ones permanently?
 A: No. From Era 5 onward each spawn has a 20% chance to be Fused and, once Operations is online, a separate 20% chance to be an Operation anomaly. Standard anomalies still make up the majority.
 Q: Does the anomaly multiplier apply to my whole economy?
-A: It multiplies generator RP output (or Energy-class only during Solar Flare Overload), research speed for the temporal types, and the AR-derived bonus during Matrix Inversion. It does not boost Artifact Dust or Operation Point rates, except that Operation anomalies triple Telemetry Arrays.
+A: It multiplies generator RP output (or Energy-class only during Solar Flare Overload), research speed for the temporal types, and the AR-derived bonus during Matrix Inversion. It does not boost Artifact Dust or Operation Point rates, except that Operation anomalies double Telemetry Arrays.
 `

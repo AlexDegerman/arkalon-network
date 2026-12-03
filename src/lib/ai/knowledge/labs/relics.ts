@@ -68,5 +68,5 @@ A: Three matching relics give +35% effect strength and +10% output to that gener
 Q: Why did my sockets empty after prestige?
 A: Tier II and Tier III clear sockets but keep every relic and level. Save your favorite configuration to a preset and reload it in one click.
 Q: How do I farm Artifact Dust for upgrades?
-A: Buy Dust Condensers as soon as the vault unlocks, add Sub-Space Dredgers with Excavation, and push your run Era for the +50%-per-Era multiplier. Omega Horizon probes pay the largest single Dust sums.
+A: Buy Dust Condensers in the Synthesizers tab (the second tab beside Generators in Facility Equipment) as soon as the vault unlocks, add Sub-Space Dredgers with Excavation, and push your run Era for the +50%-per-Era multiplier. Omega Horizon probes pay the largest single Dust sums.
 `

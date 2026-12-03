@@ -13,7 +13,7 @@ OS = floor(10 x (lifetimeRP / 10^85)^0.1): 10 OS at the Tier III threshold.
 Node R8 (Timeline Collapse Protocol) amplifies all three gains by 1 + 4 x (log10(lifetimeRP) / 162)^2, reaching 5x as lifetime RP approaches 10^162.
 Additional AR multipliers: Void Compass relic (+3% per level), CF Resonance Amplification (x1.5 per CF held, minimum 1.5x), EC3 completion (+25%), and the Dimensional Veteran achievement for 50 Tier I resets (+10%).
 --- TIER I RESET & RETAIN ---
-Resets: Research Points and lifetime RP back to the 35 RP start (plus starter perks), all generator quantities and their milestone/Century Mutation progress, active megaproject construction and allocation, the active anomaly buff, the current-run Era, and manual epoch retuning.
+Resets: Research Points and lifetime RP back to the 35 RP start (plus starter perks), all generator quantities and their milestone/Century Mutation progress, active megaproject construction and allocation, the active anomaly buff, and the current-run Era. Operation epoch rotation continues uninterrupted.
 Retains: every research node (standard and Infinite), active study timers and the queue, all installed module levels, all Synthesizers, AR/CF/OS shop upgrades, CF and OS balances, relics with levels, sockets and Artifact Dust, achievements, Anomalous Operations progress, completed megaprojects, Dyson Swarm levels, feature unlocks, automation toggles, and challenge records.
 Your first Tier I reset also unlocks Anomalous Operations and Facility Challenges.
 --- TIER II RESET & RETAIN ---
