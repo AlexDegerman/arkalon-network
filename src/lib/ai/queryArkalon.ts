@@ -144,9 +144,9 @@ export async function queryArkalonAction(
     )
     const rawResponse = await generateWithFallback(parsed.data, context)
 
-    const sourceMatch = rawResponse.match(/\[SOURCE:\s*(.*?)\]/)
-    const source = sourceMatch?.[1] ?? fallbackSource
-    const response = rawResponse.replace(/\[SOURCE:.*?\]/, '').trim()
+    const sourceMatch = rawResponse.match(/\[SOURCE:\s*([^\]]+)\]/i)
+    const source = sourceMatch ? sourceMatch[1].trim() : fallbackSource
+    const response = rawResponse.replace(/\[SOURCE:\s*[^\]]+\]/i, '').trim()
 
     if (isFirstTurn) {
       setCache(cacheKey, response, source)
