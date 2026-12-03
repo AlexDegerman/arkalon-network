@@ -7,7 +7,8 @@ export async function createCoreIdentity(
   nickname: string,
   shortId: string,
   town?: string | null,
-  country?: string | null
+  country?: string | null,
+  sourceApp?: string | null
 ): Promise<string> {
   const result = await pool.query<{ id: string }>(
     `INSERT INTO core_identities (id, short_id, nickname, recovery_code, signup_town, signup_country, created_at, last_seen_at)
@@ -26,6 +27,7 @@ export async function createCoreIdentity(
     coreId,
     shortId,
     nickname,
+    sourceApp: sourceApp ?? null,
     signupTown: town ?? null,
     signupCountry: country ?? null
   })
