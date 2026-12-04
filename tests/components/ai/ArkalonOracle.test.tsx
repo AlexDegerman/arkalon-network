@@ -7,9 +7,15 @@ vi.mock('@/lib/ai/queryArkalon', () => ({
   queryArkalonAction: vi.fn()
 }))
 
+const mockPush = vi.fn()
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: mockPush })
+}))
+
 describe('ArkalonOracle Component', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    sessionStorage.clear()
     window.HTMLElement.prototype.scrollIntoView = vi.fn()
   })
 
@@ -113,8 +119,69 @@ describe('ArkalonOracle Component', () => {
 
     const resetButton = screen.getByRole('button', { name: /Reset/i })
     fireEvent.click(resetButton)
-
     expect(screen.getByText(/SEQUENCE: 0 \/ 3/i)).toBeInTheDocument()
     expect(screen.queryByText('Answer 1')).not.toBeInTheDocument()
+  })
+
+  it('reports a wrong answer on the first turn without completing the sequence', async () => {
+    vi.mocked(aiActions.queryArkalonAction).mockResolvedValue({
+      status: 'success',
+      response: 'Probes cost RP to run.',
+      source: 'Arkalon Labs'
+    })
+    render(<ArkalonOracle />)
+    fireEvent.click(screen.getByText('What is Arkalon?'))
+    await waitFor(() =>
+      expect(screen.getByText('Probes cost RP to run.')).toBeInTheDocument()
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Report answer 1' }))
+
+    const stored = JSON.parse(
+      sessionStorage.getItem('arkalon_ai_report') ?? '{}'
+    )
+    expect(stored.query).toBe('What is Arkalon?')
+    expect(stored.response).toBe('Probes cost RP to run.')
+    expect(mockPush).toHaveBeenCalledWith('/feedback')
+    expect(screen.getByText(/SEQUENCE: 1 \/ 3/i)).toBeInTheDocument()
+  })
+
+  it('carries the transcript of the specific answer that was reported', async () => {
+    vi.mocked(aiActions.queryArkalonAction)
+      .mockResolvedValueOnce({
+        status: 'success',
+        response: 'First answer.',
+        source: 'Arkalon Core'
+      })
+      .mockResolvedValueOnce({
+        status: 'success',
+        response: 'Second answer.',
+        source: 'Arkalon Core'
+      })
+    render(<ArkalonOracle />)
+    const input = screen.getByPlaceholderText(
+      /Query Arkalon or tap a suggestion/i
+    )
+    const sendButton = screen.getByRole('button', { name: '' })
+
+    fireEvent.change(input, { target: { value: 'Question 1' } })
+    fireEvent.click(sendButton)
+    await waitFor(() =>
+      expect(screen.getByText('First answer.')).toBeInTheDocument()
+    )
+
+    fireEvent.change(input, { target: { value: 'Question 2' } })
+    fireEvent.click(sendButton)
+    await waitFor(() =>
+      expect(screen.getByText('Second answer.')).toBeInTheDocument()
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Report answer 1' }))
+
+    const stored = JSON.parse(
+      sessionStorage.getItem('arkalon_ai_report') ?? '{}'
+    )
+    expect(stored.query).toBe('Question 1')
+    expect(stored.response).toBe('First answer.')
   })
 })

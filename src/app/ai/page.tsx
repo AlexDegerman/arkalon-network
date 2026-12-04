@@ -35,6 +35,19 @@ export default function AIPage() {
 
       <div className="flex-1 flex flex-col min-h-0 justify-start">
         <ArkalonOracle />
+        <p
+          className="mt-2 text-center text-[10px] font-mono"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Spotted a bug or have an idea?{' '}
+          <Link
+            href="/feedback"
+            className="font-bold hover:underline"
+            style={{ color: 'var(--accent-network)' }}
+          >
+            Send feedback
+          </Link>
+        </p>
       </div>
     </main>
   )

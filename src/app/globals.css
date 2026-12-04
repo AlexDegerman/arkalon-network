@@ -14,6 +14,7 @@
     --status-coming-soon: #6b7280;
     --status-maintenance: #ef4444;
     --text-primary: #e4e4e7;
+    --text-label: #b0b4c4;
     --text-secondary: #9ca3af;
     --text-muted: #6b7280;
   }
@@ -58,6 +59,30 @@
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+.arkalon-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-active) var(--bg-primary);
+}
+
+.arkalon-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.arkalon-scroll::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 3px;
+}
+
+.arkalon-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-active);
+  border-radius: 3px;
+}
+
+.arkalon-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-network);
 }
 
 @media (prefers-reduced-motion: reduce) {

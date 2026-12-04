@@ -106,6 +106,9 @@ A: Open the [Feedback](/feedback) page from the Hub directory navigation. Choose
 Q: Can I attach screenshots to bug reports?
 A: Yes. The [Feedback](/feedback) terminal supports PNG, JPG, and WEBP image uploads up to 5MB, as well as direct clipboard pasting (Ctrl+V) on desktop and mobile.
 
+Q: Is feedback anonymous?
+A: Yes. Reports are sent under your procedurally generated Arkalon nickname with no name or personal data attached. An email address is never required; you can optionally provide one only if you want a direct reply.
+
 Q: How do I contact the developer directly?
 A: The Arkalon Network [Feedback](/feedback) portal is the official channel for direct developer contact, bug reports, and suggestions. An optional email address can be provided if you request a response.
 

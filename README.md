@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity APIs for satellite apps |
-| Quality | 156 Vitest tests across 24 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Quality | 177 Vitest tests across 25 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -31,7 +31,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
 | Arkalon AI | In-universe oracle at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
 | App directory | Status-aware cards, NEW and UPDATED badges, genre filters, an embedded media player |
-| Feedback and moderation | In-app bug and suggestion channel delivered by Discord webhook, with one-click abuse bans |
+| Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
 | Hype telemetry | Private HYPED or NOT INTERESTED votes that signal demand for upcoming apps |
 
@@ -77,6 +77,7 @@ Satellite apps call secret-protected internal endpoints (`/api/identity/provisio
 **Arkalon AI**
 - Starter prompts in a swipeable carousel (for example "What is Arkalon?" and "Does my account work across all apps?").
 - Strict three-turn consultation cycles (`SEQUENCE: X / 3`) that end automatically, to prevent drift and save quota.
+- A Report action on every answer from the first turn, plus a feedback link under the terminal, so a suspected bad answer can be flagged with its exact transcript attached.
 
 **App directory**
 - Status lifecycle per app (`ONLINE`, `IN DEV`, `COMING SOON`, `MAINTENANCE`, `PRIVATE`) with matching call-to-action states.
@@ -85,9 +86,12 @@ Satellite apps call secret-protected internal endpoints (`/api/identity/provisio
 - Silent hype telemetry: votes are private and counts are never shown publicly, to avoid bandwagon bias.
 
 **Feedback**
-- One form routes to any ecosystem app, with categories and placeholders that adapt to the selected app.
-- Optional screenshots by paste or drag and drop (5 MB, PNG, JPG or WEBP) and an optional email for follow-ups.
-- Discord webhooks replace email ticketing: immediate push notifications, inline images and no deliverability or DNS to maintain.
+- Anonymous by default: an identity strip shows the procedural Arkalon nickname each report is sent under, and states that no name or personal data is attached and nothing is posted publicly.
+- One form routes to any ecosystem app, with categories, contextual placeholders, and app-agnostic quick starters that prefill the message box.
+- AI answer reports arrive with the exact question and answer attached as a collapsible transcript, preselect Arkalon Network and the AI category, and offer toggleable "what looked off" reasons so a report can be sent without typing.
+- Email is strictly opt-in behind a "Want a reply?" disclosure and is cleared when the disclosure closes, so nothing hidden is ever transmitted.
+- Optional screenshots by paste or drag and drop (5 MB, PNG, JPG or WEBP).
+- Discord webhooks replace email ticketing: reports land in a private Discord only the developer can open, with immediate push notifications, inline images and no deliverability or DNS to maintain.
 
 **Cross-app beacon**
 - A collapsible widget embedded in every satellite app links to the directory, Arkalon AI and the feedback portal, and lights up when an app is new or updated, driving players from beacon to directory to patch notes to play.
@@ -134,14 +138,16 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-156 Vitest tests across 24 test files (details in [tests.md](./tests.md)):
+177 Vitest tests across 25 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
-| Server actions (7 files) | Identity creation and recovery, session validation, interest telemetry, AI queries and rate limits |
-| AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, model fallback, context building |
+| Server actions (5 files) | Identity creation and recovery, session validation, interest telemetry |
+| AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, prompt caching |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
-| Components (9 files) | Directory, app cards, hype selector, feedback form, welcome and news modals, settings panel, oracle terminal |
+| Registry (1 file) | App registry fields and public filtering |
+| Components (10 files) | Directory, app cards, hype selector, welcome and news modals, settings panel, oracle terminal and per-answer reporting |
+| Feedback page (1 file) | Anonymous identity strip, email disclosure, quick starters, AI report handoff, reason toggles, submission states |
 | State (1 file) | UI store and popup queue |
 
 - **CI** (`ci.yml`): `tsc --noEmit`, the test suite and a production build on pushes to `develop` and pull requests to `main`.- **Deploy** (`deploy.yml`): on pushes to `main` (documentation-only changes are ignored), it first runs the CI workflow as a gate. It then syncs the source to the Hetzner VPS while preserving server-managed `.env` files, builds a Docker image tagged with the commit SHA, recreates the container with Docker Compose, checks that the app responds inside the container, and prunes old images. A concurrency group queues deploys so two never run at once.
@@ -177,7 +183,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 156 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 177 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.
@@ -204,7 +210,7 @@ The Network is live and serves as the anchor for the ecosystem. It grows as each
 ## Compatibility, privacy and license
 
 - **Supported:** current Chrome, Firefox, Safari and Edge, as a responsive installable PWA for desktop and mobile. The layout holds down to 320 px with no horizontal overflow and uses dynamic viewport height so controls are never hidden by mobile browser bars. Animations fall back to static frames under `prefers-reduced-motion`.
-- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or personal information are collected.
+- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or personal information are required; the feedback form transmits an email only when you explicitly opt in to a reply, and it is never linked to your profile.
 - **Disclaimer:** all points, credits, ratings, cosmetics and rewards across the ecosystem are virtual, with no monetary value. No real-money gambling, cash payouts or withdrawable balances are offered anywhere.
 
 Copyright (c) 2026 Alex Degerman. All Rights Reserved.

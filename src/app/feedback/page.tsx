@@ -1,4 +1,5 @@
 'use client'
+
 import { useState, useRef, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import {
@@ -7,9 +8,13 @@ import {
   X,
   Check,
   AlertCircle,
-  ChevronDown
+  ChevronDown,
+  ShieldCheck,
+  Sparkles,
+  Mail
 } from 'lucide-react'
 import { submitFeedbackAction } from '@/app/actions/submitFeedback'
+import { validateSessionAction } from '@/app/actions/validateSession'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
 
 const APP_OPTIONS = [
@@ -59,7 +64,109 @@ function getPlaceholder(category: string, appSlug: string) {
   return `${base} for ${appName}`
 }
 
+const STARTERS: Record<string, { label: string; text: string }[]> = {
+  general: [
+    { label: 'Something confused me', text: 'Something confused me: ' },
+    { label: 'I really like', text: 'I really like ' },
+    { label: 'I wish', text: 'I wish: ' }
+  ],
+  suggestion: [
+    { label: 'It would be great if', text: 'It would be great if ' },
+    { label: 'Please add', text: 'Please add ' },
+    { label: 'Quality of life', text: 'A small quality-of-life improvement: ' }
+  ],
+  bug: [
+    {
+      label: 'Bug template',
+      text: 'What happened:\n\nSteps to reproduce:\n1. \n\nExpected:'
+    },
+    { label: 'It breaks when', text: 'It breaks when I ' },
+    { label: 'Used to work', text: 'This used to work, but now ' }
+  ],
+  ai: [
+    { label: 'Bad answer', text: 'This answer seemed bad: ' },
+    {
+      label: 'Unfair refusal',
+      text: 'Arkalon refused a reasonable question: '
+    },
+    { label: 'AI idea', text: 'An idea for the AI: ' }
+  ],
+  gameplay: [
+    { label: 'Balance issue', text: 'This feels unbalanced: ' },
+    { label: 'Difficulty', text: 'The difficulty felt: ' },
+    { label: 'Confusing mechanic', text: 'A mechanic that confused me: ' }
+  ],
+  visuals: [
+    { label: 'Visual polish', text: 'The visuals could improve: ' },
+    { label: 'Audio issue', text: 'A sound or music issue: ' },
+    { label: 'Animation idea', text: 'An animation or effect idea: ' }
+  ]
+}
+
+const AI_REPORT_REASONS = [
+  {
+    key: 'contradicts',
+    label: 'Contradicts the app',
+    text: 'It contradicts what I see in the app.'
+  },
+  {
+    key: 'ignored',
+    label: 'Ignored my question',
+    text: 'It did not answer what I asked.'
+  },
+  {
+    key: 'refusal',
+    label: 'Unfair refusal',
+    text: 'It refused a reasonable question.'
+  },
+  {
+    key: 'numbers',
+    label: 'Wrong numbers',
+    text: 'The numbers or costs do not match.'
+  },
+  {
+    key: 'missing',
+    label: 'Missing feature',
+    text: 'It described something that does not exist.'
+  }
+] as const
+
 type Status = 'idle' | 'submitting' | 'success' | 'error'
+
+function FieldLabel({
+  children,
+  htmlFor,
+  trailing
+}: {
+  children: React.ReactNode
+  htmlFor?: string
+  trailing?: React.ReactNode
+}) {
+  const className = 'text-[10px] font-black uppercase tracking-widest shrink-0'
+  const style = { color: 'var(--text-label)' }
+  return (
+    <div className="flex items-center gap-2.5">
+      {htmlFor ? (
+        <label htmlFor={htmlFor} className={className} style={style}>
+          {children}
+        </label>
+      ) : (
+        <span className={className} style={style}>
+          {children}
+        </span>
+      )}
+      <span
+        className="flex-1 h-px min-w-3"
+        style={{
+          background:
+            'linear-gradient(to right, rgba(99, 102, 241, 0.28), transparent)'
+        }}
+        aria-hidden="true"
+      />
+      {trailing}
+    </div>
+  )
+}
 
 export default function FeedbackPage() {
   const [appSlug, setAppSlug] = useState('any')
@@ -74,8 +181,17 @@ export default function FeedbackPage() {
   const [errorMsg, setErrorMsg] = useState('')
   const [isDragging, setIsDragging] = useState(false)
   const [isBanned, setIsBanned] = useState(false)
+  const [emailOpen, setEmailOpen] = useState(false)
+  const [nickname, setNickname] = useState<string | null>(null)
+  const [aiReport, setAiReport] = useState<{
+    query: string
+    response: string
+  } | null>(null)
+  const [aiReasons, setAiReasons] = useState<string[]>([])
+  const [transcriptOpen, setTranscriptOpen] = useState(true)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const appSelectRef = useRef<HTMLSelectElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
 
   const handleFile = useCallback((file: File) => {
     const allowedTypes = ['image/png', 'image/jpeg', 'image/webp']
@@ -115,6 +231,75 @@ export default function FeedbackPage() {
     }
   }, [screenshotPreview])
 
+  useEffect(() => {
+    let cancelled = false
+    validateSessionAction()
+      .then((session) => {
+        if (!cancelled) {
+          setNickname(session.valid ? session.nickname : 'Anonymous')
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setNickname('Anonymous')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const raw = sessionStorage.getItem('arkalon_ai_report')
+    if (!raw) return
+    sessionStorage.removeItem('arkalon_ai_report')
+    try {
+      const report = JSON.parse(raw) as { query?: string; response?: string }
+      if (!report.query) return
+      setAppSlug('network')
+      setCategory('ai')
+      setAiReport({
+        query: report.query,
+        response: report.response ?? ''
+      })
+    } catch {}
+  }, [])
+
+  const toggleEmail = () => {
+    if (emailOpen) setEmail('')
+    setEmailOpen(!emailOpen)
+  }
+
+  const applyStarter = (text: string) => {
+    setMessage(text)
+    messageRef.current?.focus()
+  }
+
+  const toggleAiReason = (key: string) => {
+    setAiReasons((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    )
+  }
+
+  const buildMessage = () => {
+    if (!aiReport) return message
+    const lines: string[] = []
+    if (aiReasons.length > 0) {
+      lines.push('Why this answer seems bad:')
+      for (const reason of AI_REPORT_REASONS) {
+        if (aiReasons.includes(reason.key)) lines.push(`- ${reason.text}`)
+      }
+    }
+    if (message.trim()) {
+      if (lines.length > 0) lines.push('')
+      lines.push(message.trim())
+    }
+    lines.push('', '--- Arkalon transcript ---', `Q: ${aiReport.query}`)
+    if (aiReport.response) lines.push(`A: ${aiReport.response}`)
+    return lines.join('\n')
+  }
+
+  const canSubmit = Boolean(message.trim()) || aiReasons.length > 0
+
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault()
     setIsDragging(false)
@@ -129,27 +314,27 @@ export default function FeedbackPage() {
   }
 
   const handleSubmit = async () => {
-    if (!message.trim()) {
+    if (!canSubmit) {
       setErrorMsg('Message is required')
       return
     }
-
     setErrorMsg('')
     setStatus('submitting')
-
     const formData = new FormData()
     formData.append('appSlug', appSlug)
     formData.append('category', category)
     formData.append('email', email)
-    formData.append('message', message)
+    formData.append('message', buildMessage())
     if (screenshot) formData.append('screenshot', screenshot)
-
     const result = await submitFeedbackAction(formData)
-
     if (result.status === 'success') {
       setStatus('success')
       setMessage('')
       setEmail('')
+      setEmailOpen(false)
+      setAiReport(null)
+      setAiReasons([])
+      setTranscriptOpen(true)
       removeScreenshot()
     } else if (result.status === 'banned') {
       setIsBanned(true)
@@ -183,20 +368,44 @@ export default function FeedbackPage() {
             TRANSMISSION RECEIVED
           </h2>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Your feedback has been securely logged and routed to the Arkalon
-            developer.
+            Logged as{' '}
+            <span
+              className="font-bold"
+              style={{
+                color: 'var(--accent-network)',
+                fontFamily: "'JetBrains Mono', monospace"
+              }}
+            >
+              {nickname ?? 'Anonymous'}
+            </span>{' '}
+            and delivered straight to the developer. Thank you for shaping the
+            network.
           </p>
-          <Link
-            href="/"
-            className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 cursor-pointer"
-            style={{
-              backgroundColor: 'var(--accent-network)',
-              color: '#ffffff'
-            }}
-          >
-            <ArrowLeft size={13} />
-            <span>RETURN TO HUB</span>
-          </Link>
+          <div className="mt-2 flex flex-col sm:flex-row items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setStatus('idle')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--accent-network)',
+                color: '#ffffff'
+              }}
+            >
+              SEND ANOTHER
+            </button>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-primary)',
+                border: '1px solid var(--border-default)',
+                color: 'var(--text-secondary)'
+              }}
+            >
+              <ArrowLeft size={13} />
+              <span>RETURN TO HUB</span>
+            </Link>
+          </div>
         </div>
       </main>
     )
@@ -275,15 +484,58 @@ export default function FeedbackPage() {
       </div>
 
       <div className="flex flex-col gap-5 flex-1">
-        <div className="flex flex-col gap-1.5">
-          <label
-            className="text-[10px] font-black uppercase tracking-widest"
-            style={{ color: 'var(--text-muted)' }}
+        <div
+          className="flex items-start gap-3 rounded-lg border px-3.5 py-3"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-default)'
+          }}
+        >
+          <div
+            className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
+            style={{
+              backgroundColor: 'rgba(99, 102, 241, 0.12)',
+              border: '1px solid var(--accent-network)'
+            }}
           >
-            App
-          </label>
+            <ShieldCheck size={15} style={{ color: 'var(--accent-network)' }} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span
+                className="text-[10px] font-black uppercase tracking-widest"
+                style={{
+                  color: 'var(--text-label)',
+                  fontFamily: "'JetBrains Mono', monospace"
+                }}
+              >
+                Anonymous transmission
+              </span>
+              <span
+                className="text-[11px] font-bold truncate"
+                style={{
+                  color: 'var(--accent-network)',
+                  fontFamily: "'JetBrains Mono', monospace"
+                }}
+              >
+                {nickname ?? 'Linking identity...'}
+              </span>
+            </div>
+            <p
+              className="text-[11px] leading-relaxed mt-0.5"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Sent under your random Arkalon nickname. No name or personal data
+              is attached, and nothing is posted publicly.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <FieldLabel htmlFor="feedback-app">App</FieldLabel>
           <div className="relative">
             <select
+              id="feedback-app"
               ref={appSelectRef}
               value={appSlug}
               onChange={(e) => {
@@ -317,12 +569,7 @@ export default function FeedbackPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label
-            className="text-[10px] font-black uppercase tracking-widest"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Category
-          </label>
+          <FieldLabel>Category</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
             {getCategories(appSlug).map(({ key, label }) => (
               <button
@@ -348,44 +595,141 @@ export default function FeedbackPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <label
-            className="text-[10px] font-black uppercase tracking-widest"
-            style={{ color: 'var(--text-muted)' }}
+        {aiReport && (
+          <div
+            className="rounded-lg border overflow-hidden"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-default)'
+            }}
           >
-            Email (Optional, for response)
-          </label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            className="w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
-            style={
-              {
-                backgroundColor: 'var(--bg-primary)',
-                border: '1px solid var(--border-default)',
-                color: 'var(--text-primary)',
-                fontFamily: "'Inter', system-ui, sans-serif",
-                '--tw-outline-color': 'var(--accent-network)'
-              } as React.CSSProperties
-            }
-          />
-        </div>
+            <button
+              type="button"
+              onClick={() => setTranscriptOpen((prev) => !prev)}
+              aria-expanded={transcriptOpen}
+              className="w-full flex items-center gap-2 px-3 py-2 text-left transition-colors cursor-pointer hover:bg-(--bg-surface-hover)"
+            >
+              <Sparkles
+                size={12}
+                className="shrink-0"
+                style={{ color: 'var(--accent-network)' }}
+              />
+              <span
+                className="flex-1 min-w-0 text-[10px] font-black uppercase tracking-widest truncate"
+                style={{ color: 'var(--text-label)' }}
+              >
+                Arkalon transcript
+              </span>
+              <span
+                className="text-[9px] font-mono shrink-0"
+                style={{ color: 'var(--status-online)' }}
+              >
+                Attached
+              </span>
+              <ChevronDown
+                size={13}
+                className="shrink-0 transition-transform duration-150"
+                style={{
+                  color: 'var(--text-muted)',
+                  transform: transcriptOpen ? 'rotate(180deg)' : 'rotate(0deg)'
+                }}
+              />
+            </button>
+            {transcriptOpen && (
+              <div
+                className="arkalon-scroll max-h-32 overflow-y-auto px-3 pt-2 pb-2.5 flex flex-col gap-1.5 border-t"
+                style={{ borderColor: 'var(--border-default)' }}
+              >
+                <p
+                  className="text-[11px] leading-relaxed"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <span
+                    className="font-bold"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Q:{' '}
+                  </span>
+                  {aiReport.query}
+                </p>
+                {aiReport.response && (
+                  <p
+                    className="text-[11px] leading-relaxed"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    <span
+                      className="font-bold"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      A:{' '}
+                    </span>
+                    {aiReport.response}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {aiReport && category === 'ai' && (
+          <div className="flex flex-col gap-1.5">
+            <FieldLabel>Pick what looked off</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {AI_REPORT_REASONS.map((reason) => {
+                const active = aiReasons.includes(reason.key)
+                return (
+                  <button
+                    key={reason.key}
+                    type="button"
+                    onClick={() => toggleAiReason(reason.key)}
+                    aria-pressed={active}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[10px] font-semibold transition-all cursor-pointer"
+                    style={{
+                      backgroundColor: active
+                        ? 'var(--accent-network)'
+                        : 'var(--bg-surface)',
+                      borderColor: active
+                        ? 'var(--accent-network)'
+                        : 'var(--border-default)',
+                      color: active ? '#ffffff' : 'var(--text-secondary)'
+                    }}
+                  >
+                    {active && <Check size={11} className="shrink-0" />}
+                    <span>{reason.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col gap-1.5">
-          <label
-            className="text-[10px] font-black uppercase tracking-widest"
-            style={{ color: 'var(--text-muted)' }}
+          <FieldLabel
+            htmlFor="feedback-message"
+            trailing={
+              <span
+                className="text-[9px] font-mono shrink-0"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {message.length} / 2000
+              </span>
+            }
           >
             Message
-          </label>
+          </FieldLabel>
           <textarea
+            id="feedback-message"
+            ref={messageRef}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={getPlaceholder(category, appSlug)}
-            rows={6}
-            className="w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 resize-none"
+            placeholder={
+              aiReport
+                ? 'Add detail in your own words (optional)...'
+                : getPlaceholder(category, appSlug)
+            }
+            rows={aiReport ? 3 : 4}
+            maxLength={2000}
+            className="arkalon-scroll w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 resize-none"
             style={
               {
                 backgroundColor: 'var(--bg-primary)',
@@ -396,15 +740,92 @@ export default function FeedbackPage() {
               } as React.CSSProperties
             }
           />
+          {!aiReport && !message && (
+            <div className="flex flex-wrap gap-1.5">
+              {(STARTERS[category] ?? STARTERS.general).map((starter) => (
+                <button
+                  key={starter.label}
+                  type="button"
+                  onClick={() => applyStarter(starter.text)}
+                  className="px-2 py-1 rounded-full border text-[10px] font-semibold transition-colors cursor-pointer hover:border-(--accent-network) hover:text-white"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-default)',
+                    color: 'var(--text-secondary)'
+                  }}
+                >
+                  {starter.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label
-            className="text-[10px] font-black uppercase tracking-widest"
-            style={{ color: 'var(--text-muted)' }}
+          <button
+            type="button"
+            onClick={toggleEmail}
+            aria-expanded={emailOpen}
+            className="flex items-center gap-2 rounded-md border px-3 py-2.5 text-left transition-colors cursor-pointer hover:bg-(--bg-surface-hover)"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-default)'
+            }}
           >
-            Screenshot (Optional)
-          </label>
+            <Mail size={13} style={{ color: 'var(--text-muted)' }} />
+            <span
+              className="flex-1 text-[11px] font-semibold"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Want a reply? Add an email
+            </span>
+            <span
+              className="text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded"
+              style={{
+                backgroundColor: 'var(--bg-primary)',
+                color: 'var(--text-muted)'
+              }}
+            >
+              Optional
+            </span>
+            <ChevronDown
+              size={13}
+              className="transition-transform duration-150"
+              style={{
+                color: 'var(--text-muted)',
+                transform: emailOpen ? 'rotate(180deg)' : 'rotate(0deg)'
+              }}
+            />
+          </button>
+          {emailOpen && (
+            <div className="flex flex-col gap-1">
+              <input
+                id="feedback-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                aria-label="Email for reply"
+                className="w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
+                style={
+                  {
+                    backgroundColor: 'var(--bg-primary)',
+                    border: '1px solid var(--border-default)',
+                    color: 'var(--text-primary)',
+                    fontFamily: "'Inter', system-ui, sans-serif",
+                    '--tw-outline-color': 'var(--accent-network)'
+                  } as React.CSSProperties
+                }
+              />
+              <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                Used once to answer this report. Never linked to your profile.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <FieldLabel>Screenshot (Optional)</FieldLabel>
           <div
             onDragOver={(e) => {
               e.preventDefault()
@@ -493,7 +914,7 @@ export default function FeedbackPage() {
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={status === 'submitting' || !message.trim()}
+          disabled={status === 'submitting' || !canSubmit}
           className="w-full py-3 rounded-md text-xs font-black uppercase tracking-widest transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           style={{
             backgroundColor: 'var(--accent-network)',
@@ -502,6 +923,13 @@ export default function FeedbackPage() {
         >
           {status === 'submitting' ? 'TRANSMITTING...' : 'TRANSMIT FEEDBACK'}
         </button>
+        <p
+          className="text-center text-[10px] -mt-2"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Goes to a private Discord only the developer can open. A short message
+          is enough.
+        </p>
       </div>
     </main>
   )

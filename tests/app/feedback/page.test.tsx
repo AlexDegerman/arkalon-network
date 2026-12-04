@@ -8,10 +8,23 @@ vi.mock('@/app/actions/submitFeedback', () => ({
   submitFeedbackAction: (...args: any[]) => mockSubmitFeedbackAction(...args)
 }))
 
+const mockValidateSessionAction = vi.fn()
+vi.mock('@/app/actions/validateSession', () => ({
+  validateSessionAction: (...args: any[]) => mockValidateSessionAction(...args)
+}))
+
 describe('FeedbackPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    sessionStorage.clear()
     mockSubmitFeedbackAction.mockResolvedValue({ status: 'success' })
+    mockValidateSessionAction.mockResolvedValue({
+      valid: true,
+      coreId: '123e4567-e89b-12d3-a456-426614174000',
+      shortId: 'Hqo7qUSe38',
+      nickname: 'SwiftCrimsonHawk',
+      recoveryCode: 'TEST-CODE-1234'
+    })
   })
 
   it('renders the feedback form heading', () => {
@@ -68,8 +81,7 @@ describe('FeedbackPage', () => {
 
   it('shows base placeholder for "any" app', () => {
     render(<FeedbackPage />)
-    const textareas = screen.getAllByRole('textbox')
-    expect(textareas[1]).toHaveAttribute(
+    expect(screen.getByLabelText('Message')).toHaveAttribute(
       'placeholder',
       'Share your thoughts or general feedback...'
     )
@@ -79,8 +91,9 @@ describe('FeedbackPage', () => {
     render(<FeedbackPage />)
     const appSelect = screen.getAllByRole('combobox')[0]
     fireEvent.change(appSelect, { target: { value: 'rps' } })
-    const textareas = screen.getAllByRole('textbox')
-    expect(textareas[1].getAttribute('placeholder')).toMatch(/for RPS League/i)
+    expect(
+      screen.getByLabelText('Message').getAttribute('placeholder')
+    ).toMatch(/for RPS League/i)
   })
 
   it('updates placeholder when category changes', () => {
@@ -88,9 +101,7 @@ describe('FeedbackPage', () => {
     // Categories are buttons, so we click the "Bug Report" button
     const bugButton = screen.getByRole('button', { name: /bug report/i })
     fireEvent.click(bugButton)
-
-    const textareas = screen.getAllByRole('textbox')
-    expect(textareas[1]).toHaveAttribute(
+    expect(screen.getByLabelText('Message')).toHaveAttribute(
       'placeholder',
       'Describe the issue, steps to reproduce, and expected behavior...'
     )
@@ -98,8 +109,7 @@ describe('FeedbackPage', () => {
 
   it('calls submitFeedbackAction on form submission', async () => {
     render(<FeedbackPage />)
-    const textareas = screen.getAllByRole('textbox')
-    fireEvent.change(textareas[1], {
+    fireEvent.change(screen.getByLabelText('Message'), {
       target: { value: 'Test feedback message' }
     })
 
@@ -117,10 +127,12 @@ describe('FeedbackPage', () => {
     mockSubmitFeedbackAction.mockImplementation(
       () => new Promise(() => {}) // never resolves
     )
+
     render(<FeedbackPage />)
 
-    const textareas = screen.getAllByRole('textbox')
-    fireEvent.change(textareas[1], { target: { value: 'Test message' } })
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Test message' }
+    })
 
     const submitButton = screen.getByRole('button', {
       name: /transmit feedback/i
@@ -134,8 +146,9 @@ describe('FeedbackPage', () => {
 
   it('shows success state after successful submission', async () => {
     render(<FeedbackPage />)
-    const textareas = screen.getAllByRole('textbox')
-    fireEvent.change(textareas[1], { target: { value: 'Test message' } })
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Test message' }
+    })
 
     const submitButton = screen.getByRole('button', {
       name: /transmit feedback/i
@@ -152,10 +165,12 @@ describe('FeedbackPage', () => {
       status: 'error',
       message: 'Failed to submit'
     })
+
     render(<FeedbackPage />)
 
-    const textareas = screen.getAllByRole('textbox')
-    fireEvent.change(textareas[1], { target: { value: 'Test message' } })
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Test message' }
+    })
 
     const submitButton = screen.getByRole('button', {
       name: /transmit feedback/i
@@ -165,5 +180,136 @@ describe('FeedbackPage', () => {
     await waitFor(() => {
       expect(screen.getByText(/Failed to submit/i)).toBeInTheDocument()
     })
+  })
+
+  it('shows the anonymous identity strip with the session nickname', async () => {
+    render(<FeedbackPage />)
+    expect(await screen.findByText('SwiftCrimsonHawk')).toBeInTheDocument()
+    expect(screen.getByText('Anonymous transmission')).toBeInTheDocument()
+  })
+
+  it('falls back to Anonymous when no session exists', async () => {
+    mockValidateSessionAction.mockResolvedValue({ valid: false })
+    render(<FeedbackPage />)
+    expect(await screen.findByText('Anonymous')).toBeInTheDocument()
+  })
+
+  it('keeps the email input hidden until the reply toggle is opened', () => {
+    render(<FeedbackPage />)
+    expect(
+      screen.queryByPlaceholderText('your@email.com')
+    ).not.toBeInTheDocument()
+    fireEvent.click(screen.getByText('Want a reply? Add an email'))
+    fireEvent.change(screen.getByPlaceholderText('your@email.com'), {
+      target: { value: 'dev@example.com' }
+    })
+    fireEvent.click(screen.getByText('Want a reply? Add an email'))
+    expect(
+      screen.queryByPlaceholderText('your@email.com')
+    ).not.toBeInTheDocument()
+    fireEvent.click(screen.getByText('Want a reply? Add an email'))
+    expect(screen.getByPlaceholderText('your@email.com')).toHaveValue('')
+  })
+
+  it('inserts a quick starter into the message box', () => {
+    render(<FeedbackPage />)
+    fireEvent.click(screen.getByRole('button', { name: 'I really like' }))
+    expect(screen.getByLabelText('Message')).toHaveValue('I really like ')
+  })
+
+  it('shows a send-another action after success that returns to the form', async () => {
+    render(<FeedbackPage />)
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Great hub' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: /transmit feedback/i }))
+    await waitFor(() => {
+      expect(screen.getByText(/transmission received/i)).toBeInTheDocument()
+    })
+    fireEvent.click(screen.getByRole('button', { name: /send another/i }))
+    expect(screen.getByLabelText('Message')).toBeInTheDocument()
+  })
+
+  it('routes an AI report to Arkalon Network and attaches the transcript', async () => {
+    sessionStorage.setItem(
+      'arkalon_ai_report',
+      JSON.stringify({
+        query: 'How do probes work?',
+        response: 'Probes cost RP to run.'
+      })
+    )
+    render(<FeedbackPage />)
+    await waitFor(() => {
+      expect(screen.getByText('Arkalon transcript')).toBeInTheDocument()
+    })
+    expect(screen.getByText(/How do probes work\?/)).toBeInTheDocument()
+    expect(screen.getByText(/Probes cost RP to run\./)).toBeInTheDocument()
+    expect(screen.getAllByRole('combobox')[0]).toHaveValue('network')
+    expect(screen.getByLabelText('Message')).toHaveValue('')
+    expect(sessionStorage.getItem('arkalon_ai_report')).toBeNull()
+  })
+
+  it('deselects an AI report reason when tapped again', async () => {
+    sessionStorage.setItem(
+      'arkalon_ai_report',
+      JSON.stringify({ query: 'What is in development?', response: 'Nothing.' })
+    )
+    render(<FeedbackPage />)
+    const chip = await screen.findByRole('button', { name: /unfair refusal/i })
+    expect(chip).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(chip)
+    expect(chip).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(chip)
+    expect(chip).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('sends each selected reason once with the transcript appended', async () => {
+    sessionStorage.setItem(
+      'arkalon_ai_report',
+      JSON.stringify({
+        query: 'What is in development?',
+        response: 'Nothing is in development.'
+      })
+    )
+    render(<FeedbackPage />)
+    const chip = await screen.findByRole('button', { name: /wrong numbers/i })
+    fireEvent.click(chip)
+    fireEvent.click(chip)
+    fireEvent.click(chip)
+    fireEvent.click(screen.getByRole('button', { name: /missing feature/i }))
+    fireEvent.click(screen.getByRole('button', { name: /transmit feedback/i }))
+    await waitFor(() => {
+      expect(mockSubmitFeedbackAction).toHaveBeenCalledTimes(1)
+    })
+    const sent = mockSubmitFeedbackAction.mock.calls[0][0] as FormData
+    const body = sent.get('message') as string
+    expect(body.match(/The numbers or costs do not match\./g)).toHaveLength(1)
+    expect(body).toContain('It described something that does not exist.')
+    expect(body).toContain('--- Arkalon transcript ---')
+    expect(body).toContain('What is in development?')
+    expect(sent.get('appSlug')).toBe('network')
+  })
+
+  it('keeps quick starters app-agnostic when a specific app is selected', () => {
+    render(<FeedbackPage />)
+    fireEvent.change(screen.getAllByRole('combobox')[0], {
+      target: { value: 'rps' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'I wish' }))
+    const el = screen.getByLabelText('Message') as HTMLTextAreaElement
+    expect(el.value).toBe('I wish: ')
+    expect(el.value.toLowerCase()).not.toContain('network')
+  })
+
+  it('inserts an open difficulty prompt without a forced choice', () => {
+    render(<FeedbackPage />)
+    fireEvent.change(screen.getAllByRole('combobox')[0], {
+      target: { value: 'rps' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: /gameplay & balance/i }))
+    fireEvent.click(screen.getByRole('button', { name: 'Difficulty' }))
+    expect(screen.getByLabelText('Message')).toHaveValue(
+      'The difficulty felt: '
+    )
   })
 })

@@ -1,8 +1,15 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import Link from 'next/link'
-import { Send, Loader2, AlertCircle, Sparkles, RotateCcw } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import {
+  Send,
+  Loader2,
+  AlertCircle,
+  Sparkles,
+  RotateCcw,
+  Flag
+} from 'lucide-react'
 import { queryArkalonAction } from '@/lib/ai/queryArkalon'
 import { ChatMessage } from '@/types/ai'
 
@@ -108,6 +115,7 @@ export function ArkalonOracle() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
@@ -126,6 +134,24 @@ export function ArkalonOracle() {
     setMessages([])
     setQuery('')
     setError(null)
+  }
+
+  const handleReportAnswer = (answerIndex: number) => {
+    const answer = messages[answerIndex]
+    const question = messages
+      .slice(0, answerIndex)
+      .reverse()
+      .find((m) => m.role === 'user')
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem(
+        'arkalon_ai_report',
+        JSON.stringify({
+          query: question?.content.slice(0, 600) ?? '',
+          response: answer?.content.slice(0, 800) ?? ''
+        })
+      )
+    }
+    router.push('/feedback')
   }
 
   const executePrompt = async (
@@ -299,11 +325,26 @@ export function ArkalonOracle() {
                 )}
               </p>
 
-              {message.source && message.role === 'assistant' && (
-                <div className="mt-1 pt-1 flex items-center gap-1.5 border-t border-(--border-default)/40">
-                  <span className="text-[9px] font-mono tracking-wider uppercase text-zinc-500">
-                    Ref: {message.source}
-                  </span>
+              {message.role === 'assistant' && (
+                <div className="mt-1 pt-1 flex items-center justify-between gap-2 border-t border-(--border-default)/40">
+                  {message.source && (
+                    <span className="text-[9px] font-mono tracking-wider uppercase text-zinc-500">
+                      Ref: {message.source}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleReportAnswer(index)}
+                    aria-label={`Report answer ${
+                      messages
+                        .slice(0, index + 1)
+                        .filter((m) => m.role === 'assistant').length
+                    }`}
+                    className="ml-auto inline-flex items-center gap-1 text-[9px] font-mono font-bold tracking-wider uppercase text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer"
+                  >
+                    <Flag size={10} />
+                    <span>Report</span>
+                  </button>
                 </div>
               )}
             </div>
