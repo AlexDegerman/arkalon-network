@@ -216,6 +216,18 @@
   animation: title-sweep-linear 3.5s linear infinite;
 }
 
+.title-farms {
+  background: linear-gradient(90deg, #1b4332 0%, #4a7c59 25%, #84cc16 45%, #fef3c7 50%, #5c8a4d 65%, #e67e22 85%, #1b4332 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0.4px rgba(167, 243, 208, 0.85);
+  filter: drop-shadow(0 0 5px rgba(74, 124, 89, 0.85)) drop-shadow(0 0 14px rgba(230, 126, 34, 0.35));
+  animation: title-sweep-linear 3.5s linear infinite;
+}
+
 .title-tower-defense {
   background: linear-gradient(90deg, #1e0b36 0%, #6d28d9 20%, #a78bfa 40%, #ffffff 50%, #c084fc 60%, #4c1d95 80%, #1e0b36 100%);
   background-size: 200% auto;

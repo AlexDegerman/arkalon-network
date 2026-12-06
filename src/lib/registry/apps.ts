@@ -55,13 +55,27 @@ export const REGISTRY: ArkalonApp[] = [
     badge: { type: 'new', id: 'labs-v1.0' }
   },
   {
+    slug: 'farms',
+    name: 'Arkalon Farms',
+    shortDescription:
+      'Cozy 2.5D browser farming game with true offline progression, Arkalon tech, and zero penalties.',
+    extendedDescription:
+      'A cozy 2.5D isometric browser farming game with true offline progression and zero threats, crop decay, or time pressure. Plant and harvest dozens of crop varieties across seven specialized zones, trade with the Arkalon Entity in its cave sanctuary, and unlock irrigation grids, collection drones, and automated harvest silos as your homestead grows.',
+    status: 'development',
+    categories: ['farming', 'cozy', 'idle', 'simulation'],
+    route: 'https://farms.rpsleague.fi',
+    ctaLabel: 'COMING SOON',
+    public: true,
+    badge: { type: null, id: 'farms-v1.0' }
+  },
+  {
     slug: 'tower-defense',
     name: 'Arkalon TD',
     shortDescription:
       '2.5D browser tower defense with fast 1-to-3 minute stages.',
     extendedDescription:
       'A 2.5D browser-based tower defense game with self-contained stages that take 1 to 3 minutes to complete. It favors positioning, path management, and tower synergy over grinding upgrades or memorizing massive rosters.',
-    status: 'development',
+    status: 'coming_soon',
     categories: ['tower-defense', 'strategy', 'tactical'],
     route: 'https://td.rpsleague.fi',
     ctaLabel: 'COMING SOON',

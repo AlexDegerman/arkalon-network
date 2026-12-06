@@ -19,6 +19,7 @@ const APP_TITLE_STYLES: Record<string, string> = {
   rps: 'title-rps',
   daily: 'title-daily',
   labs: 'title-labs',
+  farms: 'title-farms',
   'tower-defense': 'title-tower-defense',
   realms: 'title-realms',
   'chaos-racing': 'title-chaos-racing',
