@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity APIs for satellite apps |
-| Quality | 178 Vitest tests across 25 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Quality | 180 Vitest tests across 25 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -29,7 +29,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | System | What it is |
 | --- | --- |
 | Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
-| Arkalon AI | In-universe oracle at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
+| Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
 | App directory | Featured hero card + grid cards, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
 | Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
@@ -138,7 +138,7 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-178 Vitest tests across 25 test files (details in [tests.md](./tests.md)):
+180 Vitest tests across 25 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
@@ -146,7 +146,7 @@ Design decisions:
 | AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, prompt caching |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
 | Registry (1 file) | App registry fields and public filtering |
-| Components (10 files) | Directory, app cards, hype selector, welcome and news modals, settings panel, oracle terminal and per-answer reporting |
+| Components (10 files) | Directory, app cards, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
 | Feedback page (1 file) | Anonymous identity strip, email disclosure, quick starters, AI report handoff, reason toggles, submission states |
 | State (1 file) | UI store and popup queue |
 
@@ -183,7 +183,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 178 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 180 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.

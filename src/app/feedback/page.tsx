@@ -54,7 +54,7 @@ function getPlaceholder(category: string, appSlug: string) {
       general: 'Share your thoughts or general feedback...',
       suggestion: 'Describe your feature request or suggestion...',
       bug: 'Describe the issue, steps to reproduce, and expected behavior...',
-      ai: 'Ask Arkalon a question or provide feedback about the AI oracle...',
+      ai: 'Ask Arkalon a question or provide feedback about Arkalon AI...',
       gameplay: 'Share feedback on mechanics, difficulty, or balance...',
       visuals: 'Feedback on graphics, UI, animations, or sound design...'
     }[category] || 'Describe your feedback...'

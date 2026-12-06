@@ -37,7 +37,7 @@ export const NEWS_ITEMS = [
     notes: [
       'Unified Core Identity: Instant, zero-friction account provisioning with deterministic 3-word nicknames and mnemonic recovery phrases.',
       'Ecosystem Directory: Centralized hub for all Arkalon applications, featuring live status telemetry and silent hype voting.',
-      'Arkalon AI Oracle: In-memory RAG intelligence engine providing sub-2ms contextual answers across the entire ecosystem.',
+      'Arkalon AI: In-memory RAG intelligence engine providing sub-2ms contextual answers across the entire ecosystem.',
       'Cross-App SSO: Seamless root-domain session persistence across all current and future Arkalon experiences.'
     ]
   }

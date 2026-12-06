@@ -143,4 +143,19 @@ describe('retrieveRelevantChunks (RAG Retriever)', () => {
     const hits = retrieveRelevantChunks(query, 2)
     expect(hits.length).toBe(2)
   })
+  it('surfaces the ecosystem chunk for cozy/casual game discovery queries', () => {
+    const query =
+      'Is the developer thinking of making any cozy or casual games? Everything here looks pretty intense.'
+    const hits = retrieveRelevantChunks(query, 3)
+    expect(hits.length).toBeGreaterThan(0)
+    const ids = hits.map((h) => h.id)
+    expect(ids).toContain('network:ecosystem')
+  })
+  it('surfaces the ecosystem chunk for Arkalon Farms offline progression queries', () => {
+    const query = 'How does offline progress work in Arkalon Farms?'
+    const hits = retrieveRelevantChunks(query, 3)
+    expect(hits.length).toBeGreaterThan(0)
+    const ids = hits.map((h) => h.id)
+    expect(ids).toContain('network:ecosystem')
+  })
 })

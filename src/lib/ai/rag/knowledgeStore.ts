@@ -64,7 +64,19 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'links',
       'pages',
       'url',
-      'urls'
+      'urls',
+      'farms',
+      'arkalon farms',
+      'farming',
+      'cozy',
+      'casual',
+      'farm',
+      'crops',
+      'silo',
+      'harvest silo',
+      'offline progress',
+      'sanctuary',
+      'crop mastery'
     ],
     content: ecosystemInfo
   },

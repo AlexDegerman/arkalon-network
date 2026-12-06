@@ -43,6 +43,6 @@ Arkalon Core uses a two-tier cookie system scoped to the parent root domain (.rp
 Sliding-window in-memory rate limiters protect the system at the IP subnet boundary:
 - Identity Creation: Maximum 5 new identities per hour per IP.
 - Recovery Attempts: Maximum 10 recovery verification attempts per hour per IP (anti brute-force).
-- AI Oracle Queries: 5 queries per minute with escalating violation cooldowns (1m, 5m, 15m, 60m).
+- Arkalon AI Queries: 5 queries per minute with escalating violation cooldowns (1m, 5m, 15m, 60m).
 - IPs are processed transiently in memory for rate tracking and are never stored in database logs.
 `

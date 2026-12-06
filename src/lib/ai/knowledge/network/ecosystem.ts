@@ -8,16 +8,16 @@ The Arkalon Network is the central hub and identity anchor for the entire Arkalo
 - Feedback & Bug Reporting Portal: [**Feedback**](/feedback)
 - Transmission Log & News: [**News**](/news)
 - Core Identity & Recovery Settings: [**Settings**](/settings)
-- AI Oracle Terminal: [**Arkalon AI**](/ai)
+- Arkalon AI Terminal: [**Arkalon AI**](/ai)
 - Production Architecture Walkthrough: [**Showcase**](/showcase)
 
---- APPLICATION DIRECTORY (17 TITLES) ---
+--- APPLICATION DIRECTORY (18 TITLES) ---
 
 CRITICAL DEVELOPMENT STATUS RULES:
 - LIVE / ONLINE (real deployed URLs): Arkalon Network hub, RPS League, Arkalon Daily, Arkalon Labs.
-- IN DEV (active development, NOT live, NO public URL): Arkalon TD ONLY. It is the sole title currently being developed.
-- COMING SOON (design/experimental phase only, NOT in active development, NO public URL): Realms, Chaos Racing, Market, Dungeons, Nexus, Party, Colony, Arena, Dreadwood, Raids, Auction, Dispatch.
-- Never state or imply that all upcoming titles are in development. When asked what is in development, the answer is Arkalon TD only.
+- IN DEV (active development, NOT live, NO public URL): Arkalon Farms ONLY. It is the sole title currently being developed.
+- COMING SOON (design/experimental phase only, NOT in active development, NO public URL): Arkalon TD, Realms, Chaos Racing, Market, Dungeons, Nexus, Party, Colony, Arena, Dreadwood, Raids, Auction, Dispatch.
+- Never state or imply that all upcoming titles are in development. When asked what is in development, the answer is Arkalon Farms only.
 - Never provide, guess, or link URLs for IN DEV or COMING SOON titles — their routes do not exist yet. Refer to them by name only.
 
 1. ARKALON NETWORK (The Central Hub)
@@ -56,72 +56,80 @@ CRITICAL DEVELOPMENT STATUS RULES:
 - Economy: All points strictly virtual with zero monetary value. No real-money transactions, no trading, no cash-out.
 - Status: ONLINE (Live playable game at https://labs.rpsleague.fi)
 
-5. ARKALON AI (The Oracle)
+5. ARKALON AI
   - Purpose: Ancient time-lost prophetic intelligence terminal bridging system logic and player guidance.
   - Features: Ecosystem telemetry analysis, game recommendation triage, 3-turn consultation cycles.
   - Status: ONLINE (Accessible via /ai)
 
-6. ARKALON TOWER DEFENSE (Arkalon TD)
-  - Purpose: Fast-paced 2.5D browser tower defense with self-contained 1-to-3 minute stages.
-  - Features: Focuses on pathing strategy and tower synergies rather than infinite stat grinding.
-  - Status: IN DEV — the only title in active development. Not live yet; no public URL exists.
+6. ARKALON FARMS
+- Purpose: Cozy 2.5D isometric browser farming game with true offline (idle) progression — the casual, zero-pressure counterpoint to the ecosystem's intense titles. Zero combat, threats, timers, penalties, leaderboards, or PvP; crops never wither; completely free.
+- Features: Plant, grow, and harvest 60-80 crop varieties across seven zones (Homestead, Orchard, Greenhouse, Garden, Apiary, Pond, Arkalon Grove); sell produce to the Arkalon Entity, an ancient robotic merchant in a warm cave sanctuary; unlock Arkalon-tech sprinklers, irrigation grids, collection drones, and harvest silos; crop mastery, Entity requests, achievements, lore, and seasonal content.
+- Offline Progression: Crops keep growing while the game is closed. Once the Harvest Silo is unlocked at an early Reputation milestone, finished crops auto-harvest into it offline; when the silo is full, crops simply wait in the ground — nothing is ever lost. Returning after 5+ minutes away shows a positive login summary. Check-ins are slightly more efficient, but absence is never punished.
+- Economy: Small standard integers only — no BigInt, no exponential scaling, no prestige. Explicitly NOT an incremental game (Arkalon Labs fills that role). Built for 5-15 minute check-ins.
+- Status: IN DEV — the only title in active development. Not live yet; no public URL exists.
 
-7. ARKALON REALMS
+7. ARKALON TOWER DEFENSE (Arkalon TD)
+- Purpose: Fast-paced 2.5D browser tower defense with self-contained 1-to-3 minute stages.
+- Features: Focuses on pathing strategy and tower synergies rather than infinite stat grinding.
+- Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
+
+8. ARKALON REALMS
 - Purpose: Persistent 2.5D browser multiplayer action roguelike / RPG.
 - Features: Real-time combat, dangerous procedural world exploration, shared loot, permanent death risk.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-8. ARKALON CHAOS RACING
+9. ARKALON CHAOS RACING
 - Purpose: 2.5D physics-driven arcade racer with incremental score scaling.
 - Features: Extreme stunt chaining, physics mayhem, vehicle tuning, compounding upgrade trees.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-9. ARKALON MARKET
+10. ARKALON MARKET
 - Purpose: High-frequency economic trading and production simulation.
 - Features: 2-to-3 minute trading runs, fluctuating simulated market feeds, zero daily entry caps.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-10. ARKALON DUNGEONS
+11. ARKALON DUNGEONS
 - Purpose: Solo tactical roguelite 2.5D dungeon crawler.
 - Features: Turn-based or tactical positioning, permadeath per run with persistent account meta-progression.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-11. ARKALON NEXUS
+12. ARKALON NEXUS
 - Purpose: Centralized cross-app telemetry, global achievements, and analytics hub (Analytics Platform, not a playable game).
 - Features: Global cross-game leaderboards, interactive economy graphs, community milestones.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-12. ARKALON PARTY
+13. ARKALON PARTY
 - Purpose: Chaotic 2.5D multiplayer physics party game.
 - Features: Cooperative minigames, ragdoll physics challenges, lighthearted competitive matches.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-13. ARKALON COLONY
+14. ARKALON COLONY
 - Purpose: Incremental civilization and infrastructure builder.
 - Features: Periodic check-in model focusing on macro infrastructure choices rather than citizen micro-management.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-14. ARKALON ARENA
+15. ARKALON ARENA
 - Purpose: Simultaneous-turn 1v1 tactical grid duels resolved in under 2 minutes.
 - Features: Pure competitive skill with zero gear/stat progression; class loadouts decide outcomes.
+
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-15. ARKALON DREADWOOD
+16. ARKALON DREADWOOD
 - Purpose: 2.5D horror-themed incremental exploration and risk management.
 - Features: Expedition resource staking, dark forest survival, risk vs. reward extraction mechanics.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-16. ARKALON RAIDS
+17. ARKALON RAIDS
 - Purpose: Cooperative 1-to-4 player 2.5D boss encounter battles.
 - Features: Heavily telegraphed boss mechanics, tactical team positioning, zero gear grind requirements.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-17. ARKALON AUCTION
+18. ARKALON AUCTION
 - Purpose: 4-player real-time asset lot valuation and bidding competition.
 - Features: Intel-gathering tools to assess hidden asset data across 5 escalating bidding rounds.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
-18. ARKALON DISPATCH
+19. ARKALON DISPATCH
 - Purpose: Tactical idle RPG centered on autonomous squad deployment.
 - Features: Pre-mission risk management, squad preparation, permadeath, and permanent injury consequences.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
@@ -132,7 +140,7 @@ The directory supports instant filtering across 8 distinct gameplay categories:
 - ALL: Complete catalog.
 - LIVE: Currently playable deployments (ONLINE status).
 - MULTIPLAYER & CO-OP: Realms, Party, Arena, Raids, Auction.
-- INCREMENTAL & IDLE: Labs, Chaos Racing, Colony, Dreadwood, Dispatch.
+- INCREMENTAL & IDLE: Labs, Farms, Chaos Racing, Colony, Dreadwood, Dispatch.
 - STRATEGY & TACTICAL: TD, Market, Dungeons, Arena, Raids, Dispatch.
 - ROGUELIKE & RPG: Realms, Dungeons, Dispatch.
 - ARCADE & RACING: RPS League, Chaos Racing.

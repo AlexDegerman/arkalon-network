@@ -103,7 +103,7 @@ export async function queryArkalonAction(
         if (banned) {
           return {
             status: 'error',
-            message: 'Your oracle access has been restricted.'
+            message: 'Your Arkalon AI access has been restricted.'
           }
         }
         const identity = await findIdentityById(ownership.coreId)

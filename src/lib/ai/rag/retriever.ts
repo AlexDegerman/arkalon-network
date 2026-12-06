@@ -42,7 +42,16 @@ const APP_TRIGGERS: Record<string, string[]> = {
     'issue',
     'issues',
     'suggestion',
-    'contact'
+    'contact',
+    'farms',
+    'arkalon farms',
+    'farming',
+    'farm',
+    'cozy',
+    'casual',
+    'crops',
+    'silo',
+    'sanctuary'
   ],
   daily: [
     'daily',

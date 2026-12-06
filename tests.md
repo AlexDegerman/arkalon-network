@@ -1,6 +1,6 @@
 # 🧪 Test Suite
 
-Unit and integration tests covering Arkalon Network identity flows, session security, directory state management, RAG retrieval, AI oracle telemetry, and anonymous feedback reporting.
+Unit and integration tests covering Arkalon Network identity flows, session security, directory state management, RAG retrieval, Arkalon AI telemetry, and anonymous feedback reporting.
 
 ## 🛡️ Server Actions Test Coverage
 
@@ -12,7 +12,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 
 ## 🤖 AI & RAG Intelligence Test Coverage
 
-- **RAG Semantic Retriever**: Tests query keyword scoring, multi-game trigger detection, and fallback default matching across the 16 ecosystem titles.
+- **RAG Semantic Retriever**: Tests query keyword scoring, multi-game trigger detection, and fallback default matching across the 17 ecosystem titles, including Arkalon Farms cozy/casual discovery and offline-progression retrieval.
 - **Model Fallback Chain**: Validates graceful failover handling across `gemini-3.5-flash-lite`, `gemini-2.5-flash-lite`, and `gemini-2.5-flash` on HTTP 404, 429, and 500 errors.
 - **Context Builder**: Tests dynamic XML context assembly, hardcoded security boundaries, and turn-aware guidance injection for final turns.
 
@@ -26,7 +26,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Welcome Modal**: Tests conditional rendering, session validation, nickname provisioning, reroll interactions, dismissal flow, and recovery code information.
 - **News Modal**: Tests transmission log rendering, item count display, news content output, close actions, and backdrop dismissal behavior.
 - **Settings Panel**: Validates panel open/close state, tab switching (identity vs restore), focus trap/Escape key dismissal behavior, procedural nickname rerolls, and recovery code reveal/copy functionality.
-- **Arkalon Oracle Terminal**: Verifies suggestion pill execution, adaptive view height, 3-turn sequence enforcement, response rendering, terminal reset functionality, and the per-answer Report action from turn 1 that hands the exact question and answer to the feedback form.
+- **Arkalon AI Terminal**: Verifies suggestion pill execution, adaptive view height, 3-turn sequence enforcement, response rendering, terminal reset functionality, and the per-answer Report action from turn 1 that hands the exact question and answer to the feedback form.
 - **Recovery Code Entry**: Tests input formatting (auto-lowercase), validation feedback, and submission trigger.
 - **Header**: Tests rendering of the settings toggle button, automatic on-arrival identity provisioning, and navigation elements.
 - **UI Store**: Tests popup queue management and settings panel state transitions.
@@ -37,6 +37,6 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **AI & RAG Utilities**: 2 test files covering retriever scoring, knowledge chunk mapping, and AI query operations
 - **Lib Utilities**: 5 test files covering cookie, coreId, rateLimit, recoveryCode, and validateOwnership
 - **Registry**: 1 test file covering app registry fields and public filtering
-- **Components**: 10 test files covering directory, settings, layout, modals, and AI oracle components
+- **Components**: 10 test files covering directory, settings, layout, modals, and Arkalon AI components
 - **Feedback Page**: 1 test file covering the anonymous form, email disclosure, quick starters, and AI report handoff
 - **State Management**: 1 test file for UI store
