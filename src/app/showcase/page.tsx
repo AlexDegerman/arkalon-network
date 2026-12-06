@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: 'https://network.rpsleague.fi/brand/network.png',
-        width: 320,
-        height: 670,
+        width: 1280,
+        height: 720,
         alt: 'Arkalon Ecosystem Showcase'
       }
     ],
@@ -34,6 +34,7 @@ interface ShowcaseAppCardProps {
   titleClass: string
   category: string
   description: string
+  stack: string[]
   href: string
 }
 
@@ -42,6 +43,7 @@ function ShowcaseAppCard({
   titleClass,
   category,
   description,
+  stack,
   href
 }: ShowcaseAppCardProps) {
   return (
@@ -83,10 +85,22 @@ function ShowcaseAppCard({
         <p className="text-xs text-(--text-secondary) leading-relaxed">
           {description}
         </p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {stack.map((tech) => (
+            <span
+              key={tech}
+              className="text-[10px] font-mono px-2 py-0.5 rounded border border-(--border-default) text-(--text-secondary)"
+              style={{ backgroundColor: 'var(--bg-primary)' }}
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-(--border-default) flex items-center justify-between text-xs font-mono font-bold text-(--text-muted) group-hover:text-white transition-colors">
-        <span>LAUNCH SYSTEM</span>
+      <div className="mt-4 pt-3 border-t border-(--border-default) flex items-center justify-between text-xs font-mono font-bold text-indigo-300 group-hover:text-white transition-colors">
+        <span>OPEN LIVE APP</span>
         <ArrowUpRight
           size={14}
           className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -98,13 +112,13 @@ function ShowcaseAppCard({
 
 export default function ShowcasePage() {
   return (
-    <main className="min-h-screen w-full px-4 py-8 sm:py-14 flex flex-col items-center justify-between relative z-10">
+    <main className="min-h-screen w-full px-4 pt-5 pb-8 sm:pt-7 sm:pb-12 flex flex-col items-center justify-between relative z-10">
       {/* Top Header */}
-      <header className="max-w-4xl w-full text-center flex flex-col items-center mb-8 sm:mb-10">
+      <header className="max-w-4xl w-full text-center flex flex-col items-center mb-5 sm:mb-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-(--border-default) bg-(--bg-surface) mb-4">
           <ShieldCheck size={13} style={{ color: 'var(--accent-network)' }} />
           <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-(--text-secondary)">
-            Production Architecture & Telemetry
+            Live Production Portfolio &middot; Solo Built
           </span>
         </div>
 
@@ -115,39 +129,18 @@ export default function ShowcasePage() {
         </h1>
 
         <p className="text-xs sm:text-sm text-(--text-secondary) max-w-2xl leading-relaxed">
-          A multi-application universe unified by zero-friction root identity,
-          real-time Server-Sent Events, BigInt mathematics, active-first
-          incremental gameplay, and deterministic daily challenge engines.
+          Four live production web applications unified by custom
+          cross-subdomain SSO, isolated PostgreSQL databases, real-time
+          Server-Sent Events, deterministic puzzle engines, and BigInt
+          progression math.
         </p>
       </header>
 
-      {/* Ecosystem Overview Video (Portrait, exact 320x670 aspect ratio) */}
-      <section className="w-full flex justify-center mb-10 sm:mb-14">
-        <div
-          className="relative w-full max-w-[320px] sm:max-w-90 aspect-320/670 rounded-[2.2rem] overflow-hidden border-2 sm:border-4 bg-black shadow-2xl"
-          style={{
-            borderColor: 'var(--border-active)',
-            boxShadow: '0 0 50px rgba(99, 102, 241, 0.2)'
-          }}
-        >
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            poster="/brand/showcase.png"
-            className="w-full h-full object-contain bg-black"
-          >
-            <source
-              src="/brand/showcase.mp4"
-              type='video/mp4; codecs="avc1.640020, mp4a.40.2"'
-            />
-            Your browser does not support the video tag.
-          </video>
-        </div>
-      </section>
-
-      {/* Arkalon Labs Video (16:9) */}
-      <section className="w-full max-w-7xl px-0 sm:px-4 flex justify-center mb-10 sm:mb-14">
+      {/* Desktop Walkthrough: Network Hub + Arkalon Labs (16:9) */}
+      <section className="w-full max-w-3xl flex flex-col items-center mb-8 sm:mb-10">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-(--text-secondary) mb-2.5">
+          01 &middot; Hub, AI Oracle &amp; Arkalon Labs (Desktop)
+        </span>
         <div
           className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden border-2 bg-black shadow-2xl"
           style={{
@@ -159,15 +152,81 @@ export default function ShowcasePage() {
             controls
             playsInline
             preload="metadata"
-            poster="/labs-showcase.jpg"
             className="w-full h-full object-contain bg-black"
           >
             <source
-              src="/labs-showcase.mp4"
-              type='video/mp4; codecs="avc1.640020, mp4a.40.2"'
+              src="/brand/landscape-showcase.mp4#t=0.1"
+              type="video/mp4"
             />
             Your browser does not support the video tag.
           </video>
+        </div>
+      </section>
+
+      {/* Mobile Walkthrough: RPS League + Arkalon Daily (Portrait) */}
+      <section className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-[320px_1fr] items-center gap-8 mb-14 sm:mb-16">
+        <div className="flex flex-col items-center">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-(--text-secondary) mb-3">
+            02 &middot; RPS League &amp; Daily (Mobile)
+          </span>
+          <div
+            className="relative w-full max-w-75 sm:max-w-[320px] aspect-320/670 rounded-[2.2rem] overflow-hidden border-2 sm:border-4 bg-black shadow-2xl"
+            style={{
+              borderColor: 'var(--border-active)',
+              boxShadow: '0 0 50px rgba(99, 102, 241, 0.2)'
+            }}
+          >
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-contain bg-black"
+            >
+              <source
+                src="/brand/vertical-showcase.mp4#t=0.1"
+                type="video/mp4"
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <div
+          className="rounded-xl border p-5 sm:p-6 flex flex-col gap-4"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-default)'
+          }}
+        >
+          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-indigo-300">
+            Architecture Highlights
+          </span>
+          <h2 className="text-lg sm:text-xl font-black tracking-wide text-white">
+            Shared Identity, Isolated Services
+          </h2>
+          <ul className="flex flex-col gap-3 text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
+            <li>
+              <strong className="text-white">Zero-friction SSO:</strong> Instant
+              UUID, 3-word handle, and HMAC-signed session cookies across{' '}
+              <code className="text-indigo-300 font-mono text-xs">
+                .rpsleague.fi
+              </code>
+              .
+            </li>
+            <li>
+              <strong className="text-white">Real-time &amp; BigInt:</strong>{' '}
+              RPS League streams 5-second rounds via SSE and has processed 3M+
+              matches; Labs scales exact BigInt math to{' '}
+              <code className="text-indigo-300 font-mono text-xs">10^1000</code>
+              .
+            </li>
+            <li>
+              <strong className="text-white">Deterministic &amp; RAG:</strong>{' '}
+              Daily generates identical UTC puzzles from HMAC-SHA256 seeds,
+              while Network AI runs sub-2ms in-memory RAG with multi-model
+              failover.
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -175,7 +234,7 @@ export default function ShowcasePage() {
       <section className="max-w-4xl w-full mb-14">
         <div className="text-center mb-5">
           <h2 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-(--text-muted)">
-            Connected Live Services
+            Live Production Applications
           </h2>
         </div>
 
@@ -183,32 +242,36 @@ export default function ShowcasePage() {
           <ShowcaseAppCard
             name="ARKALON NETWORK"
             titleClass="g-dqgs"
-            category="SSO & Identity Hub"
-            description="Master identity authority issuing cryptographic mnemonic recovery codes, 3-word handles, and dual-cookie root SSO."
+            category="SSO Hub & AI Oracle"
+            description="Master identity authority issuing cryptographic mnemonic recovery codes, 3-word handles, dual-cookie root SSO, and in-memory RAG support."
+            stack={['Next.js 16', 'HMAC SSO', 'Gemini RAG', 'PostgreSQL']}
             href="https://network.rpsleague.fi"
           />
 
           <ShowcaseAppCard
             name="RPS LEAGUE"
             titleClass="title-rps"
-            category="Live High-Frequency Arena"
-            description="5-second prediction cycles with SSE event broadcasts, astronomical BigInt multiplier scaling, and World Boss raids."
+            category="Real-Time Arena"
+            description="5-second prediction cycles with SSE event broadcasts, astronomical BigInt multiplier scaling, and synchronized World Boss raids."
+            stack={['Express', 'SSE', 'BigInt', 'PostgreSQL']}
             href="https://rpsleague.fi"
           />
 
           <ShowcaseAppCard
             name="ARKALON DAILY"
             titleClass="title-daily"
-            category="Cognitive Puzzle Platform"
-            description="Five daily logic challenges generated from deterministic HMAC-SHA256 seeds with server-authoritative scoring."
+            category="Deterministic Puzzle Platform"
+            description="Five daily logic challenges generated from deterministic HMAC-SHA256 seeds with server-authoritative scoring and leaderboards."
+            stack={['Next.js 16', 'HMAC-SHA256', 'Canvas', 'PostgreSQL']}
             href="https://daily.rpsleague.fi"
           />
 
           <ShowcaseAppCard
             name="ARKALON LABS"
             titleClass="title-labs"
-            category="Sci-Fi Incremental Management"
-            description="Build and optimize a research facility through 20 equipment tiers, 44 research nodes, three nested prestige layers, and automation, with BigInt scaling to 10^1000."
+            category="BigInt Idle Engine"
+            description="Research facility simulation with 20 equipment tiers, 44 research nodes, three nested prestige layers, and stepped offline progression."
+            stack={['Next.js 16', 'BigInt', 'Offline Sim', 'PostgreSQL']}
             href="https://labs.rpsleague.fi"
           />
         </div>
@@ -216,15 +279,17 @@ export default function ShowcasePage() {
 
       <footer className="w-full max-w-4xl border-t border-(--border-default) pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-(--text-muted)">
         <div>
-          <span>Arkalon Systems Architecture &middot; </span>
-          <span className="text-(--text-primary)">Independent Engineering</span>
+          <span>Built &amp; Operated Solo &middot; </span>
+          <span className="text-(--text-primary)">
+            Docker / Caddy / PostgreSQL
+          </span>
         </div>
 
         <Link
           href="/"
           className="text-(--accent-network) hover:underline font-bold"
         >
-          Ecosystem Directory &rarr;
+          Open Live Hub &rarr;
         </Link>
       </footer>
     </main>

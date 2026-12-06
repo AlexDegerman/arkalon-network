@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: 'https://network.rpsleague.fi/brand/network.png',
-        width: 320,
-        height: 670,
+        width: 1280,
+        height: 720,
         alt: 'Arkalon Network'
       }
     ],
