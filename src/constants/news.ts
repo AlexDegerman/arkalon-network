@@ -1,5 +1,15 @@
 export const NEWS_ITEMS = [
   {
+    id: 'v1.1-directory-redesign',
+    date: 'December 6, 2026',
+    title: 'App Directory Redesigned!',
+    notes: [
+      'Visual Portal Layout: Featured spotlight card for Arkalon Labs above a two-column game grid with live muted gameplay previews.',
+      'Instant Full Trailers: Click any preview or WATCH FULL to autoplay full-screen trailers while automatically pausing network background music.',
+      'New Upcoming Title & Faster AI Reporting: Arkalon Farms is now listed as In Development, and you can report any AI answer directly into anonymous feedback with one click.'
+    ]
+  },
+  {
     id: 'v1.0-labs-launch',
     date: 'November 30, 2026',
     title: 'Arkalon Laboratories is Live!',
