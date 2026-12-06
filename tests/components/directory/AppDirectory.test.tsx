@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { AppDirectory } from '@/components/directory/AppDirectory'
 
 vi.mock('@/components/directory/AppCard', () => ({
-  AppCard: ({ app, expanded, onToggle }: any) => (
-    <div data-testid={`app-card-${app.slug}`} data-expanded={!!expanded}>
-      <button onClick={onToggle}>Toggle {app.name}</button>
+  AppCard: ({ app, featured }: any) => (
+    <div data-testid={`app-card-${app.slug}`} data-featured={!!featured}>
+      {app.name}
     </div>
   )
 }))
@@ -22,46 +22,45 @@ describe('AppDirectory', () => {
     expect(screen.getByTestId('app-card-labs')).toBeInTheDocument()
   })
 
-  it('expands only one app card at a time', () => {
+  it('renders Arkalon Labs as featured and remaining apps in the directory grid', () => {
     render(<AppDirectory />)
-    const rpsCard = screen.getByTestId('app-card-rps')
-    const dailyCard = screen.getByTestId('app-card-daily')
-
-    expect(rpsCard).toHaveAttribute('data-expanded', 'false')
-    expect(dailyCard).toHaveAttribute('data-expanded', 'false')
-
-    fireEvent.click(screen.getByText('Toggle RPS League'))
-    expect(rpsCard).toHaveAttribute('data-expanded', 'true')
-    expect(dailyCard).toHaveAttribute('data-expanded', 'false')
-
-    fireEvent.click(screen.getByText('Toggle Arkalon Daily'))
-    expect(rpsCard).toHaveAttribute('data-expanded', 'false')
-    expect(dailyCard).toHaveAttribute('data-expanded', 'true')
-  })
-
-  it('collapses an app card when clicked while already expanded', () => {
-    render(<AppDirectory />)
-    const rpsCard = screen.getByTestId('app-card-rps')
-
-    fireEvent.click(screen.getByText('Toggle RPS League'))
-    expect(rpsCard).toHaveAttribute('data-expanded', 'true')
-
-    fireEvent.click(screen.getByText('Toggle RPS League'))
-    expect(rpsCard).toHaveAttribute('data-expanded', 'false')
-  })
-
-  it('toggles the category filter dropdown', () => {
-    render(<AppDirectory />)
-    const filterButton = screen.getByRole('button', {
-      name: 'Filter applications'
+    const featuredRegion = screen.getByRole('region', {
+      name: 'Featured game'
     })
+    const directoryRegion = screen.getByRole('region', {
+      name: 'Application directory'
+    })
+    const labsCard = screen.getByTestId('app-card-labs')
+    const rpsCard = screen.getByTestId('app-card-rps')
 
-    expect(filterButton).toHaveAttribute('aria-expanded', 'false')
+    expect(featuredRegion).toContainElement(labsCard)
+    expect(labsCard).toHaveAttribute('data-featured', 'true')
+    expect(directoryRegion).toContainElement(rpsCard)
+    expect(rpsCard).toHaveAttribute('data-featured', 'false')
+    expect(directoryRegion).not.toContainElement(labsCard)
+  })
 
-    fireEvent.click(filterButton)
-    expect(filterButton).toHaveAttribute('aria-expanded', 'true')
+  it('renders directory navigation links', () => {
+    render(<AppDirectory />)
+    expect(screen.getByRole('link', { name: 'NEWS' })).toHaveAttribute(
+      'href',
+      '/news'
+    )
+    expect(screen.getByRole('link', { name: 'ASK AI' })).toHaveAttribute(
+      'href',
+      '/ai'
+    )
+    expect(screen.getByRole('link', { name: 'FEEDBACK' })).toHaveAttribute(
+      'href',
+      '/feedback'
+    )
+  })
 
-    fireEvent.click(filterButton)
-    expect(filterButton).toHaveAttribute('aria-expanded', 'false')
+  it('renders ecosystem stats summary', () => {
+    render(<AppDirectory />)
+    expect(screen.getByText('GAMES')).toBeInTheDocument()
+    expect(screen.getByText('ONLINE')).toBeInTheDocument()
+    expect(screen.getByText('IN DEV')).toBeInTheDocument()
+    expect(screen.getByText('COMING')).toBeInTheDocument()
   })
 })

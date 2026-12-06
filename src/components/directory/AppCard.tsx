@@ -2,17 +2,17 @@
 
 import { memo, useState, useEffect } from 'react'
 import { StatusBadge } from './StatusBadge'
-import { PreviewMedia } from './PreviewMedia'
-import { ComingSoonPlaceholder } from './ComingSoonPlaceholder'
+import { GamePreview } from './GamePreview'
 import { CtaButton } from './CtaButton'
 import { HypeSelector } from './HypeSelector'
-import { ChevronDown } from 'lucide-react'
+import { Play } from 'lucide-react'
 import { ArkalonApp } from '@/types/registry'
+import { TrailerModal } from '../modals/TrailerModal'
 
 type Props = {
   app: ArkalonApp
-  expanded: boolean
-  onToggle: () => void
+  featured?: boolean
+  index?: number
 }
 
 const APP_TITLE_STYLES: Record<string, string> = {
@@ -34,12 +34,9 @@ const APP_TITLE_STYLES: Record<string, string> = {
   dispatch: 'title-dispatch'
 }
 
-function AppCardInner({ app, expanded, onToggle }: Props) {
-  const showPlaceholder =
-    app.status === 'coming_soon' || app.status === 'development'
-  const showMedia = !showPlaceholder && app.previewMediaUrl != null
-
+function AppCardInner({ app, featured = false, index = 0 }: Props) {
   const [badgeVisible, setBadgeVisible] = useState(false)
+  const [trailerOpen, setTrailerOpen] = useState(false)
 
   useEffect(() => {
     if (!app.badge?.type) return
@@ -60,152 +57,182 @@ function AppCardInner({ app, expanded, onToggle }: Props) {
   }
 
   const isUpdated = app.badge?.type === 'updated'
+  const isDev = app.status === 'development'
+  const isComingSoon = app.status === 'coming_soon'
+  const isMuted = isDev || isComingSoon
 
   return (
     <article
-      className="w-full rounded-lg border transition-colors duration-150 hover:bg-(--bg-surface-hover)"
+      className={`w-full rounded-lg border overflow-hidden transition-all duration-300 group hover:z-10 ${
+        featured ? 'lg:grid lg:grid-cols-[3fr_2fr]' : 'hover:scale-[1.02]'
+      }`}
       style={{
         backgroundColor: 'var(--bg-surface)',
-        borderColor: expanded ? 'var(--border-active)' : 'var(--border-default)'
+        borderColor: 'var(--border-default)',
+        opacity: isMuted ? 0.7 : 1,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+        transition:
+          'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease',
+        animation: 'card-enter 0.4s ease-out both',
+        animationDelay: `${index * 60}ms`
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = 'var(--accent-network)'
+        e.currentTarget.style.boxShadow =
+          '0 4px 24px rgba(99, 102, 241, 0.25), 0 0 0 1px rgba(99, 102, 241, 0.15)'
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = 'var(--border-default)'
+        e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)'
       }}
     >
-      <button
-        type="button"
-        onClick={onToggle}
-        className="w-full flex flex-col gap-2 px-4 py-3 text-left rounded-lg transition-colors duration-150 cursor-pointer"
+      {/* Media area */}
+      <div
+        className={`relative ${app.fullVideoUrl ? 'cursor-pointer group/media' : ''}`}
+        onClick={app.fullVideoUrl ? () => setTrailerOpen(true) : undefined}
       >
-        {/* Responsive Header: Title gets its own line on mobile, joins on desktop */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 w-full">
-          <div className="flex items-center gap-2">
-            <span
-              className={`text-[1.125rem] font-black leading-snug tracking-wide wrap-break-word ${APP_TITLE_STYLES[app.slug] ?? ''}`}
-            >
-              {app.name.toUpperCase()}
-            </span>
-            {badgeVisible && app.badge?.type && (
-              <span
-                className="text-[9px] font-mono font-black uppercase px-1.5 py-0.5 rounded border leading-none shrink-0"
-                style={{
-                  backgroundColor: isUpdated
-                    ? 'rgba(245, 158, 11, 0.15)'
-                    : 'rgba(34, 197, 94, 0.15)',
-                  color: isUpdated
-                    ? 'var(--status-development)'
-                    : 'var(--status-online)',
-                  borderColor: isUpdated
-                    ? 'rgba(245, 158, 11, 0.35)'
-                    : 'rgba(34, 197, 94, 0.35)'
-                }}
-              >
-                {isUpdated ? 'UPDATED' : 'NEW'}
-              </span>
-            )}
-          </div>
+        <GamePreview app={app} featured={featured} />
 
-          <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto shrink-0">
-            <StatusBadge status={app.status} />
-            <ChevronDown
-              size={16}
-              className="transition-transform duration-200 shrink-0"
+        {/* Bottom gradient fade for depth */}
+        {app.previewOrientation !== 'portrait' && (
+          <div
+            className={`absolute bottom-0 inset-x-0 h-16 pointer-events-none z-1 ${featured ? 'lg:hidden' : ''}`}
+            style={{
+              background:
+                'linear-gradient(to top, var(--bg-surface), transparent)'
+            }}
+          />
+        )}
+
+        {app.fullVideoUrl && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              setTrailerOpen(true)
+            }}
+            className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[0.625rem] font-semibold tracking-wider cursor-pointer transition-transform duration-150 group-hover/media:scale-105"
+            style={{
+              backgroundColor: 'rgba(0, 0, 0, 0.7)',
+              color: '#ffffff',
+              backdropFilter: 'blur(8px)',
+              fontFamily: "'JetBrains Mono', monospace"
+            }}
+          >
+            <Play size={10} />
+            WATCH FULL
+          </button>
+        )}
+
+        {/* Dev ribbon */}
+        {isDev && (
+          <div
+            className="absolute bottom-0 inset-x-0 px-3 py-1.5 z-10"
+            style={{ backgroundColor: 'rgba(245, 158, 11, 0.12)' }}
+          >
+            <span
+              className="text-[0.625rem] font-semibold tracking-widest uppercase"
               style={{
-                color: 'var(--text-muted)',
-                transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)'
+                color: 'var(--status-development)',
+                fontFamily: "'JetBrains Mono', monospace"
               }}
-            />
+            >
+              IN DEVELOPMENT
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Card body */}
+      <div
+        className={`px-4 py-3.5 flex flex-col gap-2.5 relative ${
+          featured ? 'lg:px-8 lg:py-6 lg:justify-center lg:gap-4' : ''
+        }`}
+        style={{
+          background:
+            'linear-gradient(to bottom, var(--bg-surface), rgba(10, 10, 15, 0.5))'
+        }}
+      >
+        {/* Title */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <h3
+            className={`${featured ? 'text-[1.25rem]' : 'text-[1.0625rem]'} font-black leading-snug tracking-wide ${APP_TITLE_STYLES[app.slug] ?? ''}`}
+          >
+            {app.name.toUpperCase()}
+          </h3>
+          {badgeVisible && app.badge?.type && (
+            <span
+              className="text-[9px] font-mono font-black uppercase px-1.5 py-0.5 rounded border leading-none"
+              style={{
+                backgroundColor: isUpdated
+                  ? 'rgba(245, 158, 11, 0.15)'
+                  : 'rgba(34, 197, 94, 0.15)',
+                color: isUpdated
+                  ? 'var(--status-development)'
+                  : 'var(--status-online)',
+                borderColor: isUpdated
+                  ? 'rgba(245, 158, 11, 0.35)'
+                  : 'rgba(34, 197, 94, 0.35)'
+              }}
+            >
+              {isUpdated ? 'UPDATED' : 'NEW'}
+            </span>
+          )}
+          {featured && (
+            <span
+              className="text-[0.5625rem] font-mono font-black uppercase px-2 py-0.5 rounded-full leading-none"
+              style={{
+                background:
+                  'linear-gradient(135deg, var(--accent-network), #a78bfa)',
+                color: '#ffffff',
+                letterSpacing: '0.1em'
+              }}
+            >
+              MOST POPULAR
+            </span>
+          )}
+          <div className="ml-auto">
+            <StatusBadge status={app.status} />
           </div>
         </div>
-
+        {/* Description */}
         <p
-          className="text-[0.875rem] leading-snug wrap-break-word w-full"
+          className={`text-[0.8125rem] leading-relaxed ${
+            featured ? 'lg:text-[0.9375rem]' : ''
+          }`}
           style={{ color: 'var(--text-secondary)' }}
         >
-          {app.shortDescription}
-        </p>
-      </button>
-
-      {expanded && (
-        <div
-          id={`card-body-${app.slug}`}
-          role="region"
-          aria-label={`${app.name} details`}
-          className="px-4 pb-4 flex flex-col gap-3"
-          style={{ animation: 'card-expand 0.15s ease-out both' }}
-        >
-          <hr
-            className="border-0 border-t"
-            style={{ borderColor: 'var(--border-default)' }}
-          />
-
-          {showMedia ? (
-            app.slug === 'labs' ? (
-              <div className="flex flex-col gap-4">
-                {app.extendedDescription && (
-                  <p
-                    className="text-[0.875rem] leading-relaxed"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    {app.extendedDescription}
-                  </p>
-                )}
-                <div className="flex justify-center">
-                  <CtaButton
-                    label={app.ctaLabel}
-                    route={app.route}
-                    onClick={handleCtaClick}
-                  />
-                </div>
-                <PreviewMedia
-                  url={app.previewMediaUrl!}
-                  appName={app.name}
-                  variant="landscape"
-                />
-              </div>
-            ) : (
-              <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start justify-between">
-                <div className="flex flex-col gap-4 flex-1">
-                  {app.extendedDescription && (
-                    <p
-                      className="text-[0.875rem] leading-relaxed"
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      {app.extendedDescription}
-                    </p>
-                  )}
-                  <div className="flex justify-center sm:justify-start">
-                    <CtaButton
-                      label={app.ctaLabel}
-                      route={app.route}
-                      onClick={handleCtaClick}
-                    />
-                  </div>
-                </div>
-                <div className="shrink-0">
-                  <PreviewMedia url={app.previewMediaUrl!} appName={app.name} />
-                </div>
-              </div>
-            )
-          ) : (
+          {featured && app.extendedDescription ? (
             <>
-              {app.extendedDescription && (
-                <p
-                  className="text-[0.875rem] leading-relaxed"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  {app.extendedDescription}
-                </p>
-              )}
-              {showPlaceholder && <ComingSoonPlaceholder appName={app.name} />}
-              <div className="flex justify-center pt-1">
-                <CtaButton
-                  label={app.ctaLabel}
-                  route={app.route}
-                  onClick={handleCtaClick}
-                />
-              </div>
+              <span className="lg:hidden">{app.shortDescription}</span>
+              <span className="hidden lg:inline">
+                {app.extendedDescription}
+              </span>
             </>
+          ) : (
+            app.shortDescription
           )}
+        </p>
+
+        {/* Actions row */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <CtaButton
+            label={app.ctaLabel}
+            route={app.route}
+            onClick={handleCtaClick}
+          />
           <HypeSelector appSlug={app.slug} />
         </div>
+      </div>
+      {trailerOpen && app.fullVideoUrl && (
+        <TrailerModal
+          url={app.fullVideoUrl}
+          appName={app.name}
+          variant={
+            app.previewOrientation === 'portrait' ? 'portrait' : 'landscape'
+          }
+          onClose={() => setTrailerOpen(false)}
+        />
       )}
     </article>
   )

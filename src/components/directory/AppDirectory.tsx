@@ -1,17 +1,16 @@
 'use client'
 
-import { useState, useMemo, useRef, useEffect } from 'react'
-import { ChevronDown, Check } from 'lucide-react'
+import { useState, useMemo } from 'react'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
 import { GENRE_FILTERS } from '@/constants/genres'
 import { AppCard } from './AppCard'
 import { DirectoryNav } from './DirectoryNav'
 
+const FEATURED_SLUG = 'labs'
+const SHOW_GENRE_FILTERS: boolean = false
+
 export function AppDirectory() {
   const [activeCategory, setActiveCategory] = useState<string>('all')
-  const [isOpen, setIsOpen] = useState(false)
-  const [expandedApp, setExpandedApp] = useState<string | null>(null)
-  const dropdownRef = useRef<HTMLDivElement>(null)
 
   const counts = useMemo(() => {
     const map: Record<string, number> = {}
@@ -23,143 +22,152 @@ export function AppDirectory() {
 
   const filteredApps = useMemo(() => {
     const activeFilter = GENRE_FILTERS.find((f) => f.id === activeCategory)
-    if (!activeFilter || activeFilter.id === 'all') return PUBLIC_APPS
-    return PUBLIC_APPS.filter((app) => activeFilter.match(app))
-  }, [activeCategory])
+    const apps =
+      !activeFilter || activeFilter.id === 'all'
+        ? PUBLIC_APPS
+        : PUBLIC_APPS.filter((app) => activeFilter.match(app))
 
-  const activeLabel = useMemo(() => {
-    return GENRE_FILTERS.find((c) => c.id === activeCategory)?.label ?? 'ALL'
+    // Labs always first
+    const featured = apps.find((a) => a.slug === FEATURED_SLUG)
+    const rest = apps.filter((a) => a.slug !== FEATURED_SLUG)
+    return featured ? [featured, ...rest] : rest
   }, [activeCategory])
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setIsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
 
   return (
     <div className="flex flex-col flex-1 min-w-0 w-full">
-      <div
-        className="relative mb-4 z-30 flex items-center justify-between"
-        ref={dropdownRef}
-      >
+      {/* Nav row */}
+      <div className="mb-3 sm:mb-4 flex items-center justify-between">
         <DirectoryNav />
+      </div>
 
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-          aria-label="Filter applications"
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-[0.75rem] font-semibold tracking-wider transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 hover:bg-(--bg-surface-hover)"
-          style={
-            {
-              backgroundColor: 'var(--bg-surface)',
-              border: '1px solid var(--border-default)',
-              color: 'var(--text-primary)',
-              fontFamily: "'JetBrains Mono', monospace",
-              '--tw-outline-color': 'var(--accent-network)'
-            } as React.CSSProperties
-          }
+      {/* Sticky genre filter bar */}
+      {SHOW_GENRE_FILTERS && (
+        <div
+          className="sticky top-0 z-30 -mx-4 px-4 py-3 mb-4"
+          style={{
+            backgroundColor: 'rgba(10, 10, 15, 0.85)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            borderBottom: '1px solid var(--border-default)'
+          }}
         >
-          <span>{activeLabel}</span>
-          <span
-            className="text-[0.625rem] px-1 py-0.2 rounded"
-            style={{
-              backgroundColor: 'var(--border-default)',
-              color: 'var(--text-secondary)'
-            }}
-          >
-            {counts[activeCategory] ?? 0}
-          </span>
-          <ChevronDown
-            size={14}
-            className="transition-transform duration-150"
-            style={{
-              color: 'var(--text-muted)',
-              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)'
-            }}
-          />
-        </button>
-
-        {isOpen && (
           <div
-            role="listbox"
-            aria-label="Categories"
-            className="absolute right-0 top-full mt-1.5 w-56 rounded-lg border shadow-2xl overflow-hidden py-1"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-active)',
-              animation: 'fade-in 0.1s ease-out both'
-            }}
+            className="flex items-center gap-2 overflow-x-auto arkalon-scroll pb-1"
+            role="tablist"
+            aria-label="Filter by genre"
           >
-            {GENRE_FILTERS.map((cat) => {
-              const isSelected = activeCategory === cat.id
+            {GENRE_FILTERS.map((filter) => {
+              const isActive = activeCategory === filter.id
               return (
                 <button
-                  key={cat.id}
+                  key={filter.id}
                   type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  onClick={() => {
-                    setActiveCategory(cat.id)
-                    setIsOpen(false)
-                  }}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left text-[0.75rem] font-semibold tracking-wider transition-colors duration-150 hover:bg-(--bg-surface-hover) cursor-pointer"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(filter.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[0.6875rem] font-semibold tracking-wider whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0"
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    color: isSelected
+                    backgroundColor: isActive
                       ? 'var(--accent-network)'
-                      : 'var(--text-primary)'
+                      : 'var(--bg-surface)',
+                    color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                    border: isActive
+                      ? '1px solid var(--accent-network)'
+                      : '1px solid var(--border-default)',
+                    fontFamily: "'JetBrains Mono', monospace"
                   }}
                 >
-                  <div className="flex items-center gap-2">
-                    {isSelected ? (
-                      <Check size={12} className="shrink-0" />
-                    ) : (
-                      <span className="w-3" />
-                    )}
-                    <span>{cat.label}</span>
-                  </div>
+                  <span>{filter.label}</span>
                   <span
-                    className="text-[0.625rem] px-1.5 py-0.5 rounded"
+                    className="text-[0.5625rem] px-1 rounded"
                     style={{
-                      backgroundColor: isSelected
-                        ? 'var(--accent-network)'
+                      backgroundColor: isActive
+                        ? 'rgba(255,255,255,0.2)'
                         : 'var(--border-default)',
-                      color: isSelected ? '#ffffff' : 'var(--text-muted)'
+                      color: isActive ? '#ffffff' : 'var(--text-muted)'
                     }}
                   >
-                    {counts[cat.id] ?? 0}
+                    {counts[filter.id] ?? 0}
                   </span>
                 </button>
               )
             })}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
+      {/* Featured card */}
+      {filteredApps.find((a) => a.slug === FEATURED_SLUG) && (
+        <section aria-label="Featured game" className="mb-6">
+          <AppCard
+            app={filteredApps.find((a) => a.slug === FEATURED_SLUG)!}
+            featured
+            index={0}
+          />
+        </section>
+      )}
+
+      {/* Game grid */}
       <section
         aria-label="Application directory"
-        className="flex flex-col gap-3 flex-1"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1"
       >
-        {filteredApps.map((app) => (
-          <AppCard
-            key={app.slug}
-            app={app}
-            expanded={expandedApp === app.slug}
-            onToggle={() =>
-              setExpandedApp((prev) => (prev === app.slug ? null : app.slug))
-            }
-          />
-        ))}
+        {filteredApps
+          .filter((a) => a.slug !== FEATURED_SLUG)
+          .map((app, i) => (
+            <AppCard key={app.slug} app={app} index={i + 1} />
+          ))}
       </section>
+
+      {/* Ecosystem stats */}
+      <div
+        className="mt-8 rounded-lg border px-6 py-4 flex flex-wrap items-center justify-center gap-8"
+        style={{
+          backgroundColor: 'rgba(18, 18, 26, 0.6)',
+          borderColor: 'var(--border-default)',
+          backdropFilter: 'blur(8px)'
+        }}
+      >
+        {[
+          { label: 'GAMES', value: PUBLIC_APPS.length.toString() },
+          {
+            label: 'ONLINE',
+            value: PUBLIC_APPS.filter(
+              (a) => a.status === 'online'
+            ).length.toString()
+          },
+          {
+            label: 'IN DEV',
+            value: PUBLIC_APPS.filter(
+              (a) => a.status === 'development'
+            ).length.toString()
+          },
+          {
+            label: 'COMING',
+            value: PUBLIC_APPS.filter(
+              (a) => a.status === 'coming_soon'
+            ).length.toString()
+          }
+        ].map((stat) => (
+          <div key={stat.label} className="flex flex-col items-center gap-1">
+            <span
+              className="text-[1.25rem] font-black"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {stat.value}
+            </span>
+            <span
+              className="text-[0.5625rem] font-semibold tracking-[0.15em]"
+              style={{
+                color: 'var(--text-muted)',
+                fontFamily: "'JetBrains Mono', monospace"
+              }}
+            >
+              {stat.label}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

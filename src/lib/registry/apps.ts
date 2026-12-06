@@ -3,12 +3,15 @@ import type { ArkalonApp } from '@/types/registry'
 export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'rps',
+    previewOrientation: 'portrait',
     name: 'RPS League',
     shortDescription:
       'High-frequency Rock Paper Scissors prediction arena with infinite scaling and live events.',
     extendedDescription:
       'A live-service Rock Paper Scissors prediction arena where players wager cosmetic points across 5-second rounds. Features infinite BigInt progression, collectible relics, Ascension prestige laps, and a high density of synchronized global events, including World Boss raids, Festivals, and Flash Events.',
-    previewMediaUrl: '/rpsleaguehalfanniv.mp4',
+    previewMediaUrl: '/rps-short.mp4',
+    fullVideoUrl: '/rps-long.mp4',
+    screenshotUrl: '/rps-poster.jpg',
     status: 'online',
     categories: ['prediction', 'competitive', 'arcade', 'live-service'],
     route: 'https://rpsleague.fi',
@@ -18,12 +21,15 @@ export const REGISTRY: ArkalonApp[] = [
   },
   {
     slug: 'daily',
+    previewOrientation: 'portrait',
     name: 'Arkalon Daily',
     shortDescription:
       'Five optional daily puzzles targeting distinct cognitive skills.',
     extendedDescription:
       'A daily puzzle platform offering five distinct cognitive challenges (Recall, Surge, Cipher, Strike, Depths) generated deterministically from a single global UTC seed. Features guided practice trials, server-verified scoring, streak milestones, and competitive leaderboards.',
-    previewMediaUrl: '/arkalon-daily-showcase.mp4',
+    previewMediaUrl: '/daily-short.mp4',
+    fullVideoUrl: '/daily-long.mp4',
+    screenshotUrl: '/daily-poster.jpg',
     status: 'online',
     categories: ['puzzle', 'logic', 'daily-challenge'],
     route: 'https://daily.rpsleague.fi',
@@ -37,8 +43,10 @@ export const REGISTRY: ArkalonApp[] = [
     shortDescription:
       'Sci-fi incremental management game with nested prestige, research, challenges, and 10^1000 scaling.',
     extendedDescription:
-      'A sci-fi incremental management game focused on building and optimizing a research facility through 20 equipment tiers, 44 research nodes, three nested prestige layers, 20 relics, an 8-probe excavation fleet, and 24 challenges. Powered by an exact BigInt engine capable of scaling to 10^1000 without losing precision.',
-    previewMediaUrl: '/labs-showcase.mp4',
+      'Build and run a sci-fi research facility. Climb through 20 tiers of equipment, unlock 44 research nodes, collect relics, and send probes to dig for rare finds. Prestige three times over and take on 24 challenges as your numbers grow beyond imagination.',
+    previewMediaUrl: '/labs-short.mp4',
+    fullVideoUrl: '/labs-long.mp4',
+    screenshotUrl: '/labs-poster.jpg',
     status: 'online',
     categories: ['incremental', 'idle', 'simulation', 'strategy'],
     route: 'https://labs.rpsleague.fi',

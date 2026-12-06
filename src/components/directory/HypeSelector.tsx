@@ -48,26 +48,17 @@ export function HypeSelector({ appSlug }: Props) {
 
   // Prevent layout shift while loading initial state
   if (!isLoaded) {
-    return <div className="h-8" aria-hidden="true" />
+    return <div className="h-7 w-24" aria-hidden="true" />
   }
 
   return (
-    <div className="flex flex-col gap-2 pt-2">
-      <span
-        className="text-[0.6875rem] font-semibold tracking-widest"
-        style={{
-          color: 'var(--text-muted)',
-          fontFamily: "'JetBrains Mono', monospace"
-        }}
-      >
-        INTEREST LEVEL
-      </span>
-      <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => handleVote('hyped')}
           disabled={isPending}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[0.75rem] font-semibold tracking-wide transition-all duration-150 border cursor-pointer"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[0.6875rem] font-semibold tracking-wide transition-all duration-150 border cursor-pointer"
           style={{
             backgroundColor:
               vote === 'hyped' ? 'var(--status-online)' : 'var(--bg-primary)',
@@ -93,7 +84,9 @@ export function HypeSelector({ appSlug }: Props) {
           type="button"
           onClick={() => handleVote('not_interested')}
           disabled={isPending}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[0.75rem] font-semibold tracking-wide transition-all duration-150 border cursor-pointer"
+          title="Not interested"
+          aria-pressed={vote === 'not_interested'}
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[0.6875rem] font-semibold tracking-wide transition-all duration-150 border cursor-pointer"
           style={{
             backgroundColor:
               vote === 'not_interested'
@@ -122,7 +115,7 @@ export function HypeSelector({ appSlug }: Props) {
               <ThumbsDown size={12} />
             )}
           </span>
-          <span>NOT INTERESTED</span>
+          <span className="sr-only">NOT INTERESTED</span>
         </button>
       </div>
     </div>

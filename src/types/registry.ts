@@ -17,6 +17,9 @@ export interface ArkalonApp {
   status: AppStatus
   categories: string[]
   previewMediaUrl?: string
+  fullVideoUrl?: string
+  screenshotUrl?: string
+  previewOrientation?: 'landscape' | 'portrait'
   route: string
   ctaLabel: CtaLabel
   public: boolean

@@ -18,8 +18,8 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 
 ## 🖥️ Frontend Test Coverage
 
-- **App Directory**: Verifies single-card expansion behavior, category filtering logic, and dropdown state management.
-- **App Card**: Tests rendering of app metadata (name, description, status), CTA button rendering based on status, and proper propagation of the onToggle/onClick event.
+- **App Directory**: Verifies rendering of public apps, featured hero placement for Arkalon Labs vs. the directory grid, top navigation links, and ecosystem stats counters.
+- **App Card**: Tests rendering of app metadata, featured badge and extended description, development and coming-soon states, and opening/closing the full-video trailer modal from both the `WATCH FULL` button and preview area clicks.
 - **Hype Selector**: Tests optimistic UI updates, active state toggling (hyped vs not_interested vs null), and loading state placeholders during server action submission.
 - **Status Badge**: Tests correct color coding and text rendering for 'online', 'development', and 'coming_soon' statuses.
 - **Feedback Form**: Tests form rendering, dynamic category visibility, contextual placeholders, the anonymous identity strip and its Anonymous fallback, the opt-in email disclosure that clears on close, app-agnostic quick starters, AI report handoff (Arkalon Network routing, attached transcript, reasons sent exactly once), send-another reset, server action submission, status transitions, and pending submission states.

@@ -15,6 +15,9 @@ type Props = {
   url: string
   appName: string
   variant?: 'portrait' | 'landscape'
+  large?: boolean
+  autoPlay?: boolean
+  fullscreenRef?: React.RefObject<(() => void) | null>
 }
 
 function formatTime(seconds: number): string {
@@ -24,7 +27,14 @@ function formatTime(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`
 }
 
-export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
+export function PreviewMedia({
+  url,
+  appName,
+  variant = 'portrait',
+  large = false,
+  autoPlay = false,
+  fullscreenRef
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -35,24 +45,48 @@ export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const bgmInterruptedByVideo = useRef(false)
 
-  useEffect(() => {
-    return () => {
-      if (bgmInterruptedByVideo.current) {
-        useMusicStore.getState().setIsPlaying(true)
-        bgmInterruptedByVideo.current = false
-      }
+  const interruptBgm = useCallback(() => {
+    const musicState = useMusicStore.getState()
+    if (musicState.isPlaying && !musicState.isMuted) {
+      bgmInterruptedByVideo.current = true
+      musicState.setIsPlaying(false)
     }
   }, [])
+
+  const restoreBgm = useCallback(() => {
+    if (bgmInterruptedByVideo.current) {
+      useMusicStore.getState().setIsPlaying(true)
+      bgmInterruptedByVideo.current = false
+    }
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      restoreBgm()
+    }
+  }, [restoreBgm])
 
   // Track fullscreen state changes (e.g. user presses Escape)
   useEffect(() => {
     const handleFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement))
+      const fs = Boolean(document.fullscreenElement)
+      setIsFullscreen(fs)
+      if (!fs && variant === 'landscape') {
+        screen.orientation?.unlock?.()
+      }
     }
     document.addEventListener('fullscreenchange', handleFsChange)
     return () =>
       document.removeEventListener('fullscreenchange', handleFsChange)
-  }, [])
+  }, [variant])
+  useEffect(() => {
+    if (!autoPlay) return
+    const video = videoRef.current
+    if (!video) return
+    video.muted = false
+    setIsMuted(false)
+    video.play().catch(() => {})
+  }, [autoPlay])
 
   const togglePlay = useCallback(() => {
     const video = videoRef.current
@@ -66,29 +100,26 @@ export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
     }
   }, [])
 
-  const toggleSound = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation()
-    const video = videoRef.current
-    if (!video) return
+  const toggleSound = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation()
+      const video = videoRef.current
+      if (!video) return
 
-    const nextMuted = !video.muted
-    video.muted = nextMuted
-    setIsMuted(nextMuted)
+      const nextMuted = !video.muted
+      video.muted = nextMuted
+      setIsMuted(nextMuted)
 
-    const musicState = useMusicStore.getState()
-
-    if (!nextMuted) {
-      if (musicState.isPlaying && !musicState.isMuted) {
-        bgmInterruptedByVideo.current = true
-        musicState.setIsPlaying(false)
+      if (!nextMuted) {
+        if (!video.paused) {
+          interruptBgm()
+        }
+      } else {
+        restoreBgm()
       }
-    } else {
-      if (bgmInterruptedByVideo.current) {
-        useMusicStore.getState().setIsPlaying(true)
-        bgmInterruptedByVideo.current = false
-      }
-    }
-  }, [])
+    },
+    [interruptBgm, restoreBgm]
+  )
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const time = parseFloat(e.target.value)
@@ -98,42 +129,70 @@ export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
     }
   }
 
-  const handleFullscreen = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    const container = containerRef.current
-    const video = videoRef.current
-    if (!container || !video) return
+  const handleFullscreen = useCallback(
+    (e?: React.MouseEvent) => {
+      e?.stopPropagation()
+      const container = containerRef.current
+      const video = videoRef.current
+      if (!container || !video) return
 
-    if (!document.fullscreenElement) {
-      if (container.requestFullscreen) {
-        container.requestFullscreen().catch(() => {})
-      } else if (
-        (video as HTMLVideoElement & { webkitEnterFullscreen?: () => void })
-          .webkitEnterFullscreen
-      ) {
-        ;(video as HTMLVideoElement & { webkitEnterFullscreen?: () => void })
-          .webkitEnterFullscreen!()
+      if (!document.fullscreenElement) {
+        if (container.requestFullscreen) {
+          container
+            .requestFullscreen()
+            .then(() => {
+              if (variant === 'landscape') {
+                const orientation = screen.orientation as ScreenOrientation & {
+                  lock?: (
+                    orientation: 'landscape' | 'portrait'
+                  ) => Promise<void>
+                }
+                orientation?.lock?.('landscape')?.catch(() => {})
+              }
+            })
+            .catch(() => {})
+        } else if (
+          (video as HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+            .webkitEnterFullscreen
+        ) {
+          ;(video as HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+            .webkitEnterFullscreen!()
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {})
+        }
       }
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {})
+    },
+    [variant]
+  )
+
+  useEffect(() => {
+    if (fullscreenRef) {
+      fullscreenRef.current = () => handleFullscreen()
+    }
+    return () => {
+      if (fullscreenRef) {
+        fullscreenRef.current = null
       }
     }
-  }
+  }, [fullscreenRef, handleFullscreen])
 
   return (
     <div
       ref={containerRef}
       onClick={togglePlay}
       className={`relative ${
-        variant === 'landscape'
-          ? 'w-full aspect-video'
-          : 'w-40 sm:w-52 aspect-320/670 max-w-full'
-      } overflow-hidden rounded-xl border shadow-xl cursor-pointer group select-none bg-black ${
         isFullscreen
-          ? 'w-full h-full max-w-none flex items-center justify-center rounded-none border-0'
-          : ''
-      }`}
+          ? 'w-full h-dvh max-w-none flex items-center justify-center rounded-none border-0'
+          : `${
+              variant === 'landscape'
+                ? 'w-full aspect-video'
+                : large
+                  ? 'h-[80dvh] aspect-320/670 max-w-full'
+                  : 'w-40 sm:w-52 aspect-320/670 max-w-full'
+            } rounded-xl border shadow-xl`
+      } overflow-hidden cursor-pointer group select-none bg-black`}
       style={{
         borderColor: isFullscreen ? 'transparent' : 'var(--border-active)'
       }}
@@ -145,8 +204,16 @@ export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
         loop
         playsInline
         preload="metadata"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
+        onPlay={() => {
+          setIsPlaying(true)
+          if (!videoRef.current?.muted) {
+            interruptBgm()
+          }
+        }}
+        onPause={() => {
+          setIsPlaying(false)
+          restoreBgm()
+        }}
         onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(videoRef.current?.duration || 0)}
         className="w-full h-full object-contain block"
@@ -166,7 +233,9 @@ export function PreviewMedia({ url, appName, variant = 'portrait' }: Props) {
       {/* Bottom control bar */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-0 inset-x-0 bg-linear-to-t from-black/95 via-black/70 to-transparent px-2.5 pt-4 pb-2 z-20 flex flex-col gap-1"
+        className={`absolute bottom-0 inset-x-0 bg-linear-to-t from-black/95 via-black/70 to-transparent px-2.5 z-20 flex flex-col gap-1 ${
+          isFullscreen ? 'pt-4 pb-2' : 'pt-2.5 pb-1.5 sm:pt-4 sm:pb-2'
+        }`}
       >
         {/* Scrubber slider */}
         <input

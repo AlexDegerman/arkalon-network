@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity APIs for satellite apps |
-| Quality | 177 Vitest tests across 25 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Quality | 178 Vitest tests across 25 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -30,7 +30,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | --- | --- |
 | Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
 | Arkalon AI | In-universe oracle at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
-| App directory | Status-aware cards, NEW and UPDATED badges, genre filters, an embedded media player |
+| App directory | Featured hero card + grid cards, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
 | Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
 | Hype telemetry | Private HYPED or NOT INTERESTED votes that signal demand for upcoming apps |
@@ -80,9 +80,9 @@ Satellite apps call secret-protected internal endpoints (`/api/identity/provisio
 - A Report action on every answer from the first turn, plus a feedback link under the terminal, so a suspected bad answer can be flagged with its exact transcript attached.
 
 **App directory**
-- Status lifecycle per app (`ONLINE`, `IN DEV`, `COMING SOON`, `MAINTENANCE`, `PRIVATE`) with matching call-to-action states.
-- `NEW` and `UPDATED` badges that dismiss once the user opens the app, and instant filtering across eight genres.
-- An embedded media player with timeline scrubbing, audio ducking, mute and cross-browser fullscreen.
+- Featured hero card alongside a two-column grid with live muted autoplaying preview loops and ecosystem status counts.
+- Status lifecycle per app (`ONLINE`, `IN DEV`, `COMING SOON`, `MAINTENANCE`, `PRIVATE`) with matching call-to-action states and `NEW` / `UPDATED` badges that dismiss once opened.
+- Full-video modal (`WATCH FULL` or clicking a preview) with auto-playing video, timeline scrubbing, background music pause/resume while playing, and cross-browser fullscreen with mobile landscape orientation lock.
 - Silent hype telemetry: votes are private and counts are never shown publicly, to avoid bandwagon bias.
 
 **Feedback**
@@ -138,7 +138,7 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-177 Vitest tests across 25 test files (details in [tests.md](./tests.md)):
+178 Vitest tests across 25 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
@@ -183,7 +183,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 177 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 178 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.

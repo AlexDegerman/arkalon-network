@@ -10,7 +10,7 @@ export function Header() {
 
   return (
     <>
-      <header className="w-full mb-4">
+      <header className="w-full mb-2.5 sm:mb-3">
         <div className="flex items-center justify-between gap-2">
           <h1 className="flex items-center gap-1.5 sm:gap-2.5 text-[1.0625rem] min-[360px]:text-[1.1875rem] min-[390px]:text-[1.3125rem] min-[420px]:text-[1.5rem] sm:text-[1.75rem] font-black leading-tight tracking-wide select-none whitespace-nowrap">
             <img

@@ -56,10 +56,23 @@
   }
 }
 
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* Scrollbar */
 
 .arkalon-scroll {
   scrollbar-width: thin;
@@ -367,6 +380,15 @@
   animation: title-sweep-linear 3.5s linear infinite;
 }
 
+@keyframes ambient-shift {
+  0%, 100% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+}
+
 .metallic-sheen {
   position: fixed;
   inset: 0;
@@ -398,6 +420,13 @@
       transparent 70%
     ),
 
+    /* slow ambient accent glow */
+    radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      rgba(99, 102, 241, 0.06),
+      transparent 70%
+    ),
+
     /* dark metal body */
     linear-gradient(
       180deg,
@@ -405,4 +434,7 @@
       #0b0d13 45%,
       #050609 100%
     );
+
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 200%, 100% 100%;
+  animation: ambient-shift 20s ease-in-out infinite;
 }
