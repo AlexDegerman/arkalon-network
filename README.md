@@ -1,6 +1,6 @@
 # Arkalon Network
 
-The central hub of the Arkalon ecosystem, which I designed, directed and operate solo with LLM-generated code. It owns identity for every app and ties the games together as one platform: a zero-friction account system with cross-app single sign-on, an app directory, a RAG-powered in-universe AI assistant, and a feedback and moderation channel, serving four live apps.
+The central hub of the Arkalon ecosystem, which I designed, directed and operate solo with LLM-generated code. It owns identity for every app and ties the games together as one platform: a zero-friction account system with cross-app single sign-on, an app directory, a RAG-powered in-universe AI assistant, one shared friend list with private chat, and a feedback and moderation channel, serving four live apps.
 
 **Explore:** [https://network.rpsleague.fi/](https://network.rpsleague.fi/?utm_source=github) (free, no ads, no email or password)
 
@@ -14,8 +14,8 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | --- | --- |
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
-| Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity APIs for satellite apps |
-| Quality | 180 Vitest tests across 25 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity and social APIs for satellite apps |
+| Quality | 209 Vitest tests across 29 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -32,6 +32,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
 | App directory | Featured hero card + grid cards, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
 | Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
+| Friends and chat | One friend list for the whole ecosystem: add by Short ID or nickname, requests, blocks, reports and friends-only private chat, rendered by the shared `@arkalon/friends` package |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
 | Hype telemetry | Private HYPED or NOT INTERESTED votes that signal demand for upcoming apps |
 
@@ -64,6 +65,11 @@ Evidence: tests cover sliding-window rate limiting, real-money trigger overrides
 **6. A hub that other apps can depend on**
 Satellite apps call secret-protected internal endpoints (`/api/identity/provision` and `/api/identity/reroll`), so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system.
 
+**7. One friend graph for the whole ecosystem**
+Friendships, chat and reports live only in the hub database, so a block or an unfriend applies in every app at once. The rules are enforced server-side: one row per pair, mutual requests auto-accept, blocks are invisible, chat requires an accepted friendship, and send and report limits (20/min, 5/hr) are counted in SQL so they survive restarts. All 12 routes are POST-only, verify a timing-safe secret and every UUID, and are answered with 404 at Caddy for public traffic.
+
+Evidence: tests cover request rules and ownership guards, friendship-gated chat and its send limit, report validation and hourly limits, and internal secret checks.
+
 ---
 
 ## Features
@@ -93,6 +99,13 @@ Satellite apps call secret-protected internal endpoints (`/api/identity/provisio
 - Optional screenshots by paste or drag and drop (5 MB, PNG, JPG or WEBP).
 - Discord webhooks replace email ticketing: reports land in a private Discord only the developer can open, with immediate push notifications, inline images and no deliverability or DNS to maintain.
 
+**Arkalon Friends**
+- One list across every app: the hub owns the data, the shared `@arkalon/friends` package owns the interface, and each app's own tokens theme it through a Tailwind v4 bridge.
+- Add by Short ID or nickname; an ambiguous nickname asks for the Short ID instead of guessing.
+- Send, accept, decline and cancel requests, unfriend, block and unblock. A block is silent and ends the friendship and chat.
+- Report a player with a reason and optional details, tagged with the app it came from and reviewed manually.
+- Friends-only chat: 500 characters, 20 per minute, pages of 50, paused in a hidden tab. History is kept but readable only while friends.
+
 **Cross-app beacon**
 - A collapsible widget embedded in every satellite app links to the directory, Arkalon AI and the feedback portal, and lights up when an app is new or updated, driving players from beacon to directory to patch notes to play.
 
@@ -107,7 +120,7 @@ Satellite apps call secret-protected internal endpoints (`/api/identity/provisio
 | Intelligence | `@google/generative-ai` (Gemini) | Multi-model fallback RAG engine with prompt caching |
 | Styling | Tailwind CSS v4 | Hardware-accelerated CSS, custom metallic shaders |
 | State | Zustand 5 | Client UI and modal state machines |
-| Database | PostgreSQL 17 (`pg` Pool) | Identity storage, session verification, hype telemetry |
+| Database | PostgreSQL 17 (`pg` Pool) | Identity, sessions, friendships, messages, reports, hype telemetry |
 | Validation | Zod 3 | Runtime schema validation for Server Actions |
 | Infrastructure | Docker, Rclone, Backblaze B2 | Containerized deploys and automated off-site database backups |
 
@@ -120,8 +133,8 @@ graph TD
     Gemini[Gemini API]
 
     Browser -->|Root-domain session cookie| Hub
-    Hub <-->|Identity, sessions, telemetry| DB
-    Apps -->|POST /api/identity/provision and reroll, internal secret| Hub
+    Hub <-->|Identity, sessions, friendships, messages, telemetry| DB
+    Apps -->|POST /api/identity/*, /api/friends/*, /api/messages/*, internal secret| Hub
     Hub -->|Top-3 RAG chunks, fallback chain| Gemini
     Browser --> Apps
 ```
@@ -130,6 +143,7 @@ Design decisions:
 
 - **Server Actions in a single container.** The hub is request and response work, so it needs no separate backend service. Real-time apps such as RPS League have their own Express service.
 - **Identity in one place.** Dictionaries, wordbanks and persistence live only on the hub, so every satellite app stays free of emails, passwords and recovery secrets.
+- **One friend graph.** Satellites keep no copy of the social graph, so moderation has a single place to look.
 - **No free-text nicknames.** A fixed vocabulary preserves the universe flavor and removes profanity moderation.
 - **Retrieval before generation.** Only relevant chunks reach the model, which keeps answers grounded and cheap.
 - **Discord webhooks for support.** Real-time alerts and one-click moderation without running a ticketing system.
@@ -138,7 +152,7 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-180 Vitest tests across 25 test files (details in [tests.md](./tests.md)):
+209 Vitest tests across 29 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
@@ -149,8 +163,11 @@ Design decisions:
 | Components (10 files) | Directory, app cards, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
 | Feedback page (1 file) | Anonymous identity strip, email disclosure, quick starters, AI report handoff, reason toggles, submission states |
 | State (1 file) | UI store and popup queue |
+| Friends and messaging (3 files) | Friend graph rules and ownership guards, friendship-gated chat, abuse report validation |
+| Internal auth (1 file) | Constant-time internal secret checks and UUID validation |
 
-- **CI** (`ci.yml`): `tsc --noEmit`, the test suite and a production build on pushes to `develop` and pull requests to `main`.- **Deploy** (`deploy.yml`): on pushes to `main` (documentation-only changes are ignored), it first runs the CI workflow as a gate. It then syncs the source to the Hetzner VPS while preserving server-managed `.env` files, builds a Docker image tagged with the commit SHA, recreates the container with Docker Compose, checks that the app responds inside the container, and prunes old images. A concurrency group queues deploys so two never run at once.
+- **CI** (`ci.yml`): `tsc --noEmit`, the test suite and a production build on pushes to `develop` and pull requests to `main`.
+- **Deploy** (`deploy.yml`): on pushes to `main` (documentation-only changes are ignored), CI runs first as a gate. Source syncs to the Hetzner VPS preserving server-managed `.env` files, a Docker image is tagged with the commit SHA, the container is recreated with Docker Compose, health-checked, and old images pruned. A concurrency group queues deploys so two never run at once.
 - **Hosting:** the app runs in its own Docker container behind a shared Caddy reverse proxy with automatic HTTPS. The database sits on a private Docker network with no public port.
 - **Backups:** daily database backups synced to Backblaze B2 with Rclone, shared across the ecosystem.
 - **Privacy by design:** no third-party trackers, data brokers or marketing scripts. Campaign attribution (UTM and referrer, once per session) is first-party and stored in PostgreSQL. Session secrets are isolated from frontend code.
@@ -163,7 +180,7 @@ The Network is the central hub of the Arkalon ecosystem, which has four apps in 
 
 | App | Link | What it is |
 | --- | --- | --- |
-| Arkalon Network | [network.rpsleague.fi](https://network.rpsleague.fi) | This hub: identity, directory, Arkalon AI, feedback |
+| Arkalon Network | [network.rpsleague.fi](https://network.rpsleague.fi) | This hub: identity, directory, Arkalon AI, friends, feedback |
 | RPS League | [rpsleague.fi](https://rpsleague.fi/) | Live-service Rock Paper Scissors prediction arena, 3M+ matches processed |
 | Arkalon Daily | [daily.rpsleague.fi](https://daily.rpsleague.fi) | Five daily cognitive puzzles with streaks and leaderboards |
 | Arkalon Laboratories | [labs.rpsleague.fi](https://labs.rpsleague.fi) | Sci-fi incremental management game with nested prestige and BigInt scaling to 10^1000 |
@@ -171,6 +188,7 @@ The Network is the central hub of the Arkalon ecosystem, which has four apps in 
 The directory also lists planned experiences marked `COMING SOON`, such as a tower defense game, a browser roguelike and a market simulation.
 
 - **Shared identity:** one permanent UUID, nickname and recovery code per player, shared across apps through first-party root-domain cookies. Recovery codes are stored hashed on the hub and never reach the satellite apps.
+- **Shared friends:** one friend list, block list and chat inbox per player, usable from any app.
 - **Shared hosting:** all apps run on one VPS behind Caddy. Each app has its own PostgreSQL database and its own GitHub Actions deployment, and everything is covered by the daily off-site backups.
 
 ---
@@ -183,7 +201,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 180 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 209 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.

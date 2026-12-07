@@ -31,6 +31,13 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Header**: Tests rendering of the settings toggle button, automatic on-arrival identity provisioning, and navigation elements.
 - **UI Store**: Tests popup queue management and settings panel state transitions.
 
+## 🤝 Friends, Messages & Moderation Test Coverage
+- **Friend Graph**: Tests incoming/outgoing request split by initiator, short ID fallback lookup, self-add and self-block rejection, ambiguous nickname handling, blocked-pair privacy, mutual request auto-accept, and the unique-constraint race on simultaneous requests.
+- **Request Ownership**: Verifies a player cannot accept their own outgoing request and can only remove blocks they created.
+- **Direct Messages**: Tests the friendship gate on history and sending, cursor pagination with `afterId`, empty and oversized body rejection, the 20-per-minute database send limit, and body trimming on insert.
+- **Abuse Reports**: Tests self-report and invalid reason rejection, unknown target handling, the 5-per-hour report limit, detail truncation to 500 characters, and source sanitization.
+- **Internal Service Auth**: Tests constant-time internal secret matching, missing header and unset secret rejection, and UUID normalization for every friends and messages route.
+
 ## 📊 Coverage Summary
 
 - **Server Actions**: 5 test files covering identity, session, and interest operations
@@ -40,3 +47,5 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Components**: 10 test files covering directory, settings, layout, modals, and Arkalon AI components
 - **Feedback Page**: 1 test file covering the anonymous form, email disclosure, quick starters, and AI report handoff
 - **State Management**: 1 test file for UI store
+- **Friends & Messaging**: 3 test files covering the friend graph, direct message gating, and abuse report validation
+- **Internal Auth**: 1 test file covering the internal service secret and UUID validation
