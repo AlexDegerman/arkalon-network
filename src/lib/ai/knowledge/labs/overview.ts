@@ -10,7 +10,7 @@ Arkalon Labs (Arkalon Laboratories, https://labs.rpsleague.fi) is a sci-fi resea
 --- SYSTEM MAP ---
 - Research Matrix: 44 nodes (40 standard across the Computation, Energy, Reality, and Arkalon branches plus 4 Infinite nodes). Unlocks at 10 Research Desks.
 - Generator Modules: per-generator Output Boost, Cost Discount, and Cross-Boost tracks with 10 cross-generator synergy links.
-- Prestige: Tier I Reality Recalibration (Arkalon Resonance), Tier II Timeline Severance (Chronal Fractures), Tier III Singular Synthesis (Omni-Spars), with 31 permanent shop upgrades and 11 automation systems.
+- Prestige: Tier I Reality Recalibration (AR), Tier II Timeline Severance (CF), Tier III Singular Synthesis (OS), with 31 permanent shop upgrades and 11 automation systems. AR is granted only by Tier I prestiges; no passive AR source exists.
 - Relics: 20 collectible relics across five rarities with class resonance and loadout presets.
 - Excavation: up to 8 sub-space probes scanning five sectors for Artifact Dust and relics.
 - Anomalies: temporary facility-wide boost events, plus the Particle Collider for on-demand ignition using Artifact Dust.

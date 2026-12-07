@@ -174,7 +174,14 @@ const APP_TRIGGERS: Record<string, string[]> = {
     'synthesize',
     'condenser',
     'dredger',
-    'crucible'
+    'crucible',
+    'get ar',
+    'earn ar',
+    'farm ar',
+    'gain ar',
+    ' ar ',
+    'ar from',
+    'ar?'
   ],
   'tower-defense': ['tower', 'defense', 'td', 'path', 'turret'],
   realms: ['realms', 'roguelike', 'rpg', 'dungeon', 'realtime'],

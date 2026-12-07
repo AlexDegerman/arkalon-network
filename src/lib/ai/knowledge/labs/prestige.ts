@@ -7,7 +7,8 @@ Tier II Timeline Severance -> Chronal Fractures (CF). Requires the Chronos Array
 Tier III Singular Synthesis -> Omni-Spars (OS). Requires the Omega Singularity Sphere megaproject complete plus 10.00 Septenvigintillion (10^85) lifetime RP.
 Prestige is blocked entirely while a challenge run is active. EC3 Recursive Collapse instead force-resets the run every 5 minutes without awarding any currency.
 --- GAIN FORMULAS ---
-AR = floor(5 x sqrt(lifetimeRP / 10^9)): 5 AR at the first threshold, about 50 AR at 10^11. Above 500,000 raw AR the curve compresses to a ^0.25 exponent in log space, and all currencies hard-cap at 2,000,000,000.
+AR is granted only by performing a Tier I Reality Recalibration prestige; no passive, generator, research, anomaly, or offline source produces AR.
+AR = floor(5 x sqrt(lifetimeRP / 10^9)): 5 AR at the first threshold, about 50 AR at 10^11.
 CF = floor(10 x (lifetimeRP / 10^35)^0.2): 10 CF at the Tier II threshold.
 OS = floor(10 x (lifetimeRP / 10^85)^0.1): 10 OS at the Tier III threshold.
 Node R8 (Timeline Collapse Protocol) amplifies all three gains by 1 + 4 x (log10(lifetimeRP) / 162)^2, reaching 5x as lifetime RP approaches 10^162.
@@ -54,4 +55,6 @@ Q: Should I rush Tier II and Tier III?
 A: They are gated behind the Chronos Array and Omega Singularity Sphere megaprojects, and each one resets more of your economy. The payoff is access to the CF and OS shops, which carry the strongest permanent multipliers and automation in the game.
 Q: Does prestige erase my Dyson Swarm or megaprojects?
 A: Completed megaprojects and Dyson Swarm levels are permanent. Only the megaproject currently under construction loses its absorbed RP.
+Q: How do I get Arkalon Resonance (AR)?
+A: Only by performing a Tier I Reality Recalibration prestige at 10^9 lifetime RP; generators, research, anomalies, and offline progress never produce AR. Tier II grants CF and Tier III grants OS, neither of which converts into AR.
 `

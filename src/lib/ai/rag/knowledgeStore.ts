@@ -552,7 +552,14 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'prestige reset',
       'ar gain',
       'cf gain',
-      'os gain'
+      'os gain',
+      'get ar',
+      'earn ar',
+      'farm ar',
+      'gain ar',
+      ' ar ',
+      'ar source',
+      'first prestige'
     ],
     content: labsPrestige
   },
@@ -764,7 +771,9 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'labs nickname',
       'labs offline',
       'labs bugs',
-      'labs feedback'
+      'labs feedback',
+      'get ar',
+      ' ar '
     ],
     content: labsFaq
   }

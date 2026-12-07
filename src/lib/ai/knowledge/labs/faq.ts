@@ -46,6 +46,8 @@ A: Each generator's live share of total base production before global multiplier
 Q: What are milestones?
 A: Every 25 units of a generator, or every 10 up to 50 for Research Desks, multiplies that generator's output. Milestones are cumulative and can trigger earlier via the Milestone Sharpener upgrade, the Superrecursive Core relic, and SC8 challenge tiers.
 --- PRESTIGE ---
+Q: How do I get AR (Arkalon Resonance)?
+A: AR is granted only by performing a Tier I Reality Recalibration prestige at 10^9 lifetime RP; there is no passive or alternative AR source. Artifact Dust is separate and comes from Synthesizers and excavation probes, not from prestige or generator loops.
 Q: When should I prestige for the first time?
 A: At 1 Billion lifetime RP you earn roughly 5 Arkalon Resonance and unlock Anomalous Operations and Challenges. The first reset is low-cost because research, modules, and Synthesizers all survive it.
 Q: What resets and what is kept on prestige?
