@@ -120,7 +120,10 @@ export async function sendRequest(
     return { success: false, error: 'Too many requests, try again soon' }
   }
 
-  const trimmed = (query ?? shortIdFallback ?? '').trim()
+  const rawQuery = query?.trim()
+  const rawFallback = shortIdFallback?.trim()
+  const trimmed =
+    rawQuery && rawQuery.length > 0 ? rawQuery : (rawFallback ?? '')
   if (!trimmed || trimmed.length < 1 || trimmed.length > 40) {
     return { success: false, error: 'Player not found' }
   }
@@ -183,12 +186,16 @@ export async function sendRequest(
         return { success: false, error: 'Request already sent' }
       }
       // Mutual request -- auto-accept
-      await pool.query(
+      const accepted = await pool.query(
         `UPDATE friendships
           SET status = 'accepted', accepted_at = NOW()
-          WHERE id = $1`,
+          WHERE id = $1
+            AND status = 'pending'`,
         [row.id]
       )
+      if ((accepted.rowCount ?? 0) === 0) {
+        return { success: false, error: 'Could not send request' }
+      }
       return { success: true }
     }
   }
@@ -281,40 +288,34 @@ export async function blockUser(
   coreId: string,
   otherCoreId: string
 ): Promise<{ success: boolean }> {
-  // Check if the other player already blocked coreId
-  const existing = await pool.query(
-    `SELECT id, status, initiated_by
-      FROM friendships
-      WHERE user_a = LEAST($1::uuid, $2::uuid)
-        AND user_b = GREATEST($1::uuid, $2::uuid)`,
-    [coreId, otherCoreId]
-  )
+  if (coreId === otherCoreId) return { success: false }
 
-  if (existing.rows.length > 0) {
-    const row = existing.rows[0]
-    if (row.status === 'blocked' && row.initiated_by !== coreId) {
-      // Other player already blocked coreId, leave unchanged
-      return { success: true }
-    }
-    // Upsert to blocked
-    await pool.query(
-      `UPDATE friendships
-        SET status = 'blocked', initiated_by = $3, accepted_at = NULL
-        WHERE id = $1
-        RETURNING id`,
-      [row.id, otherCoreId, coreId]
-    )
-  } else {
+  try {
     await pool.query(
       `INSERT INTO friendships (id, user_a, user_b, status, initiated_by, created_at)
-        VALUES (gen_random_uuid(), LEAST($1::uuid, $2::uuid), GREATEST($1::uuid, $2::uuid), 'blocked', $1, NOW())`,
+        VALUES (gen_random_uuid(), LEAST($1::uuid, $2::uuid), GREATEST($1::uuid, $2::uuid), 'blocked', $1, NOW())
+        ON CONFLICT (user_a, user_b) DO UPDATE
+        SET status = 'blocked',
+            initiated_by = $1,
+            accepted_at = NULL
+        WHERE friendships.status != 'blocked'
+          OR friendships.initiated_by = $1`,
       [coreId, otherCoreId]
     )
+  } catch (err: unknown) {
+    // Unknown player (foreign key violation)
+    if (
+      err &&
+      typeof err === 'object' &&
+      'code' in err &&
+      (err as { code: string }).code === '23503'
+    ) {
+      return { success: false }
+    }
+    throw err
   }
-
   return { success: true }
 }
-
 export async function unblockUser(
   coreId: string,
   otherCoreId: string

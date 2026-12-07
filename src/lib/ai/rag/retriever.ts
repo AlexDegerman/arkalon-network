@@ -181,7 +181,13 @@ const APP_TRIGGERS: Record<string, string[]> = {
     'gain ar',
     ' ar ',
     'ar from',
-    'ar?'
+    'ar?',
+    'lifetime rp',
+    'lifetime research points',
+    'lifetime research',
+    'lifetime points',
+    'total rp earned',
+    'cumulative rp'
   ],
   'tower-defense': ['tower', 'defense', 'td', 'path', 'turret'],
   realms: ['realms', 'roguelike', 'rpg', 'dungeon', 'realtime'],

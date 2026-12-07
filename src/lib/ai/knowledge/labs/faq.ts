@@ -46,6 +46,8 @@ A: Each generator's live share of total base production before global multiplier
 Q: What are milestones?
 A: Every 25 units of a generator, or every 10 up to 50 for Research Desks, multiplies that generator's output. Milestones are cumulative and can trigger earlier via the Milestone Sharpener upgrade, the Superrecursive Core relic, and SC8 challenge tiers.
 --- PRESTIGE ---
+Q: What are lifetime Research Points and how do I earn them?
+A: Lifetime Research Points are the cumulative total of every RP your facility has ever generated across all time. They never decrease, never reset on any prestige tier, and include RP spent on generators, modules, research, and megaprojects. You earn them the same way you earn regular RP (through your 20 generator tiers), but while your current RP balance resets on prestige and is spent upgrading the laboratory, your lifetime RP keeps climbing permanently. Lifetime RP is the gate for all three prestige tiers (10^9 for Tier I, 10^35 for Tier II, 10^85 for Tier III), all seven Progression Eras, megaproject unlocks, and many achievements.
 Q: How do I get AR (Arkalon Resonance)?
 A: AR is granted only by performing a Tier I Reality Recalibration prestige at 10^9 lifetime RP; there is no passive or alternative AR source. Artifact Dust is separate and comes from Synthesizers and excavation probes, not from prestige or generator loops.
 Q: When should I prestige for the first time?

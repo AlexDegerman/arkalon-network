@@ -559,7 +559,13 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'gain ar',
       ' ar ',
       'ar source',
-      'first prestige'
+      'first prestige',
+      'lifetime rp',
+      'lifetime research points',
+      'lifetime research',
+      'lifetime points',
+      'total rp',
+      'cumulative rp'
     ],
     content: labsPrestige
   },
@@ -735,7 +741,10 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'victory',
       'endless mode',
       'omega convergence',
-      'offline progression'
+      'offline progression',
+      'lifetime rp',
+      'era thresholds',
+      'lifetime research points'
     ],
     content: labsProgression
   },
@@ -773,7 +782,12 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'labs bugs',
       'labs feedback',
       'get ar',
-      ' ar '
+      ' ar ',
+      'lifetime rp',
+      'lifetime research points',
+      'what is lifetime',
+      'how to earn lifetime',
+      'lifetime vs current rp'
     ],
     content: labsFaq
   }
