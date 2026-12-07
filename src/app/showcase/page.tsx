@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowUpRight, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Code2, Mail, ShieldCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
   robots: {
@@ -36,6 +36,7 @@ interface ShowcaseAppCardProps {
   description: string
   stack: string[]
   href: string
+  repoHref?: string
 }
 
 function ShowcaseAppCard({
@@ -44,14 +45,12 @@ function ShowcaseAppCard({
   category,
   description,
   stack,
-  href
+  href,
+  repoHref
 }: ShowcaseAppCardProps) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex flex-col justify-between rounded-xl border p-4 sm:p-5 transition-all duration-200 hover:scale-[1.01] hover:border-(--border-active) cursor-pointer"
+    <div
+      className="group flex flex-col justify-between rounded-xl border p-4 sm:p-5 transition-all duration-200 hover:border-(--border-active)"
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-default)',
@@ -99,14 +98,31 @@ function ShowcaseAppCard({
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-(--border-default) flex items-center justify-between text-xs font-mono font-bold text-indigo-300 group-hover:text-white transition-colors">
-        <span>OPEN LIVE APP</span>
-        <ArrowUpRight
-          size={14}
-          className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
+      <div className="mt-4 pt-3 border-t border-(--border-default) flex items-center justify-between gap-3 text-xs font-mono font-bold">
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-indigo-300 hover:text-white transition-colors"
+        >
+          <span>OPEN LIVE APP</span>
+          <ArrowUpRight size={14} />
+        </a>
+
+        {repoHref && (
+          <a
+            href={repoHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-(--border-default) text-(--text-secondary) hover:text-white hover:border-(--border-active) transition-colors"
+            style={{ backgroundColor: 'var(--bg-primary)' }}
+          >
+            <Code2 size={13} />
+            <span>SOURCE</span>
+          </a>
+        )}
       </div>
-    </a>
+    </div>
   )
 }
 
@@ -114,7 +130,7 @@ export default function ShowcasePage() {
   return (
     <main className="min-h-screen w-full px-4 pt-5 pb-8 sm:pt-7 sm:pb-12 flex flex-col items-center justify-between relative z-10">
       {/* Top Header */}
-      <header className="max-w-4xl w-full text-center flex flex-col items-center mb-5 sm:mb-6">
+      <header className="max-w-4xl w-full text-center flex flex-col items-center mb-6 sm:mb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-(--border-default) bg-(--bg-surface) mb-4">
           <ShieldCheck size={13} style={{ color: 'var(--accent-network)' }} />
           <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-(--text-secondary)">
@@ -134,6 +150,41 @@ export default function ShowcasePage() {
           Server-Sent Events, deterministic puzzle engines, and BigInt
           progression math.
         </p>
+
+        <p className="mt-3 text-xs text-(--text-muted) max-w-2xl leading-relaxed">
+          Built by{' '}
+          <span className="text-white font-semibold">Alex Degerman</span>,
+          junior full-stack developer in Helsinki (AI-first workflow: system
+          design, LLM direction, audit, testing, deployment and operations).
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+          <a
+            href="mailto:alex.degerman.dev@gmail.com"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-(--border-default) bg-(--bg-surface) text-indigo-300 hover:text-white hover:border-(--border-active) transition-colors"
+          >
+            <Mail size={12} />
+            <span>alex.degerman.dev@gmail.com</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/alex-degerman"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-(--border-default) bg-(--bg-surface) text-indigo-300 hover:text-white hover:border-(--border-active) transition-colors"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight size={12} />
+          </a>
+          <a
+            href="https://github.com/AlexDegerman"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-(--border-default) bg-(--bg-surface) text-indigo-300 hover:text-white hover:border-(--border-active) transition-colors"
+          >
+            <Code2 size={12} />
+            <span>GitHub</span>
+          </a>
+        </div>
       </header>
 
       {/* Desktop Walkthrough: Network Hub + Arkalon Labs (16:9) */}
@@ -226,6 +277,15 @@ export default function ShowcasePage() {
               while Network AI runs sub-2ms in-memory RAG with multi-model
               failover.
             </li>
+            <li>
+              <strong className="text-white">Shared Friends Package:</strong>{' '}
+              <code className="text-indigo-300 font-mono text-xs">
+                @alexdegerman/arkalonfriends
+              </code>{' '}
+              shares one friend list, block list, moderation queue and
+              friends-only chat across all four apps, backed by the Network
+              hub&apos;s secret-protected internal APIs.
+            </li>
           </ul>
         </div>
       </section>
@@ -243,9 +303,10 @@ export default function ShowcasePage() {
             name="ARKALON NETWORK"
             titleClass="g-dqgs"
             category="SSO Hub & AI Oracle"
-            description="Master identity authority issuing cryptographic mnemonic recovery codes, 3-word handles, dual-cookie root SSO, and in-memory RAG support."
+            description="Master identity authority issuing cryptographic mnemonic recovery codes, 3-word handles, dual-cookie root SSO, shared friends APIs, and in-memory RAG support."
             stack={['Next.js 16', 'HMAC SSO', 'Gemini RAG', 'PostgreSQL']}
             href="https://network.rpsleague.fi"
+            repoHref="https://github.com/AlexDegerman/arkalon-network"
           />
 
           <ShowcaseAppCard
@@ -255,6 +316,7 @@ export default function ShowcasePage() {
             description="5-second prediction cycles with SSE event broadcasts, astronomical BigInt multiplier scaling, and synchronized World Boss raids."
             stack={['Express', 'SSE', 'BigInt', 'PostgreSQL']}
             href="https://rpsleague.fi"
+            repoHref="https://github.com/AlexDegerman/rps-league-app"
           />
 
           <ShowcaseAppCard
@@ -264,6 +326,7 @@ export default function ShowcasePage() {
             description="Five daily logic challenges generated from deterministic HMAC-SHA256 seeds with server-authoritative scoring and leaderboards."
             stack={['Next.js 16', 'HMAC-SHA256', 'Canvas', 'PostgreSQL']}
             href="https://daily.rpsleague.fi"
+            repoHref="https://github.com/AlexDegerman/arkalon-daily"
           />
 
           <ShowcaseAppCard
@@ -273,16 +336,46 @@ export default function ShowcasePage() {
             description="Research facility simulation with 20 equipment tiers, 44 research nodes, three nested prestige layers, and stepped offline progression."
             stack={['Next.js 16', 'BigInt', 'Offline Sim', 'PostgreSQL']}
             href="https://labs.rpsleague.fi"
+            repoHref="https://github.com/AlexDegerman/arkalon-labs"
           />
+        </div>
+
+        <div className="mt-4 text-center text-[11px] font-mono text-(--text-muted) flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span>
+            Shared UI Package:{' '}
+            <a
+              href="https://github.com/AlexDegerman/arkalon-friends"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-indigo-300 hover:text-white hover:underline"
+            >
+              @alexdegerman/arkalonfriends
+            </a>
+          </span>
+          {/* <span>&middot;</span>
+          <span>
+            Engine and upcoming game source private, walkthrough on request.
+          </span> */}
         </div>
       </section>
 
       <footer className="w-full max-w-4xl border-t border-(--border-default) pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-(--text-muted)">
-        <div>
-          <span>Built &amp; Operated Solo &middot; </span>
-          <span className="text-(--text-primary)">
-            Docker / Caddy / PostgreSQL
-          </span>
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span>Alex Degerman &middot; Helsinki</span>
+          <a
+            href="mailto:alex.degerman.dev@gmail.com"
+            className="text-indigo-300 hover:text-white hover:underline"
+          >
+            alex.degerman.dev@gmail.com
+          </a>
+          <a
+            href="https://www.linkedin.com/in/alex-degerman"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-300 hover:text-white hover:underline"
+          >
+            LinkedIn
+          </a>
         </div>
 
         <Link
