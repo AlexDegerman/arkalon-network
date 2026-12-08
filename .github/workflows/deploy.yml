@@ -61,7 +61,7 @@ jobs:
             export DEPLOY_SHA="${{ steps.sha.outputs.short }}"
             
             echo "Building image for commit: ${DEPLOY_SHA}"
-            docker build -t "arkalon-network:${DEPLOY_SHA}" -t "arkalon-network:latest" .
+            docker build --secret id=npmrc,src=/opt/arkalon/secrets/npmrc -t "arkalon-network:${DEPLOY_SHA}" -t "arkalon-network:latest" .
             
             echo "Restarting container with compose..."
             DEPLOY_SHA="${DEPLOY_SHA}" docker compose up -d --force-recreate
