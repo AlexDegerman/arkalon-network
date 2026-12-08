@@ -8,10 +8,19 @@ import {
   AlertCircle,
   Sparkles,
   RotateCcw,
-  Flag
+  Flag,
+  Volume2,
+  VolumeX
 } from 'lucide-react'
 import { queryArkalonAction } from '@/lib/ai/queryArkalon'
 import { ChatMessage } from '@/types/ai'
+import { useUiStore } from '@/app/stores/uiStore'
+import {
+  cancelArkalonSpeech,
+  primeArkalonVoices,
+  speakArkalon,
+  unlockArkalon
+} from '@/lib/arkalonTTS'
 
 const MAX_USER_TURNS = 3
 
@@ -130,7 +139,13 @@ export function ArkalonOracle() {
     scrollToBottom()
   }, [messages, isLoading])
 
+  useEffect(() => {
+    primeArkalonVoices()
+    return () => cancelArkalonSpeech()
+  }, [])
+
   const handleReset = () => {
+    cancelArkalonSpeech()
     setMessages([])
     setQuery('')
     setError(null)
@@ -162,6 +177,7 @@ export function ArkalonOracle() {
     if (!trimmed || isLoading) return
     if (!isFresh && isSequenceComplete) return
 
+    cancelArkalonSpeech()
     setQuery('')
     setIsLoading(true)
     setError(null)
@@ -184,6 +200,9 @@ export function ArkalonOracle() {
         ...prev,
         { role: 'assistant', content: result.response, source: result.source }
       ])
+      if (useUiStore.getState().aiVoiceEnabled) {
+        speakArkalon(result.response)
+      }
     } else if (result.status === 'rate_limited') {
       setError(
         'Arkalon is calculating too many requests. Please pause before continuing.'

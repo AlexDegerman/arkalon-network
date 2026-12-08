@@ -2,11 +2,12 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { ArkalonOracle } from '@/components/ai/ArkalonOracle'
 import { InfoDisclaimer } from '@/lib/ai/InfoDisclaimer'
+import { AiVoiceToggle } from '@/components/ai/AIVoiceToggle'
 
 export default function AIPage() {
   return (
     <main className="mx-auto w-full max-w-2xl px-3 sm:px-4 pt-3 pb-6 sm:py-5 min-h-dvh flex flex-col justify-between">
-      <div className="flex items-center justify-between gap-3 mb-2 shrink-0">
+      <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 hover:bg-(--bg-surface-hover) cursor-pointer"
@@ -22,15 +23,15 @@ export default function AIPage() {
           <span>HUB</span>
         </Link>
 
-        <div className="flex items-center gap-1.5">
-          <h1 className="text-sm sm:text-base font-black tracking-wider title-ai">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <h1 className="text-sm sm:text-base font-black tracking-wider whitespace-nowrap title-ai">
             ARKALON AI
           </h1>
           <InfoDisclaimer />
         </div>
 
-        {/* Keeps title centered by balancing the navigation button width */}
-        <div className="w-14 shrink-0" aria-hidden="true" />
+        {/* Voice toggle mirrors the navigation button to keep the title centered */}
+        <AiVoiceToggle />
       </div>
 
       <div className="flex-1 flex flex-col min-h-0 justify-start">
