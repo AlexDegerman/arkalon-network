@@ -12,11 +12,13 @@ type UiState = {
   popupQueue: PopupMessage[]
   showWelcomeModal: boolean
   showNewsModal: boolean
+  aiVoiceEnabled: boolean
   setSettingsPanelOpen: (open: boolean) => void
   pushPopup: (popup: Omit<PopupMessage, 'id'>) => void
   dismissPopup: (id: string) => void
   setShowWelcomeModal: (open: boolean) => void
   setShowNewsModal: (open: boolean) => void
+  setAiVoiceEnabled: (enabled: boolean) => void
 }
 
 export const useUiStore = create<UiState>((set) => ({
@@ -24,6 +26,7 @@ export const useUiStore = create<UiState>((set) => ({
   popupQueue: [],
   showWelcomeModal: false,
   showNewsModal: false,
+  aiVoiceEnabled: false,
   setSettingsPanelOpen: (open) => set({ settingsPanelOpen: open }),
   pushPopup: (popup) =>
     set((state) => ({
@@ -34,5 +37,6 @@ export const useUiStore = create<UiState>((set) => ({
       popupQueue: state.popupQueue.filter((p) => p.id !== id)
     })),
   setShowWelcomeModal: (open) => set({ showWelcomeModal: open }),
-  setShowNewsModal: (open) => set({ showNewsModal: open })
+  setShowNewsModal: (open) => set({ showNewsModal: open }),
+  setAiVoiceEnabled: (enabled) => set({ aiVoiceEnabled: enabled })
 }))
