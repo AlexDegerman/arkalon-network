@@ -67,7 +67,11 @@ import {
   unblockUser,
   reportUser,
   getMessages,
-  sendMessage
+  sendMessage,
+  getPendingCount,
+  markRead,
+  reportPresence,
+  setNote
 } from '@/app/actions/friends'
 
 const CALLER_ID = '11111111-1111-4111-8111-111111111111'
@@ -89,7 +93,10 @@ describe('friends hub adapter actions', () => {
     })
 
     it('returns empty defaults and never calls libs when signed out', async () => {
-      expect(await getFriends()).toEqual([])
+      expect(await getFriends()).toEqual({
+        friends: [],
+        meta: { limit: 100, count: 0 }
+      })
       expect(await getPending()).toEqual({ incoming: [], outgoing: [] })
       expect(await getBlocked()).toEqual([])
       expect(await getMessages(OTHER_ID)).toEqual({
@@ -127,11 +134,21 @@ describe('friends hub adapter actions', () => {
       expect(mockCancelRequest).not.toHaveBeenCalled()
       expect(mockBlockUser).not.toHaveBeenCalled()
       expect(mockUnblockUser).not.toHaveBeenCalled()
+      expect(await reportPresence(true)).toBeUndefined()
+      expect(await markRead(OTHER_ID, '10')).toBeUndefined()
+      expect(await getPendingCount()).toBe(0)
+      expect(await setNote(OTHER_ID, 'note')).toEqual({
+        success: false,
+        error: 'Not signed in.'
+      })
     })
 
     it('treats validateOwnership rejection as unauthenticated', async () => {
       mockValidateOwnership.mockRejectedValue(new Error('db down'))
-      expect(await getFriends()).toEqual([])
+      expect(await getFriends()).toEqual({
+        friends: [],
+        meta: { limit: 100, count: 0 }
+      })
       expect(await sendMessage(OTHER_ID, 'hi')).toEqual({
         success: false,
         error: 'Not signed in.'
@@ -166,6 +183,9 @@ describe('friends hub adapter actions', () => {
       await expect(getPending()).rejects.toThrow('pending fail')
       await expect(getBlocked()).rejects.toThrow('blocked fail')
       await expect(getMessages(OTHER_ID)).rejects.toThrow('history fail')
+      await expect(reportPresence(true)).resolves.toBeUndefined()
+      await expect(markRead(OTHER_ID, '10')).resolves.toBeUndefined()
+      expect(await getPendingCount()).toBe(0)
     })
   })
 

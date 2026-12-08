@@ -7,7 +7,8 @@ import {
   useState,
   useCallback
 } from 'react'
-import { getPendingCount } from '@/app/actions/friends'
+import { getPendingCount, reportPresence } from '@/app/actions/friends'
+import { usePresenceHeartbeat } from '@alexdegerman/arkalonfriends'
 
 const FriendsBadgeContext = createContext<number>(0)
 
@@ -21,6 +22,8 @@ export function FriendsBadgeProvider({
   children: React.ReactNode
 }) {
   const [count, setCount] = useState(0)
+
+  usePresenceHeartbeat(reportPresence)
 
   const refresh = useCallback(async () => {
     try {

@@ -9,7 +9,6 @@ export type PresenceInfo = {
   lastSeen: string
 }
 
-const RATE_LIMIT_MS = 10_000
 const ONLINE_WINDOW_MS = 2 * 60 * 1000
 const AWAY_INTERACTION_WINDOW_MS = 5 * 60 * 1000
 
@@ -18,28 +17,33 @@ export async function upsertPresence(
   app: string,
   isInteraction: boolean
 ): Promise<void> {
-  const existing = await pool.query<{ last_seen: Date }>(
-    `SELECT last_seen
-    FROM presence
-    WHERE core_id = $1::uuid`,
-    [coreId]
-  )
-
-  if (existing.rows.length > 0) {
-    const ageMs = Date.now() - new Date(existing.rows[0].last_seen).getTime()
-    if (ageMs < RATE_LIMIT_MS) return
-  }
-
   await pool.query(
-    `INSERT INTO presence (core_id, app, last_seen, last_interaction)
-    VALUES ($1::uuid, $2, now(), now())
+    `INSERT INTO presence (
+      core_id,
+      app,
+      last_seen,
+      last_interaction
+    )
+    VALUES (
+      $1::uuid,
+      $2,
+      now(),
+      now()
+    )
     ON CONFLICT (core_id) DO UPDATE
-    SET app = excluded.app,
+    SET
+      app = CASE
+        WHEN $3 OR presence.last_seen < now() - interval '2 minutes'
+          THEN excluded.app
+        ELSE presence.app
+      END,
       last_seen = now(),
       last_interaction = CASE
         WHEN $3 THEN now()
         ELSE presence.last_interaction
-      END`,
+      END
+    WHERE presence.last_seen < now() - interval '10 seconds'
+      OR ($3 AND presence.last_interaction < now() - interval '10 seconds')`,
     [coreId, app, isInteraction]
   )
 }

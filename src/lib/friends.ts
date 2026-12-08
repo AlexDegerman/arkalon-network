@@ -186,7 +186,13 @@ export async function sendRequest(
       if (row.initiated_by === coreId) {
         return { success: false, error: 'Request already sent' }
       }
-      // Mutual request -- auto-accept
+      // Mutual request -- auto-accept if both under friend limit
+      if (
+        !(await checkFriendLimit(coreId)) ||
+        !(await checkFriendLimit(targetId))
+      ) {
+        return { success: true }
+      }
       const accepted = await pool.query(
         `UPDATE friendships
           SET status = 'accepted', accepted_at = NOW()
@@ -240,6 +246,30 @@ export async function respondToRequest(
   accept: boolean
 ): Promise<{ success: boolean }> {
   if (accept) {
+    const pendingReq = await pool.query<{ user_a: string; user_b: string }>(
+      `SELECT user_a, user_b
+      FROM friendships
+      WHERE id = $1::uuid
+        AND status = 'pending'
+        AND initiated_by != $2::uuid
+        AND (user_a = $2::uuid OR user_b = $2::uuid)`,
+      [requestId, coreId]
+    )
+    if (pendingReq.rows.length === 0) {
+      return { success: false }
+    }
+    const otherId =
+      pendingReq.rows[0].user_a === coreId
+        ? pendingReq.rows[0].user_b
+        : pendingReq.rows[0].user_a
+
+    if (
+      !(await checkFriendLimit(coreId)) ||
+      !(await checkFriendLimit(otherId))
+    ) {
+      return { success: false }
+    }
+
     const result = await pool.query(
       `UPDATE friendships
         SET status = 'accepted', accepted_at = NOW()

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { UtmTracker } from '@/components/layout/UtmTracker'
 import { IdentityBootstrap } from '@/components/layout/IdentityBootstrap'
+import { FriendsBadgeProvider } from '@/components/friends/FriendsBadgeProvider'
 import { MusicBootstrap } from '@/components/layout/MusicBootstrap'
 
 export const viewport: Viewport = {
@@ -80,8 +81,7 @@ export default function RootLayout({
         <div className="metallic-sheen" aria-hidden="true" />
         <UtmTracker />
         <IdentityBootstrap />
-        <MusicBootstrap />
-        {children}
+        <FriendsBadgeProvider>{children}</FriendsBadgeProvider>
       </body>
     </html>
   )

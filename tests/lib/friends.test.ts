@@ -3,6 +3,10 @@ vi.mock('server-only', () => ({}))
 vi.mock('@/lib/friends/rateLimit', () => ({
   checkFriendsRateLimit: vi.fn(() => true)
 }))
+
+vi.mock('@/lib/friendLimit', () => ({
+  checkFriendLimit: vi.fn().mockResolvedValue(true)
+}))
 vi.mock('@/lib/db', () => ({
   default: {
     query: vi.fn()
