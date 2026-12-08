@@ -17,7 +17,9 @@ const APP_TRIGGERS: Record<string, string[]> = {
     'streak',
     'lap',
     'ascend',
-    'neon paradise'
+    'neon paradise',
+    'rigged',
+    'rng'
   ],
   network: [
     'network',
@@ -56,7 +58,6 @@ const APP_TRIGGERS: Record<string, string[]> = {
   daily: [
     'daily',
     'puzzle',
-    'challenge',
     'seed',
     'attempt',
     'recall',
@@ -223,6 +224,12 @@ const STOP_WORDS = new Set([
   'does'
 ])
 
+// Whole-word match with an optional plural, so "rp" does not match "rps"
+function matchesTerm(text: string, term: string): boolean {
+  const escaped = term.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(?<![a-z0-9])${escaped}s?(?![a-z0-9])`).test(text)
+}
+
 export function retrieveRelevantChunks(
   query: string,
   maxResults = 3,
@@ -234,9 +241,9 @@ export function retrieveRelevantChunks(
   const detectedApps = new Set<string>()
   const carriedApps = new Set<string>()
   for (const [appSlug, triggers] of Object.entries(APP_TRIGGERS)) {
-    if (triggers.some((trigger) => q.includes(trigger))) {
+    if (triggers.some((trigger) => matchesTerm(q, trigger))) {
       detectedApps.add(appSlug)
-    } else if (triggers.some((trigger) => prior.includes(trigger))) {
+    } else if (triggers.some((trigger) => matchesTerm(prior, trigger))) {
       carriedApps.add(appSlug)
     }
   }
@@ -253,7 +260,7 @@ export function retrieveRelevantChunks(
     }
 
     for (const kw of chunk.keywords) {
-      if (q.includes(kw)) {
+      if (matchesTerm(q, kw)) {
         score += 8
       }
     }

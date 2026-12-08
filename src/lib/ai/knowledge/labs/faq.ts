@@ -47,7 +47,7 @@ Q: What are milestones?
 A: Every 25 units of a generator, or every 10 up to 50 for Research Desks, multiplies that generator's output. Milestones are cumulative and can trigger earlier via the Milestone Sharpener upgrade, the Superrecursive Core relic, and SC8 challenge tiers.
 --- PRESTIGE ---
 Q: What are lifetime Research Points and how do I earn them?
-A: Lifetime Research Points are the cumulative total of every RP your facility has ever generated across all time. They never decrease, never reset on any prestige tier, and include RP spent on generators, modules, research, and megaprojects. You earn them the same way you earn regular RP (through your 20 generator tiers), but while your current RP balance resets on prestige and is spent upgrading the laboratory, your lifetime RP keeps climbing permanently. Lifetime RP is the gate for all three prestige tiers (10^9 for Tier I, 10^35 for Tier II, 10^85 for Tier III), all seven Progression Eras, megaproject unlocks, and many achievements.
+A: Lifetime Research Points are every RP generated in your current prestige cycle, including RP you have already spent. Spending never lowers them, but prestige resets them. They gate all three prestige tiers (10^9 for Tier I, 10^35 for Tier II, 10^85 for Tier III), the seven Progression Eras, and megaproject unlocks. All-Time RP is the permanent counter that never resets.
 Q: How do I get AR (Arkalon Resonance)?
 A: AR is granted only by performing a Tier I Reality Recalibration prestige at 10^9 lifetime RP; there is no passive or alternative AR source. Artifact Dust is separate and comes from Synthesizers and excavation probes, not from prestige or generator loops.
 Q: When should I prestige for the first time?
@@ -94,7 +94,7 @@ A: Only the research queue auto-advance and probe auto-relaunch are simulated of
 Q: Why does a second tab block the game?
 A: Arkalon Labs enforces a single active tab via a BroadcastChannel heartbeat to prevent save conflicts and double-counted production. Closing the primary tab promotes the duplicate automatically after an 8-second timeout.
 Q: Why is the game asking me to reload?
-A: Live build detection polls the server build ID every 60 seconds and on tab focus. When a newer build is detected, a mandatory modal counts down 10 seconds, saves your progress, and reloads. This prevents server action desync across deployments and cannot be dismissed.
+A: The game checks for a new version every 5 minutes and when you return to the tab. When one is found, a countdown of 10 seconds saves your progress and reloads, and it cannot be dismissed.
 Q: The game feels slow on my device. What can I disable?
 A: In Settings, disable the Neon Bloom filter and CRT Scanlines layer, and enable Reduced Motion to suppress animations. These changes help most on low-end hardware.
 Q: Where do I report bugs or send feedback?

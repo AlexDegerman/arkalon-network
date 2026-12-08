@@ -30,8 +30,9 @@ export function InfoDisclaimer() {
           color: 'var(--text-secondary)'
         }}
       >
-        Prompts are logged anonymously to improve answers and system accuracy.
-        No personal data is stored.
+        Powered by Google Gemini. Prompts and answers are logged with your
+        Arkalon nickname and approximate town to improve accuracy and prevent
+        abuse. Request deletion through Feedback.
       </div>
     </div>
   )

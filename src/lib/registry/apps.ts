@@ -100,9 +100,9 @@ export const REGISTRY: ArkalonApp[] = [
     slug: 'chaos-racing',
     name: 'Arkalon Chaos Racing',
     shortDescription:
-      'Fast-paced economic trading simulation in short sessions.',
+      'Physics-fueled arcade racing. Chain stunts, cause chaos, upgrade and go even bigger.',
     extendedDescription:
-      'An economic simulation where players trade, manage production, and react to live market changes in 2-to-3-minute sessions. The game has no daily entry limits, allowing players to run sessions back-to-back.',
+      'Tear through extreme tracks where physics runs the show. Chain stunts and risky moves for massive scores, spend them on upgrades, and keep pushing toward ever more ridiculous numbers.',
     status: 'coming_soon',
     categories: ['racing', 'arcade', 'physics', 'incremental'],
     route: 'https://racing.rpsleague.fi',

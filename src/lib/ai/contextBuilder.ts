@@ -1,7 +1,8 @@
 import 'server-only'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
-import { securityResponses } from './knowledge/rpsleague/securityResponses'
 import { retrieveRelevantChunks } from './rag/retriever'
+import { futureContent } from './knowledge/general/futureContent';
+import { securityResponses } from './knowledge/general/securityResponses';
 
 const APP_DISPLAY_NAMES: Record<string, string> = {
   rps: 'RPS League',
@@ -62,6 +63,10 @@ export async function buildContext(
       <security_protocols>
       ${securityResponses}
       </security_protocols>
+
+      <live_service_policy>
+      ${futureContent}
+      </live_service_policy>
 
       <retrieved_knowledge>
       ${relevantChunks

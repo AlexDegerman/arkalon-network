@@ -4,7 +4,7 @@ ARKALON CORE IDENTITY & SECURITY ARCHITECTURE:
 --- ZERO-FRICTION ACCOUNT CREATION ---
 - Visiting any application on the Arkalon Network instantly provisions a secure, persistent account.
 - No email, phone number, password, or third-party OAuth registration is ever required.
-- Zero Personal Identifiable Information (PII) is stored or requested.
+- No real name, email, or phone number is stored or requested. An approximate town and country may be recorded.
 
 --- IDENTITY PARAMETERS ---
 1. Procedural Nickname:
@@ -28,21 +28,11 @@ ARKALON CORE IDENTITY & SECURITY ARCHITECTURE:
 - One-click clipboard copy is available once revealed.
 - CRITICAL WARNING: If browser local cookies are cleared without saving the recovery code, account progress is PERMANENTLY LOST. Developers cannot manually recover lost unlinked profiles.
 
---- DUAL-COOKIE SESSION & SSO ENGINE ---
-Arkalon Core uses a two-tier cookie system scoped to the parent root domain (.rpsleague.fi) for silent single sign-on (SSO):
-1. arkalon_core_id:
-    - Lifespan: 1 Year (Persistent).
-    - Scope: Root-domain (.rpsleague.fi), HttpOnly, Secure, SameSite=Lax.
-    - Payload: The account's permanent UUID anchor.
-2. arkalon_session:
-    - Lifespan: 30 Days (Rolling session).
-    - Scope: Root-domain (.rpsleague.fi), HttpOnly, Secure, SameSite=Lax.
-    - Security: HMAC-signed using SHA-256 with the server's SESSION_SECRET. Verified in constant time (timingSafeEqual) before granting access to identity or voting actions.
+--- SINGLE SIGN-ON ---
+Your identity is recognized automatically across every Arkalon application in the same browser.
 
---- RATE LIMITING & ATTACK MITIGATION ---
-Sliding-window in-memory rate limiters protect the system at the IP subnet boundary:
-- Identity Creation: Maximum 5 new identities per hour per IP.
-- Recovery Attempts: Maximum 10 recovery verification attempts per hour per IP (anti brute-force).
-- Arkalon AI Queries: 5 queries per minute with escalating violation cooldowns (1m, 5m, 15m, 60m).
-- IPs are processed transiently in memory for rate tracking and are never stored in database logs.
+--- RATE LIMITS ---
+- Identity Creation: Maximum 5 new identities per hour.
+- Recovery Attempts: Maximum 10 per hour.
+- Arkalon AI Queries: 5 per minute, with longer cooldowns for repeated excess.
 `

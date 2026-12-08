@@ -35,10 +35,11 @@ Point rewards scale with the player's current balance, ranging from 0.5x (50%) a
 
 --- WORLD BOSS RELICS ---
 
-Fourteen new relics drop exclusively from World Boss chests and never from standard predictions:
+Seventeen relics drop exclusively from World Boss chests and never from standard predictions:
 - Point Bonus Relics (Fortune Satchel, King's Purse, Royal Treasury, Dragon's Hoard): Increase chest point rewards from +25% through +150%.
 - Relic Appearance Relics (Treasure Compass, Relic Magnet, Vault Key, Collector's Vault): Increase relic appearance chance from +25% through +150%.
 - Upgrade Chance Relics (Lucky Crest, Fortune Seal, Ascension Sigil, Celestial Crown): Increase chest upgrade chance from +10% through +50%.
+- Combat Relics (Temporal Charge, Phantom Reach, Omega Shard): Add damage during encounters.
 - Mythical Specials:
   * Twin Fortune: 25% chance to duplicate the entire chest reward.
   * Prism Key: Enables the Rainbow chest tier when combined with any upgrade-chance relic.

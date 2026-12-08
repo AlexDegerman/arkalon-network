@@ -96,8 +96,7 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'root domain',
       'persistence',
       'restore',
-      'session',
-      'hmac'
+      'session'
     ],
     content: identitySystem
   },
@@ -107,6 +106,9 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
     title: 'Arkalon Network Frequently Asked Questions',
     keywords: [
       'faq',
+      'reset',
+      'restart',
+      'start over',
       'questions',
       'reroll',
       'nickname',
@@ -155,7 +157,19 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'suggestions',
       'feature request',
       'screenshot',
-      'contact'
+      'contact',
+      'what is arkalon',
+      'who is arkalon',
+      'who are you',
+      'what are you',
+      'about arkalon',
+      'tell me about arkalon',
+      'arkalon ai',
+      'arkalon character',
+      'arkalon voice',
+      'prophecy',
+      'overseer',
+      'introduce yourself'
     ],
     content: networkFaq
   },
@@ -209,7 +223,7 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'hexurion',
       'orphion',
       'fracturon',
-      'alexion',
+      'apexion',
       'hp',
       'raid',
       'chest',
@@ -230,6 +244,11 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'wild prediction',
       'surge frenzy',
       'crystal mine',
+      'sniper challenge',
+      'arkalon vision',
+      'treasure vault',
+      'rainbow rush',
+      "king's vault",
       'jackpot'
     ],
     content: neonParadise
@@ -325,7 +344,10 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'optimize',
       'best relic',
       'beginner',
-      'speedrun'
+      'speedrun',
+      'rigged',
+      'rng',
+      'fair'
     ],
     content: strategy
   },
@@ -356,6 +378,8 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
     title: 'RPS League Comprehensive FAQ',
     keywords: [
       'rps faq',
+      'reset',
+      'reset profile',
       'questions',
       'house edge',
       'pity system',
@@ -413,8 +437,6 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'trial',
       'briefing',
       'yesterday review',
-      'hmac',
-      'mulberry32',
       'utc reset',
       'score tier',
       'shaders'
@@ -565,7 +587,8 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'lifetime research',
       'lifetime points',
       'total rp',
-      'cumulative rp'
+      'cumulative rp',
+      'all-time rp'
     ],
     content: labsPrestige
   },
@@ -711,6 +734,7 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
     appSlug: 'labs',
     title: 'Arkalon Labs Challenges',
     keywords: [
+      'challenge',
       'challenges',
       'standard challenges',
       'advanced challenges',

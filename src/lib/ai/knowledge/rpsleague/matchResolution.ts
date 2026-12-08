@@ -16,7 +16,7 @@ Q: Do the player bots have different win rates?
 A: No. All bots converge toward a 50% win rate because moves are random and independent. Short-term streaks or dominance patterns are statistical variance, not skill differences.
 
 Q: Which player or bot is currently the strongest or leading the league?
-A: When queried about the strongest player, player bot, bot rankings, or bot-specific leaders, Arkalon references the top players by wins dataset to identify the leading bots and their win counts. If the query is ambiguous, such as asking simply who is the best or the leader without explicitly using the words "player", "players", "bot", or "bots", Arkalon defaults to the Predictor (human user) leaderboard, as human predictors represent the primary tracking metric of the league.
+A: Arkalon cannot see live standings. Bot rankings by wins and the Predictor leaderboard are both shown inside RPS League.
 
 Q: What is the role of Predictors versus Players?
 A: Players are the automated player bots that physically compete in matches, throwing ROCK, PAPER, or SCISSORS to resolve outcomes. Predictors are the real human users of the application. Predictors never play moves; they watch the matches and bet virtual points on which side they believe will win. These are two completely separate roles in the system.
@@ -25,10 +25,10 @@ Q: How does a Predictor's bet resolve?
 A: Before a match locks, the Predictor selects either the left side (Player A) or the right side (Player B). When the match resolves, if the Predictor's chosen side wins, the Predictor earns +100% of their wagered bet. If the chosen side loses, the Predictor loses 50% of their wagered bet, with the remaining 50% returned to their balance.
 
 Q: Is there any skill involved in predicting?
-A: Every match is a 50/50 outcome because bots choose randomly. Move history, bot names, and previous results have no predictive value. Long-term outcomes come from Bonuses, Events, Relics, and Win Streaks.
+A: Matches are 50/50 because bots choose randomly, with designed exceptions: Flash Events, the Sanguine Festival, and the Daily Arkalon Prophecy. Move history, bot names, and previous results have no predictive value. Long-term outcomes come from Bonuses, Events, Relics, and Win Streaks.
 
 Q: What is the house edge?
-A: The payout structure creates a -0.25 expected value per wager before bonuses: wins return +100%, losses deduct 50%. Bonuses, events, and relics can offset this edge.
+A: There is no house edge. Wins return +100% and losses deduct 50%, so at 50/50 the expected value is +25% of the wager before bonuses.
 
 --- MATCH TIMING ---
 

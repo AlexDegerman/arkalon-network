@@ -1,11 +1,11 @@
 export const achievements = `
 SYSTEM DEFINITIONS: ACHIEVEMENT CODEX
-The RPS League tracks 155 achievements across 18 categories and six rarity tiers: Common, Rare, Epic, Legendary, Mythical, and Rainbow. Chained achievement tracks use Highest Earned logic, automatically replacing lower tiers with their upgraded version in the player's 5-slot public profile showcase.
+The RPS League tracks 156 achievements across 18 categories and six rarity tiers: Common, Rare, Epic, Legendary, Mythical, and Rainbow. Chained achievement tracks use Highest Earned logic, automatically replacing lower tiers with their upgraded version in the player's 5-slot public profile showcase.
 
 ACHIEVEMENT CATEGORIES & PINNACLES:
 - 18 Categories: Combatants (Volume), Momentum (Streaks), Prestige (Laps), Dimensional Scale (Wealth), Multiplier Madness, The Reliquary, Moon, Electric, Hellfire, Cards, Arkalon Prophecy (Daily), Meta & Special, Festival Catalyst, The Grand Archive, Cosmic (Global Events), World Boss Arena, Neon Paradise, and Miscellaneous (Hidden).
 - Peak Mythical Milestones:
-  * The Singularity (999X): Reach 999 sextrigintillion points.
+  * The Singularity (999X): Reach 999 trequinquagintillion points.
   * Omnivore (COLMAX): Earn 142 total achievements. Full archive completion is not required.
   * Omniscient (OMNI): Receive the Daily Arkalon Prophecy for 60 consecutive days.
   * Time Lord (LORD): Complete 50 prestige laps.

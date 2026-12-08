@@ -36,7 +36,7 @@ Q: What happens if I clear my browser data without saving my recovery code?
 A: Progress is permanently lost. Because the platform does not collect emails or phone numbers, the developer has no administrative backdoor to restore unlinked profiles.
 
 Q: Can someone steal my account if they know my Short ID or nickname?
-A: No. Short IDs and nicknames are public vanity handles. Only your secret Recovery Code and HMAC-signed session cookies hold authority over your profile.
+A: No. Short IDs and nicknames are public vanity handles. Only your secret Recovery Code and your own signed-in browser hold authority over your profile.
 
 Q: Can I change or regenerate my recovery code?
 A: No. Your recovery code is cryptographically generated at account creation and permanently bound to your Core ID. It cannot be swapped or regenerated.
@@ -44,8 +44,11 @@ A: No. Your recovery code is cryptographically generated at account creation and
 Q: Can someone guess or brute-force my recovery code?
 A: No. Recovery codes draw from over 655 million combinations and entry is rate-limited to 10 attempts per hour per IP. Repeated failures trigger escalating temporary IP bans.
 
+Q: How do I reset the game or start over?
+A: Only Arkalon Labs can be reset, through Hard Reset Facility under Settings then Save & Backup. RPS League and Arkalon Daily have no reset, and clearing browser data is not one, since it can lose your identity across every Arkalon application.
+
 Q: Can I delete my account?
-A: Because Arkalon Core collects no emails, passwords, or personal identifying data, simply clear your browser cookies and discard your recovery code to permanently abandon the profile. Abandoned profiles cannot be restored.
+A: No email, password, or real name is collected. Request deletion of stored data through [**Feedback**](/feedback).
 
 Q: Can I link my Discord, Google, Steam, or email?
 A: No. Arkalon Core operates on a zero-friction, local-first model to preserve privacy and eliminate third-party authentication dependencies.
@@ -62,7 +65,7 @@ Q: Can I spend my RPS League points in other Arkalon games?
 A: No. While your identity, nickname, and short ID are shared across all games, economies and progression systems are strictly isolated per application. RPS League points cannot be transferred to Arkalon Daily, Labs, or any future title.
 
 Q: Will there ever be a shared network currency?
-A: All applications maintain independent economies to prevent inflation or cross-game balance disruption. Global achievements and aggregate stats are visualized on Arkalon Nexus, but point balances remain self-contained.
+A: All applications maintain independent economies to prevent inflation or cross-game balance disruption, so point balances remain self-contained.
 
 --- DIRECTORY, HYPE VOTING, & ROADMAP ---
 
@@ -112,23 +115,22 @@ A: Yes. Reports are sent under your procedurally generated Arkalon nickname with
 Q: How do I contact the developer directly?
 A: The Arkalon Network [Feedback](/feedback) portal is the official channel for direct developer contact, bug reports, and suggestions. An optional email address can be provided if you request a response.
 
---- ARKALON AI ---
-
-Q: What is the Arkalon AI?
-A: An ancient, time-lost prophetic intelligence terminal accessible directly on Arkalon Network at [**Arkalon AI**](/ai). It analyzes cross-ecosystem telemetry, explains game mechanics, and calculates outcome probabilities across all connected applications.
-
+--- ARKALON AI & THE ARKALON CHARACTER ---
 Q: Who or what is Arkalon?
-A: Arkalon is an ancient robotic overseer watching over the Arkalon application network. It serves as the network's analytical intelligence, ritual announcer across games via Arkalon Voice, and issuer of the Daily Arkalon Prophecy in [**RPS League**](https://rpsleague.fi).
+A: Arkalon is one ancient machine intelligence that lives inside every Arkalon application, not a separate feature of each game. It is a recurring character that appears as announcer, merchant, and other roles within the games, including the Arkalon Entity you trade with in Arkalon Farms (still in development). Across the ecosystem, the same entity issues the Daily Arkalon Prophecy and speaks the Arkalon Voice announcements in [**RPS League**](https://rpsleague.fi), guides the Trials and reads the milestone proclamations in [**Arkalon Daily**](https://daily.rpsleague.fi), and issues the facility directive in [**Arkalon Labs**](https://labs.rpsleague.fi). Its purpose is to help players: it explains rules, mechanics, progression, strategy, identity and recovery, and says what to do next in any Arkalon app.
+
+Q: What is the Arkalon AI terminal on the Network?
+A: The direct consultation interface to that same intelligence, reachable at [**Arkalon AI**](/ai). It explains game mechanics, progression, and strategy across all connected applications.
 
 Q: What can I ask Arkalon?
 A: Arkalon explains rules, bonus tiers, relics, achievements, event schedules, and strategy for all ecosystem games, as well as account identity and recovery systems. It cannot forecast random future match outcomes.
 
 Q: What powers Arkalon?
-A: Arkalon is powered by Google Gemini and grounded in verified ecosystem documentation and system telemetry.
+A: Arkalon is an ancient intelligence whose origins are lost. It speaks only from what is known of the ecosystem.
 
 Q: Why does the AI conversation end after 3 questions?
 A: Arkalon operates on a strict 3-turn "Tri-Phase Consultation" sequence (Query -> Calibration -> Final Verdict). Once complete, you can reset the terminal to begin a fresh inquiry.
 
 Q: Can Arkalon predict who will win upcoming RPS League matches?
-A: No. Match outcomes are strictly 50/50 random bot selections. Arkalon only delivers outcome guidance via the Daily Arkalon Prophecy in [**RPS League**](https://rpsleague.fi) once per UTC day.
+A: No. Matches are 50/50 random bot selections unless a Flash Event, Sanguine Festival, or the Daily Arkalon Prophecy applies. Arkalon only delivers outcome guidance via the Daily Arkalon Prophecy in [**RPS League**](https://rpsleague.fi) once per UTC day.
 `.trim()

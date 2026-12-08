@@ -78,8 +78,8 @@ describe('queryArkalonAction', () => {
 
     expect(result.status).toBe('success')
     if (result.status === 'success') {
-      expect(result.source).toBe('system_override')
-      expect(result.response).toContain('strictly virtual telemetry metrics')
+      expect(result.source).toBe('Arkalon Network')
+      expect(result.response).toContain('strictly virtual and hold zero value')
     }
 
     expect(generateWithFallback).not.toHaveBeenCalled()

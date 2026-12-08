@@ -7,7 +7,7 @@ Q: Should I lap now?
 A: Arkalon cannot make this decision for you since it depends on your personal goals. If you want to compete on Speedrun leaderboards, lap as soon as you hit 999 TQGS with as few total bets as possible. If you want to preserve your All-Time peak ranking and push extreme wealth tiers, decline Ascension and keep accumulating. Both paths have dedicated leaderboard support.
 
 Q: What is my biggest weakness as a Predictor?
-A: Arkalon does not have access to your individual account history or session data. It can analyze aggregate league telemetry and explain all game systems, but it cannot evaluate your personal betting patterns or identify individual performance gaps.
+A: Arkalon does not have access to your individual account history or session data. It can explain all game systems, but it cannot evaluate your personal betting patterns or identify individual performance gaps.
 
 Q: Why am I progressing slowly?
 A: Slow progression usually comes from conservative betting, missing bonus opportunities, or failing to maintain streak multipliers. Fast growth comes from combining x5 streaks, frequent bonuses through relics like Precision Bearing or Biased Oscillator, and Global Events like Solar Flare (2x) or Tidal Surge (+20%).
@@ -30,7 +30,7 @@ Q: How do I play?
 A: Each match cycle, two automated bots play Rock Paper Scissors. You choose which side you think will win and wager virtual points on that prediction. Correct predictions pay +100% of your wager. Incorrect predictions cost -50% of your wager with 50% returned. Matches run every 5 seconds with a 3-second betting window per cycle.
 
 Q: What is the goal of the game?
-A: The primary goal is to accumulate virtual points, climb the leaderboards, and unlock progression systems including relics, achievements, prestige laps, and visual tier upgrades. There is no fixed endpoint; the game is designed as an ongoing live-service experience where each season and update introduces new goals.
+A: The primary goal is to accumulate virtual points, climb the leaderboards, and unlock progression systems including relics, achievements, prestige laps, and visual tier upgrades. There is no fixed endpoint.
 
 Q: How do I get stronger or more effective over time?
 A: Long-term effectiveness increases through relic acquisition (permanent modifiers), completing prestige laps (increases relic drop rates), earning achievements (cosmetic prestige and identity), and adapting to active events that temporarily boost returns. The core betting loop does not change, but your modifiers accumulate permanently.
@@ -62,22 +62,22 @@ Q: What do I lose after lapping?
 A: Your active point balance resets to 200,000. Your current win streak resets to zero. The bonus pity counter resets. Your daily and weekly leaderboard metrics reset with your balance.
 
 Q: Is there an endgame?
-A: There is no fixed endpoint. The game is designed as an infinite live-service system. Players pursuing the Infinite Path can accumulate points indefinitely toward the Singularity achievement at 999 Trequinquagintillion. Players on the prestige path have no maximum lap count. New seasons and updates continuously add achievements, events, and systems.
+A: There is no fixed endpoint. Players pursuing the Infinite Path can accumulate points indefinitely toward the Singularity achievement at 999 Trequinquagintillion. Players on the prestige path have no maximum lap count.
 
 Q: What happens after Lap 10?
 A: Progression continues. There is no maximum lap count. Each lap continues to increase relic drop rates up to the defined per-rarity caps. Dedicated Laps and Speedrun leaderboard rankings remain competitive at any lap count.
 
 Q: Can I reach infinite points?
-A: The system is engineered with BigInt arithmetic and has no hard point ceiling. The current highest named tier is Trequinquagintillion at 10 to the power of 162, which is the Ascension threshold. The Singularity achievement at 999 Sextrigintillion represents a major progression milestone, but point accumulation can continue beyond it.
+A: The system is engineered with BigInt arithmetic and has no hard point ceiling. The current highest named tier is Trequinquagintillion at 10 to the power of 162, which is the Ascension threshold. The Singularity achievement at 999 Trequinquagintillion represents a major progression milestone, but point accumulation can continue beyond it.
 
 Q: Is there a maximum lap count?
 A: No. There is no maximum lap count defined in the system.
 
 Q: Why would someone keep playing this game for months?
-A: RPS League combines multiple long-term progression loops. Relic collection has 44 unique pieces with no duplicates (27 core and 17 World Boss exclusives), the Achievement Codex has over 100 milestones, prestige laps permanently improve drop rates, and new seasons introduce additional systems. Persistent account growth and live-service content sustain long-term engagement.
+A: RPS League combines multiple long-term progression loops. Relic collection has 44 unique pieces with no duplicates (27 core and 17 World Boss exclusives), the Achievement Codex has 156 achievements, and prestige laps permanently improve drop rates. Persistent account growth sustains long-term engagement.
 
 Q: How does the game change as I progress?
-A: Early play is about learning the bonus system and building initial point mass. After the first lap, relic drop rates begin improving and the Speedrun leaderboard becomes relevant. At high lap counts, Mythical relic acquisition becomes realistic and the full Achievement Codex opens up. Global Events and Flash Events provide constant variety regardless of progression stage. New systems from seasonal updates layer on top without replacing existing ones.
+A: Early play is about learning the bonus system and building initial point mass. After the first lap, relic drop rates begin improving and the Speedrun leaderboard becomes relevant. At high lap counts, Mythical relic acquisition becomes realistic and the full Achievement Codex opens up. Global Events and Flash Events provide constant variety regardless of progression stage.
 
 --- RELIC STRATEGY ---
 
@@ -113,10 +113,10 @@ Q: What is the point of achievements?
 A: Achievements build your public identity on leaderboards and profiles through the 5-badge showcase system. They also contribute to the Achievements leaderboard tab ranking and unlock the Grand Archive category achievements for completing large portions of the codex. Rainbow rarity achievements represent the highest prestige tier in the game.
 
 Q: How do I unlock Rainbow achievements?
-A: There are two Rainbow achievements. God King (KING) requires 1,000 total wins, 50 prestige laps, and owning all 3 Mythical relics simultaneously. Cosmic Sovereign (COSM) requires participating 50 times in each of the 4 Global Events. Both are long-term mastery achievements requiring sustained engagement across multiple systems.
+A: There are four Rainbow achievements. God King (KING) requires 1,000 total wins, 50 prestige laps, and all six Mythical relics. Cosmic Sovereign (COSM) requires participating 50 times in each of the 4 Global Events. World Purifier (PURI) requires defeating each of the 4 World Bosses 50 times. Paradise Ascendant (NEON) requires clearing every Neon Paradise stage 50 times.
 
 Q: What is the hardest achievement?
-A: By raw requirement depth, God King is the most demanding, requiring 1,000 wins, 50 laps, and all 6 Mythical relics simultaneously. Omniscient (60 consecutive days of Arkalon Prophecies) and Time Lord (50 laps) are also among the most time-intensive. Mythical Flash Event mastery achievements requiring 100 activations of a single event type represent long-term probabilistic challenges.
+A: By raw requirement depth, God King is the most demanding, requiring 1,000 wins, 50 laps, and all six Mythical relics. Omniscient (60 consecutive days of Arkalon Prophecies) and Time Lord (50 laps) are also among the most time-intensive. Mythical Flash Event mastery achievements requiring 100 activations of a single event type represent long-term probabilistic challenges.
 
 Q: Do hidden achievements count toward the Grand Archive total?
 A: Yes. Hidden achievements are real unlockable milestones that count toward your total achievement count and contribute to the Grand Archive category progression.
@@ -139,7 +139,7 @@ Q: How do I climb the leaderboard faster?
 A: For the Points leaderboard, compound multiplier stacking during Flash Events and Global Events produces the fastest gains. For Speedrun, minimize total bets by betting maximum amounts per match to reach 999 TQGS in fewer cycles. For Achievements, pursue volume milestones (wins, Arkalon streak, event participation) in parallel rather than sequentially.
 
 Q: Are there seasonal rankings?
-A: Daily and Weekly leaderboards function as rolling competitive seasons that reset automatically. All-Time rankings are permanent. The game does not currently operate explicit named seasons with separate isolated leaderboards, but live-service updates introduce new content that shifts competitive priorities over time.
+A: Daily and Weekly leaderboards function as rolling competitive seasons that reset automatically. All-Time rankings are permanent. The game does not currently operate explicit named seasons with separate isolated leaderboards.
 
 Q: How competitive is the game?
 A: The game supports solo progression independently of other players since match outcomes are not affected by other Predictors. Leaderboard competition is primarily asynchronous. The game is accessible at any level of engagement, from casual daily play to deep optimization across all progression systems.
@@ -153,10 +153,19 @@ Q: Can I buy power or advantages?
 A: No. The game has no payment systems. All advantages come exclusively from in-game progression: relics, laps, streaks, and event participation.
 
 Q: Is the RNG fair?
-A: Yes. Match outcomes are determined by independent random bot move selection with no weighting toward either side. Bonus proc rates, Flash Event trigger rates, and relic drop rates are fixed probabilities applied consistently per eligible event. The pity system guarantees bonuses cannot be withheld indefinitely.
+A: Yes. Bots choose randomly with no weighting toward either side. The only overrides are open rules that apply to everyone: Flash Events, the Sanguine Festival, and the Daily Arkalon Prophecy. Bonus, Flash Event, and relic drop rates are applied consistently, and the pity system guarantees bonuses cannot be withheld indefinitely.
+
+Q: Can players influence randomness?
+A: Not the bots' moves. Relics change bonus rates, Flash Event rates, and multipliers.
+
+Q: Is there a best strategy?
+A: It depends on the goal: speedrun, wealth, achievements, or relic collection each favor different play.
+
+Q: Are relics balanced?
+A: Rarer relics are stronger and drop less often by design.
 
 Q: Can Arkalon AI cheat or manipulate outcomes?
-A: No. Arkalon is a read-only analysis and guidance system. It accesses match history and game knowledge but has no ability to alter match results, point balances, relic drops, or any game state.
+A: No. This consultation changes no match result, balance, or relic drop. The Daily Arkalon Prophecy is a fixed game rule, not something Arkalon alters on request.
 
 Q: Can admins or developers modify individual accounts?
 A: No account manipulation tooling is exposed. The system is designed with no manual restoration capability for un-linked profiles, which is also why recovery codes are emphasized so strongly during onboarding.
@@ -171,7 +180,7 @@ Q: Is there a marketplace for relics or points?
 A: No. There is no marketplace, trading system, or player-to-player economy. All progression is self-contained per account.
 
 Q: Will there ever be a marketplace?
-A: Future content plans are classified. Arkalon has no access to unreleased roadmap details.
+A: None is announced, and no future feature is promised until it ships.
 
 --- DESIGN PHILOSOPHY ---
 
@@ -217,17 +226,15 @@ Q: What are the biggest mistakes new players make?
 A: The biggest mistake is not saving a recovery code, which risks permanent data loss. Another common mistake is keeping bets fixed instead of scaling with balance, reducing the value of bonuses and multipliers.
 
 Q: What is the biggest long-term goal in the game?
-A: The deepest single defined milestone is the God King Rainbow achievement, requiring 1,000 wins, 50 prestige laps, and all 3 Mythical relics simultaneously. Beyond that, reaching 999 Trequinquagintillion on the Singularity achievement and achieving Cosmic Sovereign through 50 participations in each of the 4 Global Events represent the outer edges of the current progression ceiling.
-
+A: The deepest single defined milestone is the God King Rainbow achievement, requiring 1,000 wins, 50 prestige laps, and all six Mythical relics. Beyond that, reaching 999 Trequinquagintillion on the Singularity achievement and achieving Cosmic Sovereign through 50 participations in each of the 4 Global Events represent the outer edges of the current progression ceiling.
 Q: Is it worth coming back after a long time away?
-A: Yes. RPS League is designed as a live-service experience with ongoing content updates rather than a static game. New seasons introduce additional achievements, events, gameplay systems, relics, and progression goals, giving returning Predictors fresh objectives alongside their existing long-term progression. Your prestige laps, relic collection, and Achievement Codex continue to provide persistent progression as the game evolves.
+A: Yes. Your prestige laps, relic collection, and Achievement Codex persist, and the Update History page shows what changed while you were away.
 
 Q: What keeps me playing after reaching my first lap?
-A: Progression continues through the pursuit of all-time point peaks, the accumulation of rare Mythical relics, and mastery of new systems introduced through ongoing content updates. You are incentivized by climbing the Speedrun leaderboard, completing the Achievement Codex across all 18 categories, and adapting to new events and gameplay features as they are released.
+A: Progression continues through all-time point peaks, rare Mythical relics, the Speedrun leaderboard, and completing the Achievement Codex across all 18 categories.
 
 Q: Are seasonal events planned or recurring?
-A: Seasonal content is part of the live-service roadmap. Specific schedules and whether past events will return are not confirmed in publicly available Arkalon knowledge. Future content details remain classified.
-
+A: Flash Events and Global Events recur as part of normal play. No new seasonal content or return date is promised.
 Q: Is chasing win streaks worth it?
 A: Yes. The x5 streak multiplier at 5 consecutive wins is one of the most reliable sustained multipliers in the game since it applies to every win until broken with no cooldown or proc chance. Maintaining a high streak and betting appropriately during it is the single most consistent source of compounding gains in normal play.
 
@@ -238,6 +245,6 @@ Q: Should I prioritize achievements or points?
 A: They are not in direct conflict. Most high-value achievements are byproducts of sustained normal play (wins, streaks, event participation) and accumulate without sacrificing point optimization. The only trade-off is on the Speedrun leaderboard, where minimizing total bets (fewer chances for achievement triggers) conflicts with volume-based achievement farming. Decide based on which leaderboard matters more to you.
 
 Q: Is the game finished or still in development?
-A: RPS League is an active live-service project under continued development. It is not a finished static release. New content, systems, and seasonal updates are part of its ongoing roadmap.
+A: RPS League is live and playable, and it may receive further content and fixes. No schedule is promised.
 
 `

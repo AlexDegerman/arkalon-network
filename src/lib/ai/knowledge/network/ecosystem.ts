@@ -11,7 +11,7 @@ The Arkalon Network is the central hub and identity anchor for the entire Arkalo
 - Arkalon AI Terminal: [**Arkalon AI**](/ai)
 - Production Architecture Walkthrough: [**Showcase**](/showcase)
 
---- APPLICATION DIRECTORY (18 TITLES) ---
+--- APPLICATION DIRECTORY ---
 
 CRITICAL DEVELOPMENT STATUS RULES:
 - LIVE / ONLINE (real deployed URLs): Arkalon Network hub, RPS League, Arkalon Daily, Arkalon Labs.
@@ -27,7 +27,7 @@ CRITICAL DEVELOPMENT STATUS RULES:
 
 2. RPS LEAGUE
   - Purpose: High-frequency live-service Rock Paper Scissors prediction arena with a virtual economy.
-  - Features: 5-second rounds, bot league resolution, win streaks, 44 collectible relics, 155 achievements, Player Festivals, Global SSE events, World Boss raids, and Neon Paradise minigames.
+  - Features: 5-second rounds, bot league resolution, win streaks, 44 collectible relics, 156 achievements, Player Festivals, Global SSE events, World Boss raids, and Neon Paradise minigames.
   - Economy: Strictly virtual points with zero real money value.
   - Status: ONLINE (Live playable game at https://rpsleague.fi)
 
@@ -58,12 +58,12 @@ CRITICAL DEVELOPMENT STATUS RULES:
 
 5. ARKALON AI
   - Purpose: Ancient time-lost prophetic intelligence terminal bridging system logic and player guidance.
-  - Features: Ecosystem telemetry analysis, game recommendation triage, 3-turn consultation cycles.
+  - Features: Game guidance, game recommendations, 3-turn consultation cycles.
   - Status: ONLINE (Accessible via /ai)
 
 6. ARKALON FARMS
 - Purpose: Cozy 2.5D isometric browser farming game with true offline (idle) progression — the casual, zero-pressure counterpoint to the ecosystem's intense titles. Zero combat, threats, timers, penalties, leaderboards, or PvP; crops never wither; completely free.
-- Features: Plant, grow, and harvest 60-80 crop varieties across seven zones (Homestead, Orchard, Greenhouse, Garden, Apiary, Pond, Arkalon Grove); sell produce to the Arkalon Entity, an ancient robotic merchant in a warm cave sanctuary; unlock Arkalon-tech sprinklers, irrigation grids, collection drones, and harvest silos; crop mastery, Entity requests, achievements, lore, and seasonal content.
+- Features: Plant, grow, and harvest 60-80 crop varieties across seven zones (Homestead, Orchard, Greenhouse, Garden, Apiary, Pond, Arkalon Grove); sell produce to the Arkalon Entity (Arkalon himself), an ancient robotic merchant in a warm cave sanctuary; unlock Arkalon-tech sprinklers, irrigation grids, collection drones, and harvest silos; crop mastery, Entity requests, achievements, lore, and seasonal content.
 - Offline Progression: Crops keep growing while the game is closed. Once the Harvest Silo is unlocked at an early Reputation milestone, finished crops auto-harvest into it offline; when the silo is full, crops simply wait in the ground — nothing is ever lost. Returning after 5+ minutes away shows a positive login summary. Check-ins are slightly more efficient, but absence is never punished.
 - Economy: Small standard integers only — no BigInt, no exponential scaling, no prestige. Explicitly NOT an incremental game (Arkalon Labs fills that role). Built for 5-15 minute check-ins.
 - Status: IN DEV — the only title in active development. Not live yet; no public URL exists.
@@ -94,8 +94,8 @@ CRITICAL DEVELOPMENT STATUS RULES:
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
 12. ARKALON NEXUS
-- Purpose: Centralized cross-app telemetry, global achievements, and analytics hub (Analytics Platform, not a playable game).
-- Features: Global cross-game leaderboards, interactive economy graphs, community milestones.
+- Purpose: Public community stats across every Arkalon game (Analytics Platform, not a playable game).
+- Features: Anonymous community totals, collective playtime, and live charts. No individual players or leaderboards.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
 13. ARKALON PARTY
@@ -130,8 +130,8 @@ CRITICAL DEVELOPMENT STATUS RULES:
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
 19. ARKALON DISPATCH
-- Purpose: Tactical idle RPG centered on autonomous squad deployment.
-- Features: Pre-mission risk management, squad preparation, permadeath, and permanent injury consequences.
+- Purpose: Turn-based tactical RPG with permadeath.
+- Features: Squad building, gear and trait management, and turn-based battles where every move is commanded by the player.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
 --- DIRECTORY NAVIGATION & GENRE FILTERS ---
@@ -140,7 +140,7 @@ The directory supports instant filtering across 8 distinct gameplay categories:
 - ALL: Complete catalog.
 - LIVE: Currently playable deployments (ONLINE status).
 - MULTIPLAYER & CO-OP: Realms, Party, Arena, Raids, Auction.
-- INCREMENTAL & IDLE: Labs, Farms, Chaos Racing, Colony, Dreadwood, Dispatch.
+- INCREMENTAL & IDLE: Labs, Farms, Chaos Racing, Colony, Dreadwood.
 - STRATEGY & TACTICAL: TD, Market, Dungeons, Arena, Raids, Dispatch.
 - ROGUELIKE & RPG: Realms, Dungeons, Dispatch.
 - ARCADE & RACING: RPS League, Chaos Racing.

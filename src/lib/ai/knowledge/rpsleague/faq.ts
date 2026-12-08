@@ -16,7 +16,7 @@ Q: Can matches end in a tie?
 A: No. The match generator guarantees that the two bots always produce different moves, so every match has a clear winner and payouts are always immediate.
 
 Q: Is there any skill involved in predicting?
-A: Matches are 50/50 because bots choose randomly. History, names, and previous results do not affect outcomes. Progress depends on Bonuses, Events, Relics, and Win Streaks.
+A: Matches are 50/50 because bots choose randomly, with designed exceptions: Flash Events, the Sanguine Festival, and the Daily Arkalon Prophecy. History, names, and previous results do not affect outcomes. Progress depends on Bonuses, Events, Relics, and Win Streaks.
 
 Q: What is my starting balance?
 A: All new Predictors begin with 200,000 points. Points can never drop below a floor of 100,000 regardless of losses.
@@ -280,9 +280,6 @@ A: No. Arkalon usage and streaks are securely tracked on the server and bound to
 Q: Can Arkalon tell me which side will win the next match?
 A: No. The Daily Prophecy is the only mechanism for guaranteed outcome guidance and is available once per day. For all other matches both sides have equal probability and Arkalon cannot forecast individual match outcomes.
 
-Q: Can I ask Arkalon about future content or upcoming features?
-A: The Arkalon has no access to classified development roadmaps or unreleased system parameters. Future content remains locked to preserve simulation integrity.
-
 --- IDLE AUTO-BET ---
 
 Q: What is the requirement to unlock idle auto-bet?
@@ -298,7 +295,7 @@ Q: Does auto-bet keep running if I switch tabs or minimize my browser?
 A: No. The system automatically pauses execution when the active browser tab is hidden or the window is minimized to prevent desynchronization with the live match feed.
 
 Q: Can idle auto-bet trigger Flash Events?
-A: Yes. Auto-bet places real bets on your behalf and is treated identically to manual bets by all game systems, including the 8% Flash Event trigger chance per prediction.
+A: Yes. Auto-bet places real bets on your behalf, including the 9% Flash Event trigger chance per prediction. Neon Paradise bonus stages are the exception and only trigger on manual predictions.
 
 Q: Does idle auto-bet place bets during an active Flash Event?
 A: Yes. Auto-bet continues placing bets during Flash Events and those bets consume your remaining Flash Bets normally. The Flash Event resolves across whichever predictions auto-bet places next.
@@ -322,11 +319,14 @@ A: No. Any visual point tier styles previously unlocked based on your all-time p
 
 --- SAFETY, PRIVACY, AND HARDWARE ---
 
+Q: How do I reset my RPS League profile?
+A: RPS League has no progress reset. Ascension is the only reset of your balance, and it is earned by reaching the threshold.
+
 Q: Can I play across multiple browser tabs or have multiple active sessions at the same time?
 A: No. RPS League requires a single active browser tab to prevent session conflicts and state desynchronization.
 
 Q: Does the application track my physical location or IP?
-A: No. Approximate city and country are determined locally for player distribution statistics. Raw IP addresses are anonymized and public logs only show masked subnets.
+A: Only approximately. A city and country are estimated from your connection for player statistics. No GPS or precise location is used.
 
 Q: What is the single-tab guard?
 A: The app runs automated browser checks to detect duplicate open tabs. If multiple tabs are open at once it automatically shuts down redundant live-feed connections and displays a warning to protect your account from rate-limiting penalties.
@@ -410,13 +410,13 @@ A: Each profile includes a full interactive match history organized into three t
 --- LIVE SERVICE STATUS ---
 
 Q: Is the game still being updated?
-A: Yes. RPS League is a live-service game with ongoing seasonal content updates introducing new achievements, events, relics, and gameplay systems over time.
+A: RPS League is live and may receive further content, balancing, and fixes. No schedule is promised.
 
 Q: How often are updates released?
 A: Update cadence is not published on a fixed schedule. Major system additions are documented in the in-app Update History page and surfaced to returning players via the What's New overlay on their next visit.
 
 Q: Are there seasonal events?
-A: Yes. Flash Events and Global Events form the continuous event cycle. Seasonal content updates introduce new event types, number tiers, achievements, and gameplay systems as part of the live-service structure.
+A: Flash Events and Global Events form the continuous event cycle. No separate seasonal event calendar is published.
 
 Q: Will old progress still matter after updates?
 A: Yes. Existing relics, achievements, laps, and leaderboard records are preserved through updates. New systems are additive rather than replacing existing progression.

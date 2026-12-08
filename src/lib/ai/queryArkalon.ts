@@ -21,26 +21,22 @@ const MessageSchema = z.object({
 
 const ConversationSchema = z.array(MessageSchema).min(1)
 
-const REAL_MONEY_TRIGGERS = [
-  'cashout',
-  'withdraw',
-  'withdrawal',
-  'paypal',
-  'bank transfer',
-  'payout',
-  'redeem for cash',
-  'convert to real money',
-  'real money',
-  'buy points',
-  'purchase'
-] as const
+const REAL_MONEY_PATTERNS = [
+  /\bcash(ing)?[\s-]?out\b/,
+  /\bpaypal\b/,
+  /\bbank (transfer|account)\b/,
+  /\breal[\s-](money|cash)\b/,
+  /\b(for|into|to) (real )?cash\b/,
+  /\b(buy|buying|purchase|purchasing) (more )?points\b/,
+  /\bwithdraw(al|ing)?\b.*\b(money|cash|points|funds|winnings)\b/
+]
 
 const REAL_MONEY_OVERRIDE =
-  'Points are strictly virtual telemetry metrics with zero physical value. They exist only for leaderboard ranking and visual tier progression. No real-money transactions are supported in the Arkalon ecosystem.'
+  'Points are strictly virtual and hold zero value in your world. They exist only for rank and for the colors they earn, and no real money passes through any Arkalon construct.'
 
 function hasRealMoneyIntent(query: string): boolean {
   const q = query.toLowerCase()
-  return REAL_MONEY_TRIGGERS.some((trigger) => q.includes(trigger))
+  return REAL_MONEY_PATTERNS.some((pattern) => pattern.test(q))
 }
 
 export async function queryArkalonAction(
@@ -58,7 +54,7 @@ export async function queryArkalonAction(
       return {
         status: 'success',
         response: REAL_MONEY_OVERRIDE,
-        source: 'system_override'
+        source: 'Arkalon Network'
       }
     }
 
@@ -69,23 +65,6 @@ export async function queryArkalonAction(
     const rateResult = checkRateLimit(ip)
     if (!rateResult.allowed) {
       return { status: 'rate_limited' }
-    }
-
-    // Cache first-turn queries without conversation context
-    const isFirstTurn = parsed.data.length === 1
-    const cacheKey = createHash('sha256')
-      .update(latestMessage.toLowerCase().trim())
-      .digest('hex')
-
-    if (isFirstTurn) {
-      const cached = getCached(cacheKey)
-      if (cached) {
-        return {
-          status: 'success',
-          response: cached.response,
-          source: cached.source
-        }
-      }
     }
 
     let nickname: string | undefined
@@ -129,9 +108,35 @@ export async function queryArkalonAction(
       authReason = 'error'
     }
 
-    const userTurnCount = parsed.data.filter(
-      (m) => m.role === 'user'
-    ).length
+    const userTurnCount = parsed.data.filter((m) => m.role === 'user').length
+
+    // Cache first-turn queries without conversation context
+    const isFirstTurn = parsed.data.length === 1
+    const cacheKey = createHash('sha256')
+      .update(latestMessage.toLowerCase().trim())
+      .digest('hex')
+
+    if (isFirstTurn) {
+      const cached = getCached(cacheKey)
+      if (cached) {
+        logQueryToDiscord({
+          userPrompt: latestMessage,
+          aiResponse: cached.response,
+          source: cached.source,
+          turnCount: userTurnCount,
+          nickname,
+          coreId,
+          location,
+          authReason
+        }).catch(() => {})
+
+        return {
+          status: 'success',
+          response: cached.response,
+          source: cached.source
+        }
+      }
+    }
     const priorQuery = parsed.data
       .slice(0, -1)
       .filter((m) => m.role === 'user')

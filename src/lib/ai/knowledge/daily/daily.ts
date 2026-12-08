@@ -14,7 +14,7 @@ Q: Is Arkalon Daily free and fair?
 A: Yes. Arkalon Daily has zero pay-to-win mechanics, zero subscriptions, zero ads, and zero microtransactions. It features 100% server-authoritative scoring where client scores are never trusted, rigorous constraint-elimination solvability proofs, and deterministic seeding that guarantees zero-guess fairness.
 
 Q: Where does Arkalon Daily fit in the Arkalon ecosystem?
-A: Arkalon Daily is a core satellite application in the Arkalon Network (alongside RPS League and upcoming titles like Labs, Tower Defense, and Realms). It shares the unified Arkalon Core ID identity layer, procedural nicknames, cloud recovery codes, audio direction, and the cosmic 12-tier score visual shader system.
+A: Arkalon Daily is a core satellite application in the Arkalon Network, alongside RPS League and Arkalon Labs. It shares the unified Arkalon Core ID identity layer, procedural nicknames, cloud recovery codes, audio direction, and the cosmic 12-tier score visual shader system.
 
 ================================================================================
 2. THE FIVE COGNITIVE DISCIPLINES & PUZZLE FAMILIES
@@ -179,7 +179,7 @@ A: Arkalon Daily is a core satellite application in the Arkalon Network (alongsi
 3. DETERMINISTIC ENGINE & SOLVABILITY PROOFS
 ================================================================================
 Q: How does Arkalon Daily ensure identical puzzles globally without live game ticks?
-A: Daily seeds are derived server-side via HMAC-SHA256(secret, "YYYY-MM-DD:category") and fed into mulberry32, a 32-bit seeded PRNG. Raw seeds never touch the client. Every player receives the exact same targets, glyphs, and clues.
+A: Each day and category has one seed created on the server. Every player receives the exact same targets, glyphs, and clues.
 
 Q: How does Arkalon Daily prevent unsolvable or unfair puzzles?
 A: Every generated puzzle passes through a strict per-family validator before acceptance:
@@ -188,7 +188,7 @@ A: Every generated puzzle passes through a strict per-family validator before ac
 - Surge: Rejects decoy ratios exceeding 40% and pressure timing combined with splitting targets.
 - Recall: Rejects display durations under 450ms per glyph and consecutive duplicate symbols.
 - Cipher: Rejects rounds with duplicate choices, missing answers, or monotone generator sequences.
-If a candidate seed fails validation, it deterministically re-seeds using a counter prefix (attempt.toString(16) + baseSeed.slice(2)). All players converge on the same validated challenge instance.
+If a generated puzzle fails validation, a replacement is generated, and all players receive the same validated puzzle.
 
 ================================================================================
 4. SCORING, SHADERS, & RARITY TIERS
@@ -230,11 +230,11 @@ Q: What happens when a player reaches a streak milestone?
 A: Milestones celebrate at 7, 30, 100, and 365 consecutive days per category. Reaching a milestone fires:
 1. A celebratory rarity-tiered overlay with sound stings (streak-7, streak-30, streak-100, streak-365).
 2. Spoken Arkalon Voice proclamation:
-   - 7 Days: "Seven cycles... unbroken."
-   - 30 Days: "Thirty cycles... your persistence... is noted."
-   - 100 Days: "One hundred cycles... remarkable... endurance."
-   - 365 Days: "A full revolution... around the star. Extraordinary."
-Celebrations occur exactly once per category milestone and are tracked in players.milestones_celebrated.
+  - 7 Days: "Seven cycles... unbroken."
+  - 30 Days: "Thirty cycles... your persistence... is noted."
+  - 100 Days: "One hundred cycles... remarkable... endurance."
+  - 365 Days: "A full revolution... around the star. Extraordinary."
+Celebrations occur exactly once per category milestone.
 
 Q: What is Arkalon Voice and how does it work?
 A: The Arkalon Voice is a browser-native synthesized ancient voice using the Web Speech API at pitch 0.25 and rate 0.75, with synthetic cadence pauses inserted between words. It delivers the daily welcome, category entry rituals, result verdicts, and milestone proclamations with zero server or API costs. It has an independent volume slider and can be toggled in audio settings.
@@ -262,7 +262,6 @@ Q: What are Trials?
 A: First contact with any category opens a guided Practice Trial. Trials use fixed seeds (TRIAL_SEEDS) and are intentionally constrained to basic mechanics (numeric clues only, forward keypad only, linear motion, no deceptive feints) so beginners learn without difficulty spikes.
 - Persistent amber banner: "Trial Run · This does not count toward your daily challenge".
 - Preview score screen upon completion unlocks the real daily challenge.
-- Tracked in players.trials_completed.
 
 Q: What are Pre-Flight Variation Briefings?
 A: Unlike basic trials, Variation Briefings appear ONLY on standard daily challenges when today's seed rolls an advanced modifier archetype that the player has not seen before:
@@ -277,7 +276,7 @@ Features a "Don't show tips for this variation again" checkbox (persisted in ark
 8. IDENTITY, PROFILES, & SECURITY
 ================================================================================
 Q: Do players need to create an account or password?
-A: No. Identity is provisioned seamlessly by the Arkalon Network hub via root cookies (arkalon_core_id) shared across all .rpsleague.fi subdomains. Nicknames are procedurally generated (e.g., AncientGoldTurtle, NovaPrimeAsh) and rerollable at any time.
+A: No. Identity is provisioned automatically by the Arkalon Network hub and shared across all Arkalon applications. Nicknames are procedurally generated (e.g., AncientGoldTurtle, NovaPrimeAsh) and rerollable at any time.
 
 Q: How do players restore progress on a new device?
 A: Through their Arkalon Network Recovery Code. Profiles are anchored to the Core ID. Saving the recovery code from https://network.rpsleague.fi allows restoring streaks and stats on any browser or phone without passwords or emails. A one-time Recovery Tutorial teaches players to save their code before their first streak is at risk.
@@ -309,20 +308,9 @@ A: Every category renders a unique visual diagram communicating round-by-round a
 ================================================================================
 Q: What anti-exploit protections exist?
 A:
-- One attempt per day enforced by PostgreSQL database UNIQUE(player_id, puzzle_date, category) constraint.
+- One attempt per day per category, enforced on the server.
 - Rate Limiting: Max 5 submissions per minute per player.
-- Tab Guard: Uses BroadcastChannel to detect duplicate open tabs and pauses gameplay.
+- Tab Guard: Detects duplicate open tabs and pauses gameplay.
 - Blurring Pause Overlay: Pausing the game (via Escape or tab switch) blurs the game canvas completely to prevent studying the board while paused. Resumes with a 3-2-1 countdown. All paused milliseconds are excluded from timing telemetry.
-- Mid-Session Persistence: Turn-based puzzles (Recall, Cipher, Depths) store partial round state in localStorage so accidental page reloads resume rather than reset. Real-time puzzles (Surge, Strike) track wall-clock timestamps so refreshing cannot be exploited to replay missed targets.
-
-================================================================================
-11. TECHNICAL ARCHITECTURE & DEPLOYMENT
-================================================================================
-- Frontend: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
-- State Management: Zustand 5 (uiStore, puzzleStore, musicStore).
-- Backend & Actions: Next.js Server Actions with strict Zod payload validation.
-- Database: PostgreSQL 17 on private Docker network (db-net).
-- Audio Engine: 3 channels. Web Audio API polyphony engine with 6 simultaneous voices and voice stealing for high-frequency Surge taps; HTML5 audio pools for standard sound effects; Web Speech API for Arkalon Voice.
-- Deployment: Docker container on Hetzner Cloud VPS behind Caddy reverse proxy with automatic TLS. Automated CI/CD via GitHub Actions.
-- Crontab: Daily puzzle generation runs at 00:00 UTC hitting secret-protected endpoint /api/cron/generate-daily.
+- Mid-Session Persistence: Turn-based puzzles (Recall, Cipher, Depths) resume after an accidental reload. Real-time puzzles (Surge, Strike) keep running on the clock, so refreshing cannot replay missed targets.
 `.trim()

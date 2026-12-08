@@ -2,7 +2,7 @@ export const labsPrestige = `
 SYSTEM DEFINITIONS: ARKALON LABS PRESTIGE (THREE NESTED TIERS)
 Prestige resets a run in exchange for permanent currency and shop upgrades. The Prestige workspace unlocks at 10^9 lifetime RP (hotkey P) and contains an Overview map plus one tab per tier. Each tier nests inside the previous one, so a higher reset also performs every lower reset.
 --- TIER GATES & CURRENCIES ---
-Lifetime RP is the cumulative total of all Research Points ever earned. It never resets on any prestige tier and is the primary gate for prestige eligibility, era transitions, and megaproject construction.
+Lifetime RP is the total Research Points earned in the current prestige cycle and is the gate for prestige eligibility, era transitions, and megaproject construction. It resets on prestige. All-Time RP is a separate counter that never resets.
 Tier I Reality Recalibration -> Arkalon Resonance (AR). Requires 1.00 Billion (10^9) lifetime RP.
 Tier II Timeline Severance -> Chronal Fractures (CF). Requires the Chronos Array megaproject complete plus 100.00 Decillion (10^35) lifetime RP.
 Tier III Singular Synthesis -> Omni-Spars (OS). Requires the Omega Singularity Sphere megaproject complete plus 10.00 Septenvigintillion (10^85) lifetime RP.

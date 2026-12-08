@@ -92,7 +92,7 @@ RARE:
 - Static Inductor: +50% Electric Surge rate and +0.5x Flash Event multiplier.
 - Dealer's Hand: +50% Card event rate and +0.3x Flash Event multiplier.
 - Volcanic Mantle: +50% Hellfire rate and +0.5x Flash Event multiplier.
-- Cobalt Core: +25% overall Flash Event appearance rate.
+- Cobalt Core: +15% overall Flash Event appearance rate.
 - Biased Oscillator: +10% Epic/Legendary Tiered Bonus chance.
 - King's Purse: +50% World Boss Chest point rewards.
 - Relic Magnet: +50% chance for a World Boss relic to appear in a World Boss Chest.
@@ -130,7 +130,7 @@ MYTHICAL:
 - Heart of the Strip: Achieving a 10x maximum payout in Neon Paradise has a 25% chance to duplicate the reward.
 
 MYTHICAL BONUS TIER:
-- The Architect's Keystone can unlock the Mythical x15 Tiered Bonus.
+- The Architect's Keystone can unlock the Mythical 7x Tiered Bonus.
 - Visual traits include crimson bloom, instability flicker, red particle eruptions, and heavy motion trails.
 
 MULTIPLIER SLAM SYSTEM:
