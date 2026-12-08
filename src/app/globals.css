@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@source "../../node_modules/@alexdegerman/arkalonfriends/dist";
+
+@theme inline {
+  --color-surface-card: var(--bg-surface);
+  --color-surface-panel: var(--bg-surface);
+  --color-bg-elevated: var(--bg-primary);
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-default);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-text-inverted: var(--text-inverted);
+  --color-status-fail: var(--status-maintenance);
+  --color-status-success: var(--status-online);
+}
+
 @layer base {
   :root {
     --bg-primary: #0a0a0f;
@@ -17,6 +32,7 @@
     --text-label: #b0b4c4;
     --text-secondary: #9ca3af;
     --text-muted: #6b7280;
+    --text-inverted: #ffffff;
   }
 
   *,
