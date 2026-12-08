@@ -1,6 +1,7 @@
 import 'server-only'
 import pool from '@/lib/db'
 import { checkFriendsRateLimit } from '@/lib/friends/rateLimit'
+import { checkFriendLimit } from '@/lib/friendLimit'
 
 type Friend = { coreId: string; shortId: string; nickname: string }
 
@@ -197,6 +198,16 @@ export async function sendRequest(
         return { success: false, error: 'Could not send request' }
       }
       return { success: true }
+    }
+  }
+
+  if (!(await checkFriendLimit(coreId))) {
+    return { success: false, error: 'You have reached the friend limit (100).' }
+  }
+  if (!(await checkFriendLimit(targetId))) {
+    return {
+      success: false,
+      error: 'This player has reached their friend limit.'
     }
   }
 
