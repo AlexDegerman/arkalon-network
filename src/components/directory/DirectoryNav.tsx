@@ -1,11 +1,12 @@
 'use client'
 import Link from 'next/link'
-import { Newspaper, Bot, MessageSquare } from 'lucide-react'
+import { Newspaper, Bot, MessageSquare, Users } from 'lucide-react'
 
 const NAV_ITEMS = [
   { href: '/news', label: 'NEWS', Icon: Newspaper },
   { href: '/ai', label: 'ASK AI', Icon: Bot },
-  { href: '/feedback', label: 'FEEDBACK', Icon: MessageSquare }
+  { href: '/feedback', label: 'FEEDBACK', Icon: MessageSquare },
+  { href: '/friends', label: 'FRIENDS', Icon: Users }
 ] as const
 
 export function DirectoryNav() {
