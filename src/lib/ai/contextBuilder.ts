@@ -30,7 +30,7 @@ export async function buildContext(
   const turnGuidance =
     turnCount >= 3
       ? `<turn_guidance status="FINAL_TURN">
-      This is Turn 3 of 3 (FINAL TURN OF CONSULTATION). Deliver your definitive conclusion or summary.
+      This is Turn 3 of 3 (FINAL TURN OF CONSULTATION). Answer the latest message. If it is only thanks or a farewell, accept it briefly and add nothing else.
       CRITICAL HARD RULE: DO NOT ask any follow-up questions, do NOT ask the user what they want to analyze, and do NOT prompt for more input. The consultation sequence terminates after this message.
       </turn_guidance>`
       : `<turn_guidance status="ACTIVE_TURN">
