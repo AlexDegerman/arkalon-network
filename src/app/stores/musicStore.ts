@@ -28,6 +28,21 @@ export const BGM_TRACKS: BGMTrack[] = [
 
 let audioInstance: HTMLAudioElement | null = null
 let initialized = false
+let ducked = false
+const DUCK_RATIO = 0.25
+
+function applyVolume(): void {
+  if (!audioInstance) return
+  const { isMuted, volume } = useMusicStore.getState()
+  const level = ducked ? volume * DUCK_RATIO : volume
+  audioInstance.volume = isMuted ? 0 : level
+}
+
+// Lowers background music while Arkalon speaks
+export function setBGMDucked(value: boolean): void {
+  ducked = value
+  applyVolume()
+}
 
 function generateShuffledQueue(excludeFirst?: number): number[] {
   const indices = BGM_TRACKS.map((_, i) => i)
@@ -306,3 +321,5 @@ export const useMusicStore = create<MusicState>((set, get) => ({
     set({ currentTrackIndex: index })
   }
 }))
+
+useMusicStore.subscribe(applyVolume)
