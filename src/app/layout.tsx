@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { UtmTracker } from '@/components/layout/UtmTracker'
 import { IdentityBootstrap } from '@/components/layout/IdentityBootstrap'
+import { MusicBootstrap } from '@/components/layout/MusicBootstrap'
 
 export const viewport: Viewport = {
   themeColor: '#0a0a0f',
@@ -79,6 +80,7 @@ export default function RootLayout({
         <div className="metallic-sheen" aria-hidden="true" />
         <UtmTracker />
         <IdentityBootstrap />
+        <MusicBootstrap />
         {children}
       </body>
     </html>

@@ -16,6 +16,7 @@ import {
 import { submitFeedbackAction } from '@/app/actions/submitFeedback'
 import { validateSessionAction } from '@/app/actions/validateSession'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
+import { AudioControls } from '@/components/layout/AudioControls'
 
 const APP_OPTIONS = [
   { slug: 'any', name: 'Any App' },
@@ -480,7 +481,9 @@ export default function FeedbackPage() {
             FEEDBACK
           </h1>
         </div>
-        <div className="w-14 shrink-0" aria-hidden="true" />
+        <div className="w-14 shrink-0 flex justify-end">
+          <AudioControls />
+        </div>
       </div>
 
       <div className="flex flex-col gap-5 flex-1">
