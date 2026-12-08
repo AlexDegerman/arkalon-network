@@ -14,10 +14,43 @@ import {
 } from '@/lib/friends'
 import { getHistory, sendMessage as libSendMessage } from '@/lib/messages'
 import { reportUser as libReportUser } from '@/lib/reports'
+import {
+  getPresenceForUsers,
+  upsertPresence,
+  PresenceInfo,
+  PresenceStatus
+} from '@/lib/presence'
+import { getMutualApps } from '@/lib/mutualApps'
+import {
+  getUnreadCounts,
+  markRead as libMarkRead
+} from '@/lib/messageReadCursors'
+import { getNotesBatch, setNote as libSetNote } from '@/lib/friendNotes'
+import { MAX_FRIENDS } from '@/lib/friendLimit'
 
 const APP_SOURCE = 'network'
 
-type Friend = { coreId: string; shortId: string; nickname: string }
+export type { PresenceStatus, PresenceInfo }
+
+export type Friend = { coreId: string; shortId: string; nickname: string }
+
+export type EnrichedFriend = {
+  coreId: string
+  shortId: string
+  nickname: string
+  presence: PresenceInfo | null
+  mutualApps: string[]
+  unreadCount: number
+  note: string
+}
+
+export type FriendsMeta = {
+  limit: number
+  count: number
+}
+
+export type NoteResult = { success: boolean; error?: string }
+
 type FriendRequest = {
   id: string
   from: Friend
@@ -47,10 +80,32 @@ async function resolveCoreId(): Promise<string | null> {
   }
 }
 
-export async function getFriends(): Promise<Friend[]> {
+export async function getFriends(): Promise<{
+  friends: EnrichedFriend[]
+  meta: FriendsMeta
+}> {
   const coreId = await resolveCoreId()
-  if (!coreId) return []
-  return libGetFriends(coreId)
+  if (!coreId) return { friends: [], meta: { limit: MAX_FRIENDS, count: 0 } }
+
+  const baseFriends = await libGetFriends(coreId)
+  const friendIds = baseFriends.map((f) => f.coreId)
+
+  const [presenceMap, mutualAppsMap, unreadMap, notesMap] = await Promise.all([
+    getPresenceForUsers(friendIds),
+    getMutualApps(coreId, friendIds),
+    getUnreadCounts(coreId, friendIds),
+    getNotesBatch(coreId, friendIds)
+  ])
+
+  const friends: EnrichedFriend[] = baseFriends.map((f) => ({
+    ...f,
+    presence: presenceMap.get(f.coreId) ?? null,
+    mutualApps: mutualAppsMap.get(f.coreId) ?? [],
+    unreadCount: unreadMap.get(f.coreId) ?? 0,
+    note: notesMap.get(f.coreId) ?? ''
+  }))
+
+  return { friends, meta: { limit: MAX_FRIENDS, count: baseFriends.length } }
 }
 
 export async function getPending(): Promise<{
@@ -162,5 +217,48 @@ export async function sendMessage(
     return await libSendMessage(coreId, otherCoreId, body)
   } catch {
     return { success: false, error: 'Could not send message' }
+  }
+}
+
+export async function reportPresence(isInteraction: boolean): Promise<void> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return
+  try {
+    await upsertPresence(coreId, APP_SOURCE, isInteraction)
+  } catch {}
+}
+
+export async function setNote(
+  friendCoreId: string,
+  note: string
+): Promise<NoteResult> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return { success: false, error: 'Not signed in.' }
+  try {
+    return await libSetNote(coreId, friendCoreId, note)
+  } catch {
+    return { success: false, error: 'Could not reach the network. Try again.' }
+  }
+}
+
+export async function markRead(
+  friendCoreId: string,
+  messageId: string
+): Promise<void> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return
+  try {
+    await libMarkRead(coreId, friendCoreId, messageId)
+  } catch {}
+}
+
+export async function getPendingCount(): Promise<number> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return 0
+  try {
+    const pending = await libGetPending(coreId)
+    return pending.incoming.length
+  } catch {
+    return 0
   }
 }
