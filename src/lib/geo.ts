@@ -6,6 +6,9 @@ export interface GeoLocation {
   country: string | null
 }
 
+// Longest valid IPv6 text form, anything longer is never a real address
+const MAX_IP_LENGTH = 45
+
 /**
  * Masks the client IP address to a valid subnet format (.0 or ::)
  * so it can still be parsed by offline lookup databases.
@@ -14,6 +17,7 @@ export const anonymizeIp = (ip: string | undefined): string => {
   if (!ip || ip === 'anonymous') return ''
 
   const cleanIp = ip.split(',')[0]?.trim() ?? ''
+  if (cleanIp.length > MAX_IP_LENGTH) return ''
 
   if (cleanIp.includes('.')) {
     const [p0, p1, p2, p3] = cleanIp.split('.')
@@ -47,6 +51,7 @@ export const getCoarseLocation = (rawIp: string | undefined): GeoLocation => {
   }
 
   const maskedIp = anonymizeIp(rawIp)
+  if (!maskedIp) return { town: null, country: null }
 
   if (
     maskedIp === '::1' ||
