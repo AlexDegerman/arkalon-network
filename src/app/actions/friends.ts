@@ -1,6 +1,18 @@
 'use server'
 
+import type {
+  ActionResult,
+  ChatHistory,
+  ChatSendResult,
+  EnrichedFriend,
+  Friend,
+  FriendRequest,
+  FriendsMeta,
+  FriendsSummary,
+  ReportReason
+} from '@alexdegerman/arkalonfriends'
 import { validateOwnership } from '@/lib/identity/validateOwnership'
+import { validateUuid } from '@/lib/internalAuth'
 import {
   getPending as libGetPending,
   sendRequest as libSendRequest,
@@ -12,55 +24,21 @@ import {
   getBlocked as libGetBlocked
 } from '@/lib/friends'
 import { getEnrichedFriends } from '@/lib/friendsList'
+import { getSummary as libGetSummary } from '@/lib/friendsSummary'
 import { getHistory, sendMessage as libSendMessage } from '@/lib/messages'
 import { reportUser as libReportUser } from '@/lib/reports'
-import { upsertPresence, PresenceInfo, PresenceStatus } from '@/lib/presence'
+import { upsertPresence } from '@/lib/presence'
 import { markRead as libMarkRead } from '@/lib/messageReadCursors'
 import { setNote as libSetNote } from '@/lib/friendNotes'
 import { MAX_FRIENDS } from '@/lib/friendLimit'
 
 const APP_SOURCE = 'network'
 
-export type { PresenceStatus, PresenceInfo }
+const SIGNED_OUT = 'Not signed in.'
+const INVALID_REQUEST = 'Invalid request.'
+const NETWORK_ERROR = 'Could not reach the network. Try again.'
 
-export type Friend = { coreId: string; shortId: string; nickname: string }
-
-export type EnrichedFriend = {
-  coreId: string
-  shortId: string
-  nickname: string
-  presence: PresenceInfo | null
-  mutualApps: string[]
-  unreadCount: number
-  note: string
-}
-
-export type FriendsMeta = {
-  limit: number
-  count: number
-}
-
-export type NoteResult = { success: boolean; error?: string }
-
-type FriendRequest = {
-  id: string
-  from: Friend
-  to: Friend
-  initiatedBy: string
-  createdAt: string
-}
-type ChatMessage = {
-  id: string
-  senderId: string
-  body: string
-  createdAt: string
-}
-type ReportReason =
-  | 'harassment'
-  | 'spam'
-  | 'inappropriate_name'
-  | 'cheating'
-  | 'other'
+const DIGITS_RE = /^\d+$/
 
 async function resolveCoreId(): Promise<string | null> {
   try {
@@ -69,6 +47,15 @@ async function resolveCoreId(): Promise<string | null> {
   } catch {
     return null
   }
+}
+
+// Missing cursors are valid, present ones must be bigint strings
+function isValidCursor(value: unknown): boolean {
+  return (
+    value === undefined ||
+    value === null ||
+    (typeof value === 'string' && DIGITS_RE.test(value))
+  )
 }
 
 export async function getFriends(): Promise<{
@@ -95,121 +82,167 @@ export async function getBlocked(): Promise<Friend[]> {
   return libGetBlocked(coreId)
 }
 
-export async function sendRequest(
-  query: string
-): Promise<{ success: boolean; error?: string }> {
+export async function getSummary(): Promise<FriendsSummary> {
   const coreId = await resolveCoreId()
-  if (!coreId) return { success: false, error: 'Not signed in.' }
+  if (!coreId) return { incomingRequests: 0, unreadMessages: 0 }
+  return libGetSummary(coreId)
+}
+
+export async function getMessages(
+  otherCoreId: string,
+  afterId?: string,
+  beforeId?: string
+): Promise<ChatHistory> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return { allowed: false, messages: [] }
+  const otherId = validateUuid(otherCoreId)
+  if (
+    !otherId ||
+    !isValidCursor(afterId) ||
+    !isValidCursor(beforeId) ||
+    (afterId && beforeId)
+  ) {
+    return { allowed: false, messages: [] }
+  }
+  return getHistory(
+    coreId,
+    otherId,
+    afterId || undefined,
+    beforeId || undefined
+  )
+}
+
+export async function sendRequest(query: string): Promise<ActionResult> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  if (typeof query !== 'string') {
+    return { success: false, error: INVALID_REQUEST }
+  }
   try {
     return await libSendRequest(coreId, query)
   } catch {
-    return { success: false, error: 'Could not reach the network. Try again.' }
+    return { success: false, error: NETWORK_ERROR }
   }
 }
 
 export async function respondToRequest(
   requestId: string,
   accept: boolean
-): Promise<void> {
+): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const reqId = validateUuid(requestId)
+  if (!reqId || typeof accept !== 'boolean') {
+    return { success: false, error: INVALID_REQUEST }
+  }
   try {
-    await libRespondToRequest(coreId, requestId, accept)
-  } catch {}
+    return await libRespondToRequest(coreId, reqId, accept)
+  } catch {
+    return { success: false, error: NETWORK_ERROR }
+  }
 }
 
-export async function removeFriend(otherCoreId: string): Promise<void> {
+export async function removeFriend(otherCoreId: string): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const otherId = validateUuid(otherCoreId)
+  if (!otherId) return { success: false, error: INVALID_REQUEST }
   try {
-    await libRemoveFriend(coreId, otherCoreId)
-  } catch {}
+    return await libRemoveFriend(coreId, otherId)
+  } catch {
+    return { success: false, error: NETWORK_ERROR }
+  }
 }
 
-export async function cancelRequest(requestId: string): Promise<void> {
+export async function cancelRequest(requestId: string): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const reqId = validateUuid(requestId)
+  if (!reqId) return { success: false, error: INVALID_REQUEST }
   try {
-    await libCancelRequest(coreId, requestId)
-  } catch {}
+    return await libCancelRequest(coreId, reqId)
+  } catch {
+    return { success: false, error: NETWORK_ERROR }
+  }
 }
 
-export async function blockUser(otherCoreId: string): Promise<void> {
+export async function blockUser(otherCoreId: string): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const otherId = validateUuid(otherCoreId)
+  if (!otherId) return { success: false, error: INVALID_REQUEST }
   try {
-    await libBlockUser(coreId, otherCoreId)
-  } catch {}
+    return await libBlockUser(coreId, otherId)
+  } catch {
+    return { success: false, error: NETWORK_ERROR }
+  }
 }
 
-export async function unblockUser(otherCoreId: string): Promise<void> {
+export async function unblockUser(otherCoreId: string): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const otherId = validateUuid(otherCoreId)
+  if (!otherId) return { success: false, error: INVALID_REQUEST }
   try {
-    await libUnblockUser(coreId, otherCoreId)
-  } catch {}
+    return await libUnblockUser(coreId, otherId)
+  } catch {
+    return { success: false, error: NETWORK_ERROR }
+  }
 }
 
 export async function reportUser(
   reportedCoreId: string,
   reason: ReportReason,
   details: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return { success: false, error: 'Not signed in.' }
-  try {
-    return await libReportUser(
-      coreId,
-      reportedCoreId,
-      reason,
-      details,
-      APP_SOURCE
-    )
-  } catch {
-    return { success: false, error: 'Could not reach the network. Try again.' }
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const reportedId = validateUuid(reportedCoreId)
+  if (
+    !reportedId ||
+    typeof reason !== 'string' ||
+    (details !== undefined && typeof details !== 'string')
+  ) {
+    return { success: false, error: INVALID_REQUEST }
   }
-}
-
-export async function getMessages(
-  otherCoreId: string,
-  afterId?: string
-): Promise<{ allowed: boolean; messages: ChatMessage[] }> {
-  const coreId = await resolveCoreId()
-  if (!coreId) return { allowed: false, messages: [] }
-  return getHistory(coreId, otherCoreId, afterId)
-}
-
-export async function sendMessage(
-  otherCoreId: string,
-  body: string
-): Promise<{ success: boolean; error?: string; message?: ChatMessage }> {
-  const coreId = await resolveCoreId()
-  if (!coreId) return { success: false, error: 'Not signed in.' }
   try {
-    return await libSendMessage(coreId, otherCoreId, body)
+    return await libReportUser(coreId, reportedId, reason, details, APP_SOURCE)
   } catch {
-    return { success: false, error: 'Could not send message' }
+    return { success: false, error: NETWORK_ERROR }
   }
-}
-
-export async function reportPresence(isInteraction: boolean): Promise<void> {
-  const coreId = await resolveCoreId()
-  if (!coreId) return
-  try {
-    await upsertPresence(coreId, APP_SOURCE, isInteraction)
-  } catch {}
 }
 
 export async function setNote(
   friendCoreId: string,
   note: string
-): Promise<NoteResult> {
+): Promise<ActionResult> {
   const coreId = await resolveCoreId()
-  if (!coreId) return { success: false, error: 'Not signed in.' }
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const friendId = validateUuid(friendCoreId)
+  if (!friendId || typeof note !== 'string') {
+    return { success: false, error: INVALID_REQUEST }
+  }
   try {
-    return await libSetNote(coreId, friendCoreId, note)
+    return await libSetNote(coreId, friendId, note)
   } catch {
-    return { success: false, error: 'Could not reach the network. Try again.' }
+    return { success: false, error: NETWORK_ERROR }
+  }
+}
+
+export async function sendMessage(
+  otherCoreId: string,
+  body: string
+): Promise<ChatSendResult> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return { success: false, error: SIGNED_OUT }
+  const otherId = validateUuid(otherCoreId)
+  if (!otherId || typeof body !== 'string') {
+    return { success: false, error: INVALID_REQUEST }
+  }
+  try {
+    return await libSendMessage(coreId, otherId, body)
+  } catch {
+    return { success: false, error: 'Could not send message' }
   }
 }
 
@@ -219,8 +252,25 @@ export async function markRead(
 ): Promise<void> {
   const coreId = await resolveCoreId()
   if (!coreId) return
+  const friendId = validateUuid(friendCoreId)
+  if (
+    !friendId ||
+    typeof messageId !== 'string' ||
+    !DIGITS_RE.test(messageId)
+  ) {
+    return
+  }
   try {
-    await libMarkRead(coreId, friendCoreId, messageId)
+    await libMarkRead(coreId, friendId, messageId)
+  } catch {}
+}
+
+export async function reportPresence(isInteraction: boolean): Promise<void> {
+  const coreId = await resolveCoreId()
+  if (!coreId) return
+  if (typeof isInteraction !== 'boolean') return
+  try {
+    await upsertPresence(coreId, APP_SOURCE, isInteraction)
   } catch {}
 }
 

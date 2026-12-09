@@ -116,11 +116,26 @@ describe('friends hub adapter actions', () => {
         error: 'Not signed in.'
       })
 
-      await expect(respondToRequest(REQUEST_ID, true)).resolves.toBeUndefined()
-      await expect(removeFriend(OTHER_ID)).resolves.toBeUndefined()
-      await expect(cancelRequest(REQUEST_ID)).resolves.toBeUndefined()
-      await expect(blockUser(OTHER_ID)).resolves.toBeUndefined()
-      await expect(unblockUser(OTHER_ID)).resolves.toBeUndefined()
+      expect(await respondToRequest(REQUEST_ID, true)).toEqual({
+        success: false,
+        error: 'Not signed in.'
+      })
+      expect(await removeFriend(OTHER_ID)).toEqual({
+        success: false,
+        error: 'Not signed in.'
+      })
+      expect(await cancelRequest(REQUEST_ID)).toEqual({
+        success: false,
+        error: 'Not signed in.'
+      })
+      expect(await blockUser(OTHER_ID)).toEqual({
+        success: false,
+        error: 'Not signed in.'
+      })
+      expect(await unblockUser(OTHER_ID)).toEqual({
+        success: false,
+        error: 'Not signed in.'
+      })
 
       expect(mockGetFriends).not.toHaveBeenCalled()
       expect(mockGetPending).not.toHaveBeenCalled()
@@ -156,7 +171,7 @@ describe('friends hub adapter actions', () => {
     })
   })
 
-  describe('void mutations swallow errors', () => {
+  describe('mutations map lib errors', () => {
     it('does not throw when underlying lib calls reject', async () => {
       mockRespondToRequest.mockRejectedValue(new Error('db error'))
       mockRemoveFriend.mockRejectedValue(new Error('db error'))
@@ -164,11 +179,16 @@ describe('friends hub adapter actions', () => {
       mockBlockUser.mockRejectedValue(new Error('db error'))
       mockUnblockUser.mockRejectedValue(new Error('db error'))
 
-      await expect(respondToRequest(REQUEST_ID, true)).resolves.toBeUndefined()
-      await expect(removeFriend(OTHER_ID)).resolves.toBeUndefined()
-      await expect(cancelRequest(REQUEST_ID)).resolves.toBeUndefined()
-      await expect(blockUser(OTHER_ID)).resolves.toBeUndefined()
-      await expect(unblockUser(OTHER_ID)).resolves.toBeUndefined()
+      const networkError = {
+        success: false,
+        error: 'Could not reach the network. Try again.'
+      }
+
+      expect(await respondToRequest(REQUEST_ID, true)).toEqual(networkError)
+      expect(await removeFriend(OTHER_ID)).toEqual(networkError)
+      expect(await cancelRequest(REQUEST_ID)).toEqual(networkError)
+      expect(await blockUser(OTHER_ID)).toEqual(networkError)
+      expect(await unblockUser(OTHER_ID)).toEqual(networkError)
     })
   })
 
@@ -295,6 +315,7 @@ describe('friends hub adapter actions', () => {
         1,
         CALLER_ID,
         OTHER_ID,
+        undefined,
         undefined
       )
 
@@ -303,7 +324,8 @@ describe('friends hub adapter actions', () => {
         2,
         CALLER_ID,
         OTHER_ID,
-        '42'
+        '42',
+        undefined
       )
     })
   })
