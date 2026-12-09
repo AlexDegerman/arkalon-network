@@ -204,7 +204,10 @@ describe('friends', () => {
 
     const result = await respondToRequest(coreId, 'request-1', true)
 
-    expect(result).toEqual({ success: false })
+    expect(result).toEqual({
+      success: false,
+      error: 'This request is no longer available'
+    })
     expect(pool.query).toHaveBeenCalledWith(
       expect.stringContaining('initiated_by != $2'),
       ['request-1', coreId]
@@ -214,7 +217,10 @@ describe('friends', () => {
   it('rejects blocking yourself', async () => {
     const result = await blockUser(coreId, coreId)
 
-    expect(result).toEqual({ success: false })
+    expect(result).toEqual({
+      success: false,
+      error: 'You cannot block yourself'
+    })
     expect(pool.query).not.toHaveBeenCalled()
   })
 

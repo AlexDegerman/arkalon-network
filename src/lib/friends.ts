@@ -1,7 +1,7 @@
 import 'server-only'
 import pool from '@/lib/db'
 import { checkFriendsRateLimit } from '@/lib/friends/rateLimit'
-import { checkFriendLimit } from '@/lib/friendLimit'
+import { checkFriendLimit, MAX_FRIENDS } from '@/lib/friendLimit'
 
 type Friend = { coreId: string; shortId: string; nickname: string }
 
@@ -187,11 +187,17 @@ export async function sendRequest(
         return { success: false, error: 'Request already sent' }
       }
       // Mutual request -- auto-accept if both under friend limit
-      if (
-        !(await checkFriendLimit(coreId)) ||
-        !(await checkFriendLimit(targetId))
-      ) {
-        return { success: true }
+      if (!(await checkFriendLimit(coreId))) {
+        return {
+          success: false,
+          error: `You have reached the friend limit (${MAX_FRIENDS}).`
+        }
+      }
+      if (!(await checkFriendLimit(targetId))) {
+        return {
+          success: false,
+          error: 'This player has reached their friend limit.'
+        }
       }
       const accepted = await pool.query(
         `UPDATE friendships
@@ -208,7 +214,10 @@ export async function sendRequest(
   }
 
   if (!(await checkFriendLimit(coreId))) {
-    return { success: false, error: 'You have reached the friend limit (100).' }
+    return {
+      success: false,
+      error: `You have reached the friend limit (${MAX_FRIENDS}).`
+    }
   }
   if (!(await checkFriendLimit(targetId))) {
     return {
@@ -244,7 +253,7 @@ export async function respondToRequest(
   coreId: string,
   requestId: string,
   accept: boolean
-): Promise<{ success: boolean }> {
+): Promise<{ success: boolean; error?: string }> {
   if (accept) {
     const pendingReq = await pool.query<{ user_a: string; user_b: string }>(
       `SELECT user_a, user_b
@@ -256,18 +265,24 @@ export async function respondToRequest(
       [requestId, coreId]
     )
     if (pendingReq.rows.length === 0) {
-      return { success: false }
+      return { success: false, error: 'This request is no longer available' }
     }
     const otherId =
       pendingReq.rows[0].user_a === coreId
         ? pendingReq.rows[0].user_b
         : pendingReq.rows[0].user_a
 
-    if (
-      !(await checkFriendLimit(coreId)) ||
-      !(await checkFriendLimit(otherId))
-    ) {
-      return { success: false }
+    if (!(await checkFriendLimit(coreId))) {
+      return {
+        success: false,
+        error: `You have reached the friend limit (${MAX_FRIENDS}).`
+      }
+    }
+    if (!(await checkFriendLimit(otherId))) {
+      return {
+        success: false,
+        error: 'This player has reached their friend limit.'
+      }
     }
 
     const result = await pool.query(
@@ -280,7 +295,10 @@ export async function respondToRequest(
         RETURNING id`,
       [requestId, coreId]
     )
-    return { success: (result.rowCount ?? 0) > 0 }
+    if ((result.rowCount ?? 0) === 0) {
+      return { success: false, error: 'This request is no longer available' }
+    }
+    return { success: true }
   } else {
     const result = await pool.query(
       `DELETE FROM friendships
@@ -291,14 +309,17 @@ export async function respondToRequest(
         RETURNING id`,
       [requestId, coreId]
     )
-    return { success: (result.rowCount ?? 0) > 0 }
+    if ((result.rowCount ?? 0) === 0) {
+      return { success: false, error: 'This request is no longer available' }
+    }
+    return { success: true }
   }
 }
 
 export async function removeFriend(
   coreId: string,
   otherCoreId: string
-): Promise<{ success: boolean }> {
+): Promise<{ success: boolean; error?: string }> {
   const result = await pool.query(
     `DELETE FROM friendships
       WHERE user_a = LEAST($1::uuid, $2::uuid)
@@ -307,13 +328,16 @@ export async function removeFriend(
       RETURNING id`,
     [coreId, otherCoreId]
   )
-  return { success: (result.rowCount ?? 0) > 0 }
+  if ((result.rowCount ?? 0) === 0) {
+    return { success: false, error: 'You are not friends with this player' }
+  }
+  return { success: true }
 }
 
 export async function cancelRequest(
   coreId: string,
   requestId: string
-): Promise<{ success: boolean }> {
+): Promise<{ success: boolean; error?: string }> {
   const result = await pool.query(
     `DELETE FROM friendships
       WHERE id = $1
@@ -322,14 +346,19 @@ export async function cancelRequest(
       RETURNING id`,
     [requestId, coreId]
   )
-  return { success: (result.rowCount ?? 0) > 0 }
+  if ((result.rowCount ?? 0) === 0) {
+    return { success: false, error: 'This request is no longer available' }
+  }
+  return { success: true }
 }
 
 export async function blockUser(
   coreId: string,
   otherCoreId: string
-): Promise<{ success: boolean }> {
-  if (coreId === otherCoreId) return { success: false }
+): Promise<{ success: boolean; error?: string }> {
+  if (coreId === otherCoreId) {
+    return { success: false, error: 'You cannot block yourself' }
+  }
 
   try {
     await pool.query(
@@ -351,16 +380,17 @@ export async function blockUser(
       'code' in err &&
       (err as { code: string }).code === '23503'
     ) {
-      return { success: false }
+      return { success: false, error: 'Player not found' }
     }
     throw err
   }
   return { success: true }
 }
+
 export async function unblockUser(
   coreId: string,
   otherCoreId: string
-): Promise<{ success: boolean }> {
+): Promise<{ success: boolean; error?: string }> {
   const result = await pool.query(
     `DELETE FROM friendships
       WHERE user_a = LEAST($1::uuid, $2::uuid)
@@ -370,7 +400,10 @@ export async function unblockUser(
       RETURNING id`,
     [coreId, otherCoreId]
   )
-  return { success: (result.rowCount ?? 0) > 0 }
+  if ((result.rowCount ?? 0) === 0) {
+    return { success: false, error: 'This player is not blocked' }
+  }
+  return { success: true }
 }
 
 export async function getBlocked(coreId: string): Promise<Friend[]> {
