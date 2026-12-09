@@ -32,7 +32,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
 | App directory | Featured hero card + grid cards, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
 | Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
-| Friends and chat | One friend list for the whole ecosystem: add by Short ID or nickname, requests, blocks, reports and friends-only private chat, rendered by the shared `@arkalon/friends` package |
+| Friends and chat | One friend list for the whole ecosystem: add by Short ID or nickname, requests, blocks, reports, presence, private notes and friends-only private chat, rendered by the shared `@alexdegerman/arkalonfriends` package |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
 | Hype telemetry | Private HYPED or NOT INTERESTED votes that signal demand for upcoming apps |
 
@@ -63,10 +63,10 @@ In-memory sliding-window rate limits guard recovery attempts (10 per hour), iden
 Evidence: tests cover sliding-window rate limiting, real-money trigger overrides, per-IP AI limits, prompt caching and webhook dispatch.
 
 **6. A hub that other apps can depend on**
-Satellite apps call secret-protected internal endpoints (`/api/identity/provision` and `/api/identity/reroll`), so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system.
+Satellite apps call secret-protected internal endpoints, so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system.
 
 **7. One friend graph for the whole ecosystem**
-Friendships, chat and reports live only in the hub database, so a block or an unfriend applies in every app at once. The rules are enforced server-side: one row per pair, mutual requests auto-accept, blocks are invisible, chat requires an accepted friendship, and send and report limits (20/min, 5/hr) are counted in SQL so they survive restarts. All 12 routes are POST-only, verify a timing-safe secret and every UUID, and are answered with 404 at Caddy for public traffic.
+Friendships, chat and reports live only in the hub database, so a block or an unfriend applies in every app at once. The rules are enforced server-side: one row per pair, mutual requests auto-accept, a 100-friend limit, blocks are invisible, chat requires an accepted friendship, and send and report limits (20/min, 5/hr) are counted in SQL so they survive restarts. Presence is recorded per app with throttled writes. The internal friend and message endpoints are POST-only, verify a timing-safe secret and every UUID, and are answered with 404 at Caddy for public traffic.
 
 Evidence: tests cover request rules and ownership guards, friendship-gated chat and its send limit, report validation and hourly limits, and internal secret checks.
 
@@ -100,12 +100,13 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 - Discord webhooks replace email ticketing: reports land in a private Discord only the developer can open, with immediate push notifications, inline images and no deliverability or DNS to maintain.
 
 **Arkalon Friends**
-- One list across every app: the hub owns the data, the shared `@arkalon/friends` package owns the interface, and each app's own tokens theme it through a Tailwind v4 bridge.
-- Add by Short ID or nickname; an ambiguous nickname asks for the Short ID instead of guessing.
+- One list across every app: the hub owns the data, the shared `@alexdegerman/arkalonfriends` package owns the interface, and each app's own tokens theme it through a Tailwind v4 bridge. On the hub it opens as a slide-in drawer from any page.
+- Add by Short ID or nickname, up to 100 friends; an ambiguous nickname asks for the Short ID instead of guessing.
 - Send, accept, decline and cancel requests, unfriend, block and unblock. A block is silent and ends the friendship and chat.
+- Presence: online, away or offline for each friend with the app they are in, plus badges for the apps you both use.
+- Private notes per friend, unread counts on the list and a navigation badge for new requests and messages.
 - Report a player with a reason and optional details, tagged with the app it came from and reviewed manually.
-- Friends-only chat: 500 characters, 20 per minute, pages of 50, paused in a hidden tab. History is kept but readable only while friends.
-
+- Friends-only chat: 500 characters, 20 per minute, pages of 50, older messages on demand, paused in a hidden tab. History is kept but readable only while friends.
 **Cross-app beacon**
 - A collapsible widget embedded in every satellite app links to the directory, Arkalon AI and the feedback portal, and lights up when an app is new or updated, driving players from beacon to directory to patch notes to play.
 
@@ -134,7 +135,7 @@ graph TD
 
     Browser -->|Root-domain session cookie| Hub
     Hub <-->|Identity, sessions, friendships, messages, telemetry| DB
-    Apps -->|POST /api/identity/*, /api/friends/*, /api/messages/*, internal secret| Hub
+    Apps -->|Identity, friends and chat APIs, internal secret| Hub
     Hub -->|Top-3 RAG chunks, fallback chain| Gemini
     Browser --> Apps
 ```
@@ -215,13 +216,14 @@ What is mine: the design, the direction of every change, the testing, the deploy
 
 | File | Contents |
 | --- | --- |
+| [CHANGELOG.md](./CHANGELOG.md) | Notable changes by version |
 | [tests.md](./tests.md) | The full test suite breakdown |
 
 ---
 
 ## Status and roadmap
 
-The Network is live and serves as the anchor for the ecosystem. It grows as each new app joins: shared achievements and profile badges across apps, per-app knowledge for Arkalon AI as more titles launch, and cross-app telemetry through a planned stats hub.
+The Network is live and serves as the anchor for the ecosystem. It grows as each new app joins: the shared friend list arriving in each satellite app, shared achievements and profile badges across apps, per-app knowledge for Arkalon AI as more titles launch, and cross-app telemetry through a planned stats hub.
 
 ---
 
