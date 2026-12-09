@@ -1,7 +1,7 @@
 'use server'
 
 import { validateOwnership } from '@/lib/identity/validateOwnership'
-import { setCoreIdCookie, setSessionCookie } from '@/lib/identity/cookie'
+import { getCoreIdCookie, setCoreIdCookie, setSessionCookie } from '@/lib/identity/cookie'
 import {
   createCoreIdentity,
   findIdentityById,
@@ -19,6 +19,8 @@ import { getCoarseLocation } from '@/lib/geo'
 import { headers } from 'next/headers'
 import pool from '@/lib/db'
 import type { CreateIdentityResult } from '@/types/identity'
+import { hasLiveSession, issueSession } from '@/lib/identity/session'
+import { validateUuid } from '@/lib/internalAuth'
 
 export type { CreateIdentityResult }
 
@@ -48,6 +50,36 @@ export async function createCoreIdentityAction(): Promise<CreateIdentityResult> 
         }
       }
     }
+
+    // A known cookie id is never replaced with a new identity
+    const cookieCoreId = validateUuid(await getCoreIdCookie())
+    const cookieIdentity = cookieCoreId
+      ? await findIdentityById(cookieCoreId)
+      : null
+    if (cookieIdentity) {
+      // A live session elsewhere means this device must restore with the recovery code
+      if (await hasLiveSession(cookieIdentity.id)) {
+        return {
+          status: 'error',
+          message:
+            'Session expired on this device. Restore with your recovery code.'
+        }
+      }
+
+      // Reattach a returning player whose session lapsed
+      const sessionToken = await issueSession(cookieIdentity.id)
+      await setCoreIdCookie(cookieIdentity.id)
+      await setSessionCookie(sessionToken)
+      await updateLastSeen(cookieIdentity.id)
+      return {
+        status: 'existing',
+        coreId: cookieIdentity.id,
+        shortId: cookieIdentity.short_id || cookieIdentity.id.slice(0, 10),
+        nickname: cookieIdentity.nickname || 'Unknown Player',
+        recoveryCode: cookieIdentity.recovery_code
+      }
+    }
+
     const allowed = checkRateLimit(ip, 'identity_creation', 5, 60 * 60 * 1000)
     if (!allowed) {
       return { status: 'rate_limited' }

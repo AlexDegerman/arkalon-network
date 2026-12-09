@@ -7,6 +7,8 @@ import {
 } from '@/lib/identity/recoveryCode'
 import { generateNickname, generateShortId } from '@/lib/identity/nicknames'
 import pool from '@/lib/db'
+import { hasLiveSession, issueSession } from '@/lib/identity/session'
+import { validateUuid } from '@/lib/internalAuth'
 
 export async function POST(req: Request) {
   const authHeader = req.headers.get('x-internal-secret')
@@ -20,18 +22,24 @@ export async function POST(req: Request) {
       body = await req.json()
     } catch {}
 
-    if (body.coreId) {
+    const knownCoreId = validateUuid(body.coreId)
+    if (knownCoreId) {
       const existing = await pool.query(
         `SELECT id, nickname, short_id FROM core_identities WHERE id = $1`,
-        [body.coreId]
+        [knownCoreId]
       )
       if (existing.rows.length > 0) {
         const row = existing.rows[0]
+        // Reattach a returning player whose session lapsed, never while a session is live
+        const sessionToken = (await hasLiveSession(row.id))
+          ? undefined
+          : await issueSession(row.id)
         return NextResponse.json({
           success: true,
           coreId: row.id,
           nickname: row.nickname,
-          shortId: row.short_id
+          shortId: row.short_id,
+          ...(sessionToken ? { sessionToken } : {})
         })
       }
     }
