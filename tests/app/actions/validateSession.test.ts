@@ -12,6 +12,11 @@ vi.mock('@/lib/identity/coreId', () => ({
 
 import { validateOwnership } from '@/lib/identity/validateOwnership'
 import { findIdentityById, updateLastSeen } from '@/lib/identity/coreId'
+import {
+  getSessionCookie,
+  setCoreIdCookie,
+  setSessionCookie
+} from '@/lib/identity/cookie'
 
 describe('validateSessionAction', () => {
   const mockCoreId = '123e4567-e89b-12d3-a456-426614174000'

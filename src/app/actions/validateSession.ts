@@ -3,6 +3,7 @@
 import { validateOwnership } from '@/lib/identity/validateOwnership'
 import { findIdentityById, updateLastSeen } from '@/lib/identity/coreId'
 import type { SessionStatus } from '@/types/identity'
+import { getSessionCookie, setSessionCookie, setCoreIdCookie } from '@/lib/identity/cookie'
 
 export type { SessionStatus }
 
@@ -13,6 +14,11 @@ export async function validateSessionAction(): Promise<SessionStatus> {
   try {
     const result = await validateOwnership()
     if (!result.valid) return { valid: false }
+
+    // Keeps the cookies in step with the rolling session
+    const sessionToken = await getSessionCookie()
+    if (sessionToken) await setSessionCookie(sessionToken)
+    await setCoreIdCookie(result.coreId)
 
     await updateLastSeen(result.coreId)
     const identity = await findIdentityById(result.coreId)

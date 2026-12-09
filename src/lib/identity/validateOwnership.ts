@@ -7,6 +7,7 @@ import {
   hashSessionToken
 } from '@/lib/identity/recoveryCode'
 import { OwnershipResult } from '@/types/identity'
+import { extendSessionIfDue } from '@/lib/identity/session'
 
 const UuidSchema = z.string().uuid()
 
@@ -56,5 +57,6 @@ export async function validateOwnership(): Promise<OwnershipResult> {
     return { valid: false, reason: 'expired' }
   }
 
+  await extendSessionIfDue(tokenHash, row.expires_at)
   return { valid: true, coreId: row.core_id }
 }
