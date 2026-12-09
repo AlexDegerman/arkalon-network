@@ -10,13 +10,15 @@ vi.mock('@/lib/identity/coreId', () => ({
   updateLastSeen: vi.fn()
 }))
 
+vi.mock('@/lib/identity/cookie', () => ({
+  getSessionCookie: vi.fn(),
+  setCoreIdCookie: vi.fn(),
+  setSessionCookie: vi.fn()
+}))
+
 import { validateOwnership } from '@/lib/identity/validateOwnership'
 import { findIdentityById, updateLastSeen } from '@/lib/identity/coreId'
-import {
-  getSessionCookie,
-  setCoreIdCookie,
-  setSessionCookie
-} from '@/lib/identity/cookie'
+import { getSessionCookie, setCoreIdCookie, setSessionCookie } from '@/lib/identity/cookie'
 
 describe('validateSessionAction', () => {
   const mockCoreId = '123e4567-e89b-12d3-a456-426614174000'
@@ -65,6 +67,7 @@ describe('validateSessionAction', () => {
       coreId: mockCoreId
     })
     vi.mocked(findIdentityById).mockResolvedValue(mockIdentity)
+    vi.mocked(getSessionCookie).mockResolvedValue('signed-session-token')
 
     const result = await validateSessionAction()
 
@@ -76,6 +79,8 @@ describe('validateSessionAction', () => {
       recoveryCode: 'TEST-CODE-1234'
     })
     expect(updateLastSeen).toHaveBeenCalledWith(mockCoreId)
+    expect(setSessionCookie).toHaveBeenCalledWith('signed-session-token')
+    expect(setCoreIdCookie).toHaveBeenCalledWith(mockCoreId)
   })
 
   it('returns valid false and logs error when an exception occurs', async () => {
