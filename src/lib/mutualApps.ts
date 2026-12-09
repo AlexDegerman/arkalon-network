@@ -1,7 +1,9 @@
 import 'server-only'
 import pool from '@/lib/db'
 
-// core_identities does not persist per-app registrations, so presence is used as a proxy
+// The hub is excluded because every player uses it
+const HUB_APP = 'network'
+
 export async function getMutualApps(
   coreId: string,
   friendCoreIds: string[]
@@ -10,10 +12,13 @@ export async function getMutualApps(
   if (friendCoreIds.length === 0) return map
 
   const result = await pool.query<{ core_id: string; app: string }>(
-    `SELECT core_id, app
-    FROM presence
-    WHERE core_id = ANY($1::uuid[])`,
-    [[coreId, ...friendCoreIds]]
+    `SELECT
+      core_id,
+      app
+    FROM presence_apps
+    WHERE core_id = ANY($1::uuid[])
+      AND app <> $2`,
+    [[coreId, ...friendCoreIds], HUB_APP]
   )
 
   const callerApps = new Set<string>()
