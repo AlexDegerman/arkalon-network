@@ -1,5 +1,15 @@
 export const NEWS_ITEMS = [
   {
+    id: 'v1.2-friends-list',
+    date: 'December 9, 2026',
+    title: 'Friends List Is Here!',
+    notes: [
+      'Friends List: Add friends by Short ID or nickname, see who is online and which Arkalon app they are in, and keep a private note on each friend.',
+      'Private Chat: Message your friends from the FRIENDS button, with a badge showing new requests and unread messages. Block or report anyone who bothers you.',
+      'Coming to More Apps: RPS League, Arkalon Daily and Arkalon Laboratories are getting the same friend list in upcoming updates, so your friends follow you across Arkalon.'
+    ]
+  },
+  {
     id: 'v1.1-directory-redesign',
     date: 'December 6, 2026',
     title: 'App Directory Redesigned!',
