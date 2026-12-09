@@ -1,7 +1,8 @@
 'use client'
 import Link from 'next/link'
 import { Newspaper, Bot, MessageSquare, Users } from 'lucide-react'
-import { useFriendsBadge } from '@/components/friends/FriendsBadgeProvider'
+import { getSummary } from '@/lib/friendsSummary'
+import { useFriendsSummary } from '@alexdegerman/arkalonfriends'
 
 const NAV_ITEMS = [
   { href: '/news', label: 'NEWS', Icon: Newspaper },
@@ -11,14 +12,16 @@ const NAV_ITEMS = [
 ] as const
 
 export function DirectoryNav() {
-  const pendingCount = useFriendsBadge()
+  const { total, incomingRequests, unreadMessages } =
+    useFriendsSummary(getSummary)
+  const badgeAriaLabel = `${incomingRequests} friend requests, ${unreadMessages} unread messages`
 
   return (
     <div className="flex items-center gap-2">
       {NAV_ITEMS.map(({ href, label, Icon }) => {
         const isFriends = href === '/friends'
-        const hasBadge = isFriends && pendingCount > 0
-        const badgeLabel = pendingCount > 9 ? '9+' : String(pendingCount)
+        const hasBadge = isFriends && total > 0
+        const badgeLabel = total > 9 ? '9+' : String(total)
 
         return (
           <Link
@@ -41,7 +44,7 @@ export function DirectoryNav() {
                     backgroundColor: 'var(--status-maintenance)',
                     color: '#ffffff'
                   }}
-                  aria-label={`${pendingCount} pending friend request${pendingCount === 1 ? '' : 's'}`}
+                  aria-label={badgeAriaLabel}
                 >
                   {badgeLabel}
                 </span>
@@ -55,7 +58,7 @@ export function DirectoryNav() {
                   backgroundColor: 'var(--status-maintenance)',
                   color: '#ffffff'
                 }}
-                aria-label={`${pendingCount} pending friend request${pendingCount === 1 ? '' : 's'}`}
+                aria-label={badgeAriaLabel}
               >
                 {badgeLabel}
               </span>

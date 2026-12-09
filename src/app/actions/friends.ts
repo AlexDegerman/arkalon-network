@@ -273,14 +273,3 @@ export async function reportPresence(isInteraction: boolean): Promise<void> {
     await upsertPresence(coreId, APP_SOURCE, isInteraction)
   } catch {}
 }
-
-export async function getPendingCount(): Promise<number> {
-  const coreId = await resolveCoreId()
-  if (!coreId) return 0
-  try {
-    const pending = await libGetPending(coreId)
-    return pending.incoming.length
-  } catch {
-    return 0
-  }
-}

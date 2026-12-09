@@ -68,7 +68,6 @@ import {
   reportUser,
   getMessages,
   sendMessage,
-  getPendingCount,
   markRead,
   reportPresence,
   setNote
@@ -151,7 +150,6 @@ describe('friends hub adapter actions', () => {
       expect(mockUnblockUser).not.toHaveBeenCalled()
       expect(await reportPresence(true)).toBeUndefined()
       expect(await markRead(OTHER_ID, '10')).toBeUndefined()
-      expect(await getPendingCount()).toBe(0)
       expect(await setNote(OTHER_ID, 'note')).toEqual({
         success: false,
         error: 'Not signed in.'
@@ -205,7 +203,6 @@ describe('friends hub adapter actions', () => {
       await expect(getMessages(OTHER_ID)).rejects.toThrow('history fail')
       await expect(reportPresence(true)).resolves.toBeUndefined()
       await expect(markRead(OTHER_ID, '10')).resolves.toBeUndefined()
-      expect(await getPendingCount()).toBe(0)
     })
   })
 
