@@ -10,7 +10,7 @@
     "test:run": "vitest run"
   },
   "dependencies": {
-    "@alexdegerman/arkalonfriends": "^0.3.0",
+    "@alexdegerman/arkalonfriends": "0.3.1",
     "@google/generative-ai": "^0.24.1",
     "@tailwindcss/postcss": "4.3.3",
     "geoip-lite": "^1.4.10",
