@@ -26,7 +26,8 @@ async function areFriends(
 export async function getHistory(
   coreId: string,
   otherCoreId: string,
-  afterId?: string
+  afterId?: string,
+  beforeId?: string
 ): Promise<{ allowed: boolean; messages: ChatMessage[] }> {
   if (!(await areFriends(coreId, otherCoreId))) {
     return { allowed: false, messages: [] }
@@ -43,6 +44,29 @@ export async function getHistory(
        ORDER BY id ASC
        LIMIT 50`,
       [coreId, otherCoreId, afterId]
+    )
+  } else if (beforeId) {
+    result = await pool.query(
+      `SELECT
+        id,
+        sender_id,
+        body,
+        created_at
+      FROM (
+        SELECT
+          id,
+          sender_id,
+          body,
+          created_at
+        FROM messages
+        WHERE user_a = LEAST($1::uuid, $2::uuid)
+          AND user_b = GREATEST($1::uuid, $2::uuid)
+          AND id < $3::bigint
+        ORDER BY id DESC
+        LIMIT 50
+      ) sub
+      ORDER BY id ASC`,
+      [coreId, otherCoreId, beforeId]
     )
   } else {
     result = await pool.query(

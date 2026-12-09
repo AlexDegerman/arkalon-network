@@ -10,7 +10,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    let body: { coreId?: string; otherCoreId?: string; afterId?: string } = {}
+    let body: {
+      coreId?: string
+      otherCoreId?: string
+      afterId?: string
+      beforeId?: string
+    } = {}
     try {
       body = await req.json()
     } catch {}
@@ -21,8 +26,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
     }
 
-    if (body.afterId !== undefined && body.afterId !== null) {
+    const hasAfter = body.afterId !== undefined && body.afterId !== null
+    const hasBefore = body.beforeId !== undefined && body.beforeId !== null
+
+    // Only one paging direction per request
+    if (hasAfter && hasBefore) {
+      return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+    }
+
+    if (hasAfter) {
       if (typeof body.afterId !== 'string' || !DIGITS_RE.test(body.afterId)) {
+        return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
+      }
+    }
+
+    if (hasBefore) {
+      if (typeof body.beforeId !== 'string' || !DIGITS_RE.test(body.beforeId)) {
         return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
       }
     }
@@ -30,7 +49,8 @@ export async function POST(req: Request) {
     const result = await getHistory(
       coreId,
       otherCoreId,
-      body.afterId || undefined
+      body.afterId || undefined,
+      body.beforeId || undefined
     )
     return NextResponse.json(result)
   } catch (err) {
