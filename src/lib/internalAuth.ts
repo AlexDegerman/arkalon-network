@@ -13,6 +13,8 @@ export function checkInternalSecret(req: Request): boolean {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
+export const APP_SLUG_RE = /^[a-z0-9-]{1,32}$/
+
 export function validateUuid(value: unknown): string | null {
   if (typeof value !== 'string') return null
   const lower = value.toLowerCase()

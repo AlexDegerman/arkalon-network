@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server'
-import { checkInternalSecret, validateUuid } from '@/lib/internalAuth'
+import {
+  APP_SLUG_RE,
+  checkInternalSecret,
+  validateUuid
+} from '@/lib/internalAuth'
 import { upsertPresence } from '@/lib/presence'
 
 export async function POST(req: Request) {
@@ -14,16 +18,16 @@ export async function POST(req: Request) {
     } catch {}
 
     const coreId = validateUuid(body.coreId)
+    const app = typeof body.app === 'string' ? body.app.trim() : ''
     if (
       !coreId ||
-      typeof body.app !== 'string' ||
-      !body.app.trim() ||
+      !APP_SLUG_RE.test(app) ||
       typeof body.isInteraction !== 'boolean'
     ) {
       return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
     }
 
-    await upsertPresence(coreId, body.app.trim(), body.isInteraction)
+    await upsertPresence(coreId, app, body.isInteraction)
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('[API /friends/presence/heartbeat]', err)

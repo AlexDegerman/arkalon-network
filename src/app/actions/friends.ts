@@ -2,7 +2,6 @@
 
 import { validateOwnership } from '@/lib/identity/validateOwnership'
 import {
-  getFriends as libGetFriends,
   getPending as libGetPending,
   sendRequest as libSendRequest,
   respondToRequest as libRespondToRequest,
@@ -12,20 +11,12 @@ import {
   unblockUser as libUnblockUser,
   getBlocked as libGetBlocked
 } from '@/lib/friends'
+import { getEnrichedFriends } from '@/lib/friendsList'
 import { getHistory, sendMessage as libSendMessage } from '@/lib/messages'
 import { reportUser as libReportUser } from '@/lib/reports'
-import {
-  getPresenceForUsers,
-  upsertPresence,
-  PresenceInfo,
-  PresenceStatus
-} from '@/lib/presence'
-import { getMutualApps } from '@/lib/mutualApps'
-import {
-  getUnreadCounts,
-  markRead as libMarkRead
-} from '@/lib/messageReadCursors'
-import { getNotesBatch, setNote as libSetNote } from '@/lib/friendNotes'
+import { upsertPresence, PresenceInfo, PresenceStatus } from '@/lib/presence'
+import { markRead as libMarkRead } from '@/lib/messageReadCursors'
+import { setNote as libSetNote } from '@/lib/friendNotes'
 import { MAX_FRIENDS } from '@/lib/friendLimit'
 
 const APP_SOURCE = 'network'
@@ -86,26 +77,7 @@ export async function getFriends(): Promise<{
 }> {
   const coreId = await resolveCoreId()
   if (!coreId) return { friends: [], meta: { limit: MAX_FRIENDS, count: 0 } }
-
-  const baseFriends = await libGetFriends(coreId)
-  const friendIds = baseFriends.map((f) => f.coreId)
-
-  const [presenceMap, mutualAppsMap, unreadMap, notesMap] = await Promise.all([
-    getPresenceForUsers(friendIds),
-    getMutualApps(coreId, friendIds),
-    getUnreadCounts(coreId, friendIds),
-    getNotesBatch(coreId, friendIds)
-  ])
-
-  const friends: EnrichedFriend[] = baseFriends.map((f) => ({
-    ...f,
-    presence: presenceMap.get(f.coreId) ?? null,
-    mutualApps: mutualAppsMap.get(f.coreId) ?? [],
-    unreadCount: unreadMap.get(f.coreId) ?? 0,
-    note: notesMap.get(f.coreId) ?? ''
-  }))
-
-  return { friends, meta: { limit: MAX_FRIENDS, count: baseFriends.length } }
+  return getEnrichedFriends(coreId)
 }
 
 export async function getPending(): Promise<{

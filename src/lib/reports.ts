@@ -1,5 +1,6 @@
 import 'server-only'
 import pool from '@/lib/db'
+import { APP_SLUG_RE } from './internalAuth';
 
 const VALID_REASONS = [
   'harassment',
@@ -8,7 +9,6 @@ const VALID_REASONS = [
   'cheating',
   'other'
 ] as const
-const SOURCE_RE = /^[a-z0-9-]{1,32}$/
 
 export async function reportUser(
   coreId: string,
@@ -56,7 +56,7 @@ export async function reportUser(
 
   // Clean source
   let cleanSource = 'unknown'
-  if (source && typeof source === 'string' && SOURCE_RE.test(source)) {
+  if (source && typeof source === 'string' && APP_SLUG_RE.test(source)) {
     cleanSource = source
   }
 

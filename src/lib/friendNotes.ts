@@ -1,20 +1,6 @@
 import 'server-only'
 import pool from '@/lib/db'
 
-export async function getNote(
-  coreId: string,
-  friendCoreId: string
-): Promise<string> {
-  const result = await pool.query<{ note: string }>(
-    `SELECT note
-    FROM friend_notes
-    WHERE core_id = $1::uuid
-      AND friend_core_id = $2::uuid`,
-    [coreId, friendCoreId]
-  )
-  return result.rows[0]?.note ?? ''
-}
-
 export async function setNote(
   coreId: string,
   friendCoreId: string,
