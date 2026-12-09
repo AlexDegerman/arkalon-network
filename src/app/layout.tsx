@@ -81,6 +81,7 @@ export default function RootLayout({
         <div className="metallic-sheen" aria-hidden="true" />
         <UtmTracker />
         <IdentityBootstrap />
+        <MusicBootstrap />
         <FriendsBridge />
         {children}
       </body>

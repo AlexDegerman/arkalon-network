@@ -1,6 +1,6 @@
 import 'server-only'
 import pool from '@/lib/db'
-import { APP_SLUG_RE } from './internalAuth';
+import { APP_SLUG_RE } from '@/lib/internalAuth'
 
 const VALID_REASONS = [
   'harassment',

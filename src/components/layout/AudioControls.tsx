@@ -10,15 +10,11 @@ import {
   SkipBack,
   SkipForward
 } from 'lucide-react'
-import { useMusicStore, BGM_TRACKS, initBGM } from '@/app/stores/musicStore'
+import { useMusicStore, BGM_TRACKS } from '@/app/stores/musicStore'
 
 export function AudioControls() {
   const [isOpen, setIsOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    initBGM()
-  }, [])
 
   const isPlaying = useMusicStore((s) => s.isPlaying)
   const isMuted = useMusicStore((s) => s.isMuted)
@@ -51,7 +47,7 @@ export function AudioControls() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Audio controls"
-        className="p-1.5 sm:p-2 rounded-md transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 hover:text-(--text-primary) hover:bg-(--bg-surface) cursor-pointer"
+        className="p-1.5 sm:p-2 rounded-md transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 hover:text-text-primary hover:bg-(--bg-surface) cursor-pointer"
         style={
           {
             color:

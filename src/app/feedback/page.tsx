@@ -461,7 +461,7 @@ export default function FeedbackPage() {
       <div className="flex items-center justify-between gap-3 mb-5 shrink-0">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 hover:bg-(--bg-surface-hover) cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 hover:bg-bg-elevated cursor-pointer"
           style={{
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
@@ -610,7 +610,7 @@ export default function FeedbackPage() {
               type="button"
               onClick={() => setTranscriptOpen((prev) => !prev)}
               aria-expanded={transcriptOpen}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left transition-colors cursor-pointer hover:bg-(--bg-surface-hover)"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left transition-colors cursor-pointer hover:bg-bg-elevated"
             >
               <Sparkles
                 size={12}
@@ -769,7 +769,7 @@ export default function FeedbackPage() {
             type="button"
             onClick={toggleEmail}
             aria-expanded={emailOpen}
-            className="flex items-center gap-2 rounded-md border px-3 py-2.5 text-left transition-colors cursor-pointer hover:bg-(--bg-surface-hover)"
+            className="flex items-center gap-2 rounded-md border px-3 py-2.5 text-left transition-colors cursor-pointer hover:bg-bg-elevated"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-default)'

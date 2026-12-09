@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { Newspaper, Bot, MessageSquare, Users } from 'lucide-react'
-import { getSummary } from '@/lib/friendsSummary'
+import { getSummary } from '@/app/actions/friends'
 import { useFriendsSummary } from '@alexdegerman/arkalonfriends'
 
 const NAV_ITEMS = [
@@ -27,7 +27,7 @@ export function DirectoryNav() {
           <Link
             key={href}
             href={href}
-            className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[0.75rem] font-semibold tracking-wider transition-colors duration-150 border hover:bg-(--bg-surface-hover) cursor-pointer"
+            className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[0.75rem] font-semibold tracking-wider transition-colors duration-150 border hover:bg-bg-elevated cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-default)',

@@ -5,7 +5,7 @@
 @theme inline {
   --color-surface-card: var(--bg-surface);
   --color-surface-panel: var(--bg-surface);
-  --color-bg-elevated: var(--bg-primary);
+  --color-bg-elevated: var(--bg-surface-hover);
   --color-border-default: var(--border-default);
   --color-border-subtle: var(--border-default);
   --color-text-primary: var(--text-primary);
@@ -24,6 +24,8 @@
     --border-active: #2a2a3a;
     --accent-network: #6366f1;
     --accent-network-dim: #4f46e5;
+    --accent: var(--accent-network);
+    --text-on-accent: #ffffff;
     --status-online: #22c55e;
     --status-development: #f59e0b;
     --status-coming-soon: #6b7280;

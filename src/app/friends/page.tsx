@@ -4,11 +4,11 @@ import { FriendsPanel } from '@/components/friends/FriendsPanel'
 
 export default function FriendsPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-3 sm:px-4 pt-3 pb-6 sm:py-5 min-h-dvh flex flex-col">
+    <main className="mx-auto w-full max-w-4xl px-3 sm:px-4 pt-3 pb-6 sm:py-5 min-h-dvh flex flex-col">
       <div className="flex items-center justify-between gap-3 mb-5 shrink-0">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 hover:bg-(--bg-surface-hover) cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 hover:bg-bg-elevated cursor-pointer"
           style={{
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
