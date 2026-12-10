@@ -58,6 +58,24 @@ export const REGISTRY: ArkalonApp[] = [
     badge: { type: 'new', id: 'labs-v1.0' }
   },
   {
+    slug: 'nexus',
+    name: 'Arkalon Nexus',
+    logoUrl: '/app/nexus.svg',
+    previewMediaUrl: '/nexus.mp4',
+    fullVideoUrl: '/nexus.mp4',
+    screenshotUrl: '/nexus-poster.jpg',
+    shortDescription:
+      'Live ecosystem stats: players, hours played and milestones across Arkalon apps.',
+    extendedDescription:
+      'A public, anonymous stats dashboard for the whole Arkalon ecosystem. See unique players, collective hours played, per-app totals, 30 day trends, an hourly activity pulse and community milestones. There are no names and no rankings: every number is an aggregate with a written definition.',
+    status: 'online',
+    categories: ['analytics', 'telemetry', 'community', 'ecosystem'],
+    route: 'https://nexus.rpsleague.fi',
+    ctaLabel: 'VIEW STATS',
+    public: true,
+    badge: { type: 'new', id: 'nexus-v1.0' }
+  },
+  {
     slug: 'farms',
     name: 'Arkalon Farms',
     shortDescription:
@@ -140,21 +158,6 @@ export const REGISTRY: ArkalonApp[] = [
     ctaLabel: 'COMING SOON',
     public: true,
     badge: { type: null, id: 'dungeons-v1.0' }
-  },
-  {
-    slug: 'nexus',
-    name: 'Arkalon Nexus',
-    logoUrl: '/app/nexus.svg',
-    shortDescription:
-      'Live ecosystem stats: players, hours played and milestones across Arkalon apps.',
-    extendedDescription:
-      'A public, anonymous stats dashboard for the whole Arkalon ecosystem. See unique players, collective hours played, per-app totals, 30 day trends, an hourly activity pulse and community milestones. There are no names and no rankings: every number is an aggregate with a written definition.',
-    status: 'online',
-    categories: ['analytics', 'telemetry', 'community', 'ecosystem'],
-    route: 'https://nexus.rpsleague.fi',
-    ctaLabel: 'VIEW STATS',
-    public: true,
-    badge: { type: 'new', id: 'nexus-v1.0' }
   },
   {
     slug: 'party',

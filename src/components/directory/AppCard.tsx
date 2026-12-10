@@ -12,6 +12,8 @@ import { TrailerModal } from '../modals/TrailerModal'
 type Props = {
   app: ArkalonApp
   featured?: boolean
+  // Full-row card with the spotlight layout, without the featured badge
+  wide?: boolean
   index?: number
 }
 
@@ -35,7 +37,13 @@ const APP_TITLE_STYLES: Record<string, string> = {
   dispatch: 'title-dispatch'
 }
 
-function AppCardInner({ app, featured = false, index = 0 }: Props) {
+function AppCardInner({
+  app,
+  featured = false,
+  wide = false,
+  index = 0
+}: Props) {
+  const isWide = featured || wide
   const [badgeVisible, setBadgeVisible] = useState(false)
   const [trailerOpen, setTrailerOpen] = useState(false)
 
@@ -65,8 +73,8 @@ function AppCardInner({ app, featured = false, index = 0 }: Props) {
   return (
     <article
       className={`w-full rounded-lg border overflow-hidden transition-all duration-300 group hover:z-10 ${
-        featured ? 'lg:grid lg:grid-cols-[3fr_2fr]' : 'hover:scale-[1.02]'
-      }`}
+        isWide ? 'lg:grid lg:grid-cols-[3fr_2fr]' : 'hover:scale-[1.02]'
+      } ${wide && !featured ? 'sm:col-span-2' : ''}`}
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-default)',
@@ -92,12 +100,12 @@ function AppCardInner({ app, featured = false, index = 0 }: Props) {
         className={`relative ${app.fullVideoUrl ? 'cursor-pointer group/media' : ''}`}
         onClick={app.fullVideoUrl ? () => setTrailerOpen(true) : undefined}
       >
-        <GamePreview app={app} featured={featured} />
+        <GamePreview app={app} featured={isWide} />
 
         {/* Bottom gradient fade for depth */}
         {app.previewOrientation !== 'portrait' && (
           <div
-            className={`absolute bottom-0 inset-x-0 h-16 pointer-events-none z-1 ${featured ? 'lg:hidden' : ''}`}
+            className={`absolute bottom-0 inset-x-0 h-16 pointer-events-none z-1 ${isWide ? 'lg:hidden' : ''}`}
             style={{
               background:
                 'linear-gradient(to top, var(--bg-surface), transparent)'
@@ -147,7 +155,7 @@ function AppCardInner({ app, featured = false, index = 0 }: Props) {
       {/* Card body */}
       <div
         className={`px-4 py-3.5 flex flex-col gap-2.5 relative ${
-          featured ? 'lg:px-8 lg:py-6 lg:justify-center lg:gap-4' : ''
+          isWide ? 'lg:px-8 lg:py-6 lg:justify-center lg:gap-4' : ''
         }`}
         style={{
           background:
@@ -161,13 +169,13 @@ function AppCardInner({ app, featured = false, index = 0 }: Props) {
               src={app.logoUrl}
               alt=""
               aria-hidden="true"
-              width={featured ? 32 : 26}
-              height={featured ? 32 : 26}
-              className={`${featured ? 'size-8' : 'size-6.5'} shrink-0 rounded-md`}
+              width={isWide ? 32 : 26}
+              height={isWide ? 32 : 26}
+              className={`${isWide ? 'size-8' : 'size-6.5'} shrink-0 rounded-md`}
             />
           )}
           <h3
-            className={`${featured ? 'text-[1.25rem]' : 'text-[1.0625rem]'} font-black leading-snug tracking-wide ${APP_TITLE_STYLES[app.slug] ?? ''}`}
+            className={`${isWide ? 'text-[1.25rem]' : 'text-[1.0625rem]'} font-black leading-snug tracking-wide ${APP_TITLE_STYLES[app.slug] ?? ''}`}
           >
             {app.name.toUpperCase()}
           </h3>
@@ -209,11 +217,11 @@ function AppCardInner({ app, featured = false, index = 0 }: Props) {
         {/* Description */}
         <p
           className={`text-[0.8125rem] leading-relaxed ${
-            featured ? 'lg:text-[0.9375rem]' : ''
+            isWide ? 'lg:text-[0.9375rem]' : ''
           }`}
           style={{ color: 'var(--text-secondary)' }}
         >
-          {featured && app.extendedDescription ? (
+          {isWide && app.extendedDescription ? (
             <>
               <span className="lg:hidden">{app.shortDescription}</span>
               <span className="hidden lg:inline">

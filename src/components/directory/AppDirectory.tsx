@@ -5,9 +5,15 @@ import { PUBLIC_APPS } from '@/lib/registry/apps'
 import { GENRE_FILTERS } from '@/constants/genres'
 import { AppCard } from './AppCard'
 import { DirectoryNav } from './DirectoryNav'
+import { ArkalonApp } from '@/types/registry'
 
 const FEATURED_SLUG = 'labs'
 const SHOW_GENRE_FILTERS: boolean = false
+
+// Landscape previews are cropped in a half-width card, so they get a full row
+function hasLandscapeVideo(app: ArkalonApp): boolean {
+  return Boolean(app.previewMediaUrl) && app.previewOrientation !== 'portrait'
+}
 
 export function AppDirectory() {
   const [activeCategory, setActiveCategory] = useState<string>('all')
@@ -115,7 +121,12 @@ export function AppDirectory() {
         {filteredApps
           .filter((a) => a.slug !== FEATURED_SLUG)
           .map((app, i) => (
-            <AppCard key={app.slug} app={app} index={i + 1} />
+            <AppCard
+              key={app.slug}
+              app={app}
+              wide={hasLandscapeVideo(app)}
+              index={i + 1}
+            />
           ))}
       </section>
 
