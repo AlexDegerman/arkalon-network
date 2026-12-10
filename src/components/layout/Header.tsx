@@ -29,7 +29,7 @@ export function Header() {
               type="button"
               onClick={() => setSettingsPanelOpen(true)}
               aria-label="Open settings"
-              className="p-1.5 sm:p-2 rounded-md transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 hover:text-(--text-primary) hover:bg-(--bg-surface) cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-md transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 hover:text-text-primary hover:bg-(--bg-surface) cursor-pointer"
               style={
                 {
                   color: 'var(--text-muted)',

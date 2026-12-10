@@ -5,7 +5,7 @@ export type AppStatus =
   | 'maintenance'
   | 'private'
 
-export type CtaLabel = 'PLAY HERE' | 'OPEN APP' | 'COMING SOON'
+export type CtaLabel = 'PLAY HERE' | 'OPEN APP' | 'COMING SOON' | 'VIEW STATS'
 
 export type InterestVote = 'hyped' | 'not_interested'
 

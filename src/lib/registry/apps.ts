@@ -142,15 +142,15 @@ export const REGISTRY: ArkalonApp[] = [
     slug: 'nexus',
     name: 'Arkalon Nexus',
     shortDescription:
-      'Live community stats from every Arkalon game, all in one place.',
+      'Live ecosystem stats: players, hours played and milestones across Arkalon apps.',
     extendedDescription:
-      'See the whole Arkalon community at a glance: matches played, puzzles solved, total hours spent across every game, and much more. Interactive charts update live and show anonymous community totals, never individual players.',
-    status: 'coming_soon',
-    categories: ['analytics', 'stats', 'community'],
+      'A public, anonymous stats dashboard for the whole Arkalon ecosystem. See unique players, collective hours played, per-app totals, 30 day trends, an hourly activity pulse and community milestones. There are no names and no rankings: every number is an aggregate with a written definition.',
+    status: 'online',
+    categories: ['analytics', 'telemetry', 'community', 'ecosystem'],
     route: 'https://nexus.rpsleague.fi',
-    ctaLabel: 'COMING SOON',
+    ctaLabel: 'VIEW STATS',
     public: true,
-    badge: { type: null, id: 'nexus-v1.0' }
+    badge: { type: 'new', id: 'nexus-v1.0' }
   },
   {
     slug: 'party',
