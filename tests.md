@@ -20,7 +20,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 ## 🖥️ Frontend Test Coverage
 
 - **App Directory**: Verifies rendering of public apps, featured hero placement for Arkalon Labs vs. the directory grid, top navigation links, and ecosystem stats counters.
-- **App Card**: Tests rendering of app metadata, featured badge and extended description, development and coming-soon states, and opening/closing the full-video trailer modal from both the `WATCH FULL` button and preview area clicks.
+- **App Card**: Tests rendering of app metadata, featured badge and extended description, development and coming-soon states, opening/closing the full-video trailer modal from both the `WATCH FULL` button and preview area clicks, and the app logo before the title with and without `logoUrl`.
 - **Hype Selector**: Tests optimistic UI updates, active state toggling (hyped vs not_interested vs null), and loading state placeholders during server action submission.
 - **Status Badge**: Tests correct color coding and text rendering for 'online', 'development', and 'coming_soon' statuses.
 - **Feedback Form**: Tests form rendering, dynamic category visibility, contextual placeholders, the anonymous identity strip and its Anonymous fallback, the opt-in email disclosure that clears on close, app-agnostic quick starters, AI report handoff (Arkalon Network routing, attached transcript, reasons sent exactly once), send-another reset, server action submission, status transitions, and pending submission states.
@@ -47,7 +47,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Server Actions**: 5 test files covering identity, session, and interest operations
 - **AI & RAG Utilities**: 2 test files covering retriever scoring, knowledge chunk mapping, and AI query operations
 - **Lib Utilities**: 5 test files covering cookie, coreId, rateLimit, recoveryCode, and validateOwnership
-- **Registry**: 1 test file covering app registry fields and public filtering
+- **Registry**: 1 test file covering app registry fields, public filtering, and a logo on every online app
 - **Components**: 11 test files covering directory, navigation, settings, layout, modals, and Arkalon AI components
 - **Feedback Page**: 1 test file covering the anonymous form, email disclosure, quick starters, and AI report handoff
 - **State Management**: 1 test file for UI store

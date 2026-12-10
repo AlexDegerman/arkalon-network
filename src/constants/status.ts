@@ -31,5 +31,6 @@ export const STATUS_FILLED: Record<AppStatus, boolean> = {
 export const CTA_DISABLED: Record<CtaLabel, boolean> = {
   'PLAY HERE': false,
   'OPEN APP': false,
+  'VIEW STATS': false,
   'COMING SOON': true
 }

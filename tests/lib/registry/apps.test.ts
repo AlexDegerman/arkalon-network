@@ -49,4 +49,10 @@ describe('App Registry', () => {
     )
     expect(foundApp).toBeUndefined()
   })
+
+  it('gives every online app a logo from the app folder', () => {
+    REGISTRY.filter((app) => app.status === 'online').forEach((app) => {
+      expect(app.logoUrl).toMatch(/^\/app\//)
+    })
+  })
 })

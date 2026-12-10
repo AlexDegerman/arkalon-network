@@ -5,6 +5,7 @@ export const REGISTRY: ArkalonApp[] = [
     slug: 'rps',
     previewOrientation: 'portrait',
     name: 'RPS League',
+    logoUrl: '/app/rps.png',
     shortDescription:
       'A new Rock Paper Scissors match every 5 seconds. Call the winner, chase streaks, and raid world bosses with everyone online.',
     extendedDescription:
@@ -23,6 +24,7 @@ export const REGISTRY: ArkalonApp[] = [
     slug: 'daily',
     previewOrientation: 'portrait',
     name: 'Arkalon Daily',
+    logoUrl: '/app/daily.svg',
     shortDescription:
       'Five quick puzzles a day, the same for everyone. One shot each, then see how you rank.',
     extendedDescription:
@@ -40,6 +42,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'labs',
     name: 'Arkalon Labs',
+    logoUrl: '/app/labs.svg',
     shortDescription:
       'Sci-fi incremental management game with nested prestige, research, challenges, and 10^1000 scaling.',
     extendedDescription:
@@ -141,6 +144,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'nexus',
     name: 'Arkalon Nexus',
+    logoUrl: '/app/nexus.svg',
     shortDescription:
       'Live ecosystem stats: players, hours played and milestones across Arkalon apps.',
     extendedDescription:

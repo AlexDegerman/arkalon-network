@@ -4,8 +4,10 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   devIndicators: false,
+  agentRules: false,
   serverExternalPackages: ['geoip-lite'],
   experimental: {
+    agentUpgrade: false,
     serverActions: {
       bodySizeLimit: '6mb'
     }

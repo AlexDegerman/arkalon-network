@@ -19,6 +19,7 @@ export interface ArkalonApp {
   previewMediaUrl?: string
   fullVideoUrl?: string
   screenshotUrl?: string
+  logoUrl?: string
   previewOrientation?: 'landscape' | 'portrait'
   route: string
   ctaLabel: CtaLabel

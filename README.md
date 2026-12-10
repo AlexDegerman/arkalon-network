@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity and social APIs for satellite apps |
-| Quality | 228 Vitest tests across 30 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Quality | 231 Vitest tests across 30 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -30,7 +30,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | --- | --- |
 | Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
 | Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
-| App directory | Featured hero card + grid cards, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
+| App directory | Featured hero card + grid cards with app logos, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
 | Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
 | Friends and chat | One friend list for the whole ecosystem: add by Short ID or nickname, requests, blocks, reports, presence, private notes and friends-only private chat, rendered by the shared `@alexdegerman/arkalonfriends` package |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
@@ -63,7 +63,7 @@ In-memory sliding-window rate limits guard recovery attempts (10 per hour), iden
 Evidence: tests cover sliding-window rate limiting, real-money trigger overrides, per-IP AI limits, prompt caching and webhook dispatch.
 
 **6. A hub that other apps can depend on**
-Satellite apps call secret-protected internal endpoints, so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system.
+Satellite apps call secret-protected internal endpoints, so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system. For Arkalon Nexus, the public stats dashboard, the hub serves an aggregate-only stats route with player, friendship and message counts, plus fire-and-forget counters for answered AI questions and nickname rerolls that never affect the request they count.
 
 **7. One friend graph for the whole ecosystem**
 Friendships, chat and reports live only in the hub database, so a block or an unfriend applies in every app at once. The rules are enforced server-side: one row per pair, mutual requests auto-accept, a 100-friend limit, blocks are invisible, chat requires an accepted friendship, and send and report limits (20/min, 5/hr) are counted in SQL so they survive restarts. Presence is recorded per app with throttled writes. The internal friend and message endpoints are POST-only, verify a timing-safe secret and every UUID, and are answered with 404 at Caddy for public traffic.
@@ -86,7 +86,7 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 - A Report action on every answer from the first turn, plus a feedback link under the terminal, so a suspected bad answer can be flagged with its exact transcript attached.
 
 **App directory**
-- Featured hero card alongside a two-column grid with live muted autoplaying preview loops and ecosystem status counts.
+- Featured hero card alongside a two-column grid with live muted autoplaying preview loops and ecosystem status counts. Live apps show their logo beside the title.
 - Status lifecycle per app (`ONLINE`, `IN DEV`, `COMING SOON`, `MAINTENANCE`, `PRIVATE`) with matching call-to-action states and `NEW` / `UPDATED` badges that dismiss once opened.
 - Full-video modal (`WATCH FULL` or clicking a preview) with auto-playing video, timeline scrubbing, background music pause/resume while playing, and cross-browser fullscreen with mobile landscape orientation lock.
 - Silent hype telemetry: votes are private and counts are never shown publicly, to avoid bandwagon bias.
@@ -153,15 +153,15 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-228 Vitest tests across 30 test files (details in [tests.md](./tests.md)):
+231 Vitest tests across 30 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
 | Server actions (5 files) | Identity creation and recovery, session validation, interest telemetry, friends actions |
 | AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, prompt caching |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
-| Registry (1 file) | App registry fields and public filtering |
-| Components (11 files) | Directory, navigation badge, app cards, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
+| Registry (1 file) | App registry fields, public filtering and logos on every live app |
+| Components (11 files) | Directory, navigation badge, app cards and logos, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
 | Feedback page (1 file) | Anonymous identity strip, email disclosure, quick starters, AI report handoff, reason toggles, submission states |
 | State (1 file) | UI store and popup queue |
 | Friends and messaging (5 files) | Friend graph rules and ownership guards, friend summary, mutual apps, friendship-gated chat, abuse report validation |
@@ -203,7 +203,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 209 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 231 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.
@@ -224,7 +224,7 @@ What is mine: the design, the direction of every change, the testing, the deploy
 
 ## Status and roadmap
 
-The Network is live and serves as the anchor for the ecosystem. It grows as each new app joins: the shared friend list arriving in each satellite app, shared achievements and profile badges across apps, per-app knowledge for Arkalon AI as more titles launch, and cross-app telemetry through a planned stats hub.
+The Network is live and serves as the anchor for the ecosystem. It grows as each new app joins: the shared friend list arriving in each satellite app, shared achievements and profile badges across apps, per-app knowledge for Arkalon AI as more titles launch, and cross-app telemetry through Arkalon Nexus, the public stats dashboard.
 
 ---
 

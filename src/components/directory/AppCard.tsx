@@ -156,6 +156,16 @@ function AppCardInner({ app, featured = false, index = 0 }: Props) {
       >
         {/* Title */}
         <div className="flex items-center gap-2 flex-wrap">
+          {app.logoUrl && (
+            <img
+              src={app.logoUrl}
+              alt=""
+              aria-hidden="true"
+              width={featured ? 32 : 26}
+              height={featured ? 32 : 26}
+              className={`${featured ? 'size-8' : 'size-6.5'} shrink-0 rounded-md`}
+            />
+          )}
           <h3
             className={`${featured ? 'text-[1.25rem]' : 'text-[1.0625rem]'} font-black leading-snug tracking-wide ${APP_TITLE_STYLES[app.slug] ?? ''}`}
           >

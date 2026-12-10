@@ -123,4 +123,18 @@ describe('AppCard', () => {
       screen.queryByRole('button', { name: /watch full/i })
     ).not.toBeInTheDocument()
   })
+
+  it('renders the app logo before the title when logoUrl is set', () => {
+    const { container } = render(
+      <AppCard app={{ ...mockApp, logoUrl: '/app/rps.png' }} />
+    )
+    expect(
+      container.querySelector('img[src="/app/rps.png"]')
+    ).toBeInTheDocument()
+  })
+
+  it('renders no logo when logoUrl is omitted', () => {
+    const { container } = render(<AppCard app={mockApp} />)
+    expect(container.querySelector('img[src^="/app/"]')).not.toBeInTheDocument()
+  })
 })
