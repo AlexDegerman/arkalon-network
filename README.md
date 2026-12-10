@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity and social APIs for satellite apps |
-| Quality | 209 Vitest tests across 29 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Quality | 228 Vitest tests across 30 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -153,18 +153,19 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-209 Vitest tests across 29 test files (details in [tests.md](./tests.md)):
+228 Vitest tests across 30 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
-| Server actions (5 files) | Identity creation and recovery, session validation, interest telemetry |
+| Server actions (5 files) | Identity creation and recovery, session validation, interest telemetry, friends actions |
 | AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, prompt caching |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
 | Registry (1 file) | App registry fields and public filtering |
-| Components (10 files) | Directory, app cards, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
+| Components (11 files) | Directory, navigation badge, app cards, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
 | Feedback page (1 file) | Anonymous identity strip, email disclosure, quick starters, AI report handoff, reason toggles, submission states |
 | State (1 file) | UI store and popup queue |
-| Friends and messaging (3 files) | Friend graph rules and ownership guards, friendship-gated chat, abuse report validation |
+| Friends and messaging (5 files) | Friend graph rules and ownership guards, friend summary, mutual apps, friendship-gated chat, abuse report validation |
+| Friends API routes (1 file) | Internal friends and messages POST routes, secret auth, payload validation, and error mapping |
 | Internal auth (1 file) | Constant-time internal secret checks and UUID validation |
 
 - **CI** (`ci.yml`): `tsc --noEmit`, the test suite and a production build on pushes to `develop` and pull requests to `main`.

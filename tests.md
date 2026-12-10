@@ -8,6 +8,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Session Validation**: Verifies HMAC token verification, cookie matching, database session lookup, and expiration handling.
 - **Interest Telemetry**: Tests private vote submission, upsert logic, vote removal, and retrieval of user interest states.
 - **AI Actions**: Validates AI query submission, multi-turn schema parsing, real-money trigger overrides, IP sliding-window rate limiting, prompt caching, and Discord webhook dispatch.
+- **Friends Actions**: Validates session-bound caller identity, signed-out defaults, getter error rethrowing, mutation error mapping and domain failure passthrough, invalid UUID and cursor rejection, `beforeId` forwarding, and presence reporting.
 - **Security Utilities**: Validates recovery code generation format, session token signing, constant-time verification, and sliding-window rate limiting.
 
 ## 🤖 AI & RAG Intelligence Test Coverage
@@ -29,14 +30,17 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Arkalon AI Terminal**: Verifies suggestion pill execution, adaptive view height, 3-turn sequence enforcement, response rendering, terminal reset functionality, and the per-answer Report action from turn 1 that hands the exact question and answer to the feedback form.
 - **Recovery Code Entry**: Tests input formatting (auto-lowercase), validation feedback, and submission trigger.
 - **Header**: Tests rendering of the settings toggle button, automatic on-arrival identity provisioning, and navigation elements.
+- **Directory Nav**: Tests friends badge visibility at zero, combined request and unread message counts with accessible labels, and the `9+` cap at 10 or more.
 - **UI Store**: Tests popup queue management and settings panel state transitions.
 
 ## 🤝 Friends, Messages & Moderation Test Coverage
-- **Friend Graph**: Tests incoming/outgoing request split by initiator, short ID fallback lookup, self-add and self-block rejection, ambiguous nickname handling, blocked-pair privacy, mutual request auto-accept, and the unique-constraint race on simultaneous requests.
+- **Friend Graph**: Tests incoming/outgoing request split by initiator, short ID fallback lookup, self-add and self-block rejection, ambiguous nickname handling, blocked-pair privacy, mutual request auto-accept, friend limit enforcement on mutual and accepted requests, skipping limit checks on declines, unavailable-request and non-friend removal errors, foreign-key handling on block, and the unique-constraint race on simultaneous requests.
 - **Request Ownership**: Verifies a player cannot accept their own outgoing request and can only remove blocks they created.
-- **Direct Messages**: Tests the friendship gate on history and sending, cursor pagination with `afterId`, empty and oversized body rejection, the 20-per-minute database send limit, and body trimming on insert.
+- **Direct Messages**: Tests the friendship gate on history and sending for both cursor directions, cursor pagination with `afterId` and `beforeId`, empty and oversized body rejection, the 20-per-minute database send limit, and body trimming on insert.
+- **Friends Summary & Mutual Apps**: Tests incoming request and unread message count aggregation with accepted-friendship filtering, empty-row zero fallbacks, and mutual app discovery excluding `'network'`.
 - **Abuse Reports**: Tests self-report and invalid reason rejection, unknown target handling, the 5-per-hour report limit, detail truncation to 500 characters, and source sanitization.
 - **Internal Service Auth**: Tests constant-time internal secret matching, missing header and unset secret rejection, and UUID normalization for every friends and messages route.
+- **Friends & Messages API Routes**: Tests `x-internal-secret` enforcement, malformed `requestId` and dual-cursor 400 responses, domain failures returned on HTTP 200, enriched vs. plain friend list responses, heartbeat app slug validation, and 500 error handling.
 
 ## 📊 Coverage Summary
 
@@ -44,8 +48,9 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **AI & RAG Utilities**: 2 test files covering retriever scoring, knowledge chunk mapping, and AI query operations
 - **Lib Utilities**: 5 test files covering cookie, coreId, rateLimit, recoveryCode, and validateOwnership
 - **Registry**: 1 test file covering app registry fields and public filtering
-- **Components**: 10 test files covering directory, settings, layout, modals, and Arkalon AI components
+- **Components**: 11 test files covering directory, navigation, settings, layout, modals, and Arkalon AI components
 - **Feedback Page**: 1 test file covering the anonymous form, email disclosure, quick starters, and AI report handoff
 - **State Management**: 1 test file for UI store
-- **Friends & Messaging**: 3 test files covering the friend graph, direct message gating, and abuse report validation
+- **Friends & Messaging**: 5 test files covering the friend graph, friend summary, mutual apps, direct message gating, and abuse report validation
+- **Friends API Routes**: 1 test file covering internal friends and messages POST routes
 - **Internal Auth**: 1 test file covering the internal service secret and UUID validation
