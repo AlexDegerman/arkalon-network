@@ -1,5 +1,16 @@
 export const NEWS_ITEMS = [
   {
+    id: 'v1.3-nexus-launch',
+    date: 'December 10, 2026',
+    title: 'Arkalon Nexus is Live!',
+    notes: [
+      'Ecosystem Stats: See how many players the Arkalon universe has, how many hours have been played and which game they went to, all on one live page.',
+      'Every App at a Glance: Totals, 14-day activity, an hourly pulse of what just happened and community milestones for Network, RPS League, Daily and Laboratories, with a detail page for each app.',
+      'Anonymous by Design: No names, no leaderboards and no player lookups. Every number is a community total with a plain-language definition.',
+      'Directory Logos: Live apps now show their logo next to the title. Open Nexus from the directory with VIEW STATS.'
+    ]
+  },
+  {
     id: 'v1.2-friends-list',
     date: 'December 9, 2026',
     title: 'Friends List Is Here!',

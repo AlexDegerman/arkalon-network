@@ -2,6 +2,15 @@
 
 All notable changes to Arkalon Network are documented here, newest first.
 
+## 1.3.0 - 2026-12-10
+
+### Added
+
+- Arkalon Nexus stats contract: an internal, secret-protected endpoint that returns aggregate counts only (identities, 24-hour and 7-day activity, new identities, accepted friendships, messages sent, answered AI questions and nickname rerolls). No identifiers, nicknames or message content leave the hub, and public requests are answered with 404 at the proxy.
+- Event counters for answered Arkalon AI questions (real-money override, cached and generated answers) and nickname rerolls. Increments are fire-and-forget, so a failed write never changes the original request.
+- App logos beside the title on directory cards and the featured card, from a new optional registry field.
+- Tests for logo rendering on app cards and for a logo on every online app in the registry.
+
 ## 1.2.0 - 2026-12-09
 
 ### Added
