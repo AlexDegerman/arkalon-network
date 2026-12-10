@@ -13,7 +13,9 @@ const {
   mockUnblockUser,
   mockGetHistory,
   mockSendMessage,
-  mockReportUser
+  mockReportUser,
+  mockGetSummary,
+  mockUpsertPresence
 } = vi.hoisted(() => ({
   mockValidateOwnership: vi.fn(),
   mockGetFriends: vi.fn(),
@@ -27,7 +29,9 @@ const {
   mockUnblockUser: vi.fn(),
   mockGetHistory: vi.fn(),
   mockSendMessage: vi.fn(),
-  mockReportUser: vi.fn()
+  mockReportUser: vi.fn(),
+  mockGetSummary: vi.fn(),
+  mockUpsertPresence: vi.fn()
 }))
 
 vi.mock('@/lib/identity/validateOwnership', () => ({
@@ -55,10 +59,23 @@ vi.mock('@/lib/reports', () => ({
   reportUser: mockReportUser
 }))
 
+vi.mock('@/lib/friendsSummary', () => ({
+  getSummary: mockGetSummary
+}))
+
+vi.mock('@/lib/presence', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/presence')>()
+  return {
+    ...actual,
+    upsertPresence: mockUpsertPresence
+  }
+})
+
 import {
   getFriends,
   getPending,
   getBlocked,
+  getSummary,
   sendRequest,
   respondToRequest,
   removeFriend,
@@ -98,6 +115,11 @@ describe('friends hub adapter actions', () => {
       })
       expect(await getPending()).toEqual({ incoming: [], outgoing: [] })
       expect(await getBlocked()).toEqual([])
+      expect(await getBlocked()).toEqual([])
+      expect(await getSummary()).toEqual({
+        incomingRequests: 0,
+        unreadMessages: 0
+      })
       expect(await getMessages(OTHER_ID)).toEqual({
         allowed: false,
         messages: []
@@ -139,6 +161,7 @@ describe('friends hub adapter actions', () => {
       expect(mockGetFriends).not.toHaveBeenCalled()
       expect(mockGetPending).not.toHaveBeenCalled()
       expect(mockGetBlocked).not.toHaveBeenCalled()
+      expect(mockGetSummary).not.toHaveBeenCalled()
       expect(mockGetHistory).not.toHaveBeenCalled()
       expect(mockSendRequest).not.toHaveBeenCalled()
       expect(mockReportUser).not.toHaveBeenCalled()
@@ -191,15 +214,17 @@ describe('friends hub adapter actions', () => {
   })
 
   describe('getters rethrow lib errors', () => {
-    it('rethrows errors from getFriends, getPending, getBlocked, and getMessages', async () => {
+    it('rethrows errors from getFriends, getPending, getBlocked, getSummary, and getMessages', async () => {
       mockGetFriends.mockRejectedValue(new Error('friends fail'))
       mockGetPending.mockRejectedValue(new Error('pending fail'))
       mockGetBlocked.mockRejectedValue(new Error('blocked fail'))
+      mockGetSummary.mockRejectedValue(new Error('summary fail'))
       mockGetHistory.mockRejectedValue(new Error('history fail'))
 
       await expect(getFriends()).rejects.toThrow('friends fail')
       await expect(getPending()).rejects.toThrow('pending fail')
       await expect(getBlocked()).rejects.toThrow('blocked fail')
+      await expect(getSummary()).rejects.toThrow('summary fail')
       await expect(getMessages(OTHER_ID)).rejects.toThrow('history fail')
       await expect(reportPresence(true)).resolves.toBeUndefined()
       await expect(markRead(OTHER_ID, '10')).resolves.toBeUndefined()
@@ -243,6 +268,26 @@ describe('friends hub adapter actions', () => {
         success: true,
         message: msg
       })
+    })
+
+    it('passes a lib failure result with an error string through unchanged', async () => {
+      mockSendRequest.mockResolvedValue({
+        success: false,
+        error: 'Already friends'
+      })
+
+      expect(await sendRequest('SwiftFox')).toEqual({
+        success: false,
+        error: 'Already friends'
+      })
+    })
+
+    it('returns Invalid request. for an invalid id without calling the lib', async () => {
+      expect(await removeFriend('not-a-uuid')).toEqual({
+        success: false,
+        error: 'Invalid request.'
+      })
+      expect(mockRemoveFriend).not.toHaveBeenCalled()
     })
   })
 
@@ -302,9 +347,16 @@ describe('friends hub adapter actions', () => {
 
       await sendMessage(OTHER_ID, 'hi')
       expect(mockSendMessage).toHaveBeenCalledWith(CALLER_ID, OTHER_ID, 'hi')
+
+      await reportPresence(true)
+      expect(mockUpsertPresence).toHaveBeenCalledWith(
+        CALLER_ID,
+        'network',
+        true
+      )
     })
 
-    it('omits afterId on initial getMessages load and forwards it when set', async () => {
+    it('omits afterId on initial getMessages load and forwards cursors when set', async () => {
       mockGetHistory.mockResolvedValue({ allowed: true, messages: [] })
 
       await getMessages(OTHER_ID)
@@ -324,6 +376,27 @@ describe('friends hub adapter actions', () => {
         '42',
         undefined
       )
+
+      await getMessages(OTHER_ID, undefined, '42')
+      expect(mockGetHistory).toHaveBeenNthCalledWith(
+        3,
+        CALLER_ID,
+        OTHER_ID,
+        undefined,
+        '42'
+      )
+    })
+
+    it('denies getMessages with both cursors or a non-digit cursor without calling getHistory', async () => {
+      expect(await getMessages(OTHER_ID, '10', '20')).toEqual({
+        allowed: false,
+        messages: []
+      })
+      expect(await getMessages(OTHER_ID, 'abc')).toEqual({
+        allowed: false,
+        messages: []
+      })
+      expect(mockGetHistory).not.toHaveBeenCalled()
     })
   })
 })
