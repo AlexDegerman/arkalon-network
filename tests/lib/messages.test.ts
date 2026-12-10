@@ -17,13 +17,15 @@ describe('messages', () => {
     vi.clearAllMocks()
   })
 
-  it('denies history when the players are not friends', async () => {
+  it('denies history when the players are not friends for both cursor directions', async () => {
     vi.mocked(pool.query).mockResolvedValue({ rowCount: 0, rows: [] } as any)
 
-    const result = await getHistory(coreId, otherId)
+    const afterResult = await getHistory(coreId, otherId, '41')
+    const beforeResult = await getHistory(coreId, otherId, undefined, '41')
 
-    expect(result).toEqual({ allowed: false, messages: [] })
-    expect(pool.query).toHaveBeenCalledTimes(1)
+    expect(afterResult).toEqual({ allowed: false, messages: [] })
+    expect(beforeResult).toEqual({ allowed: false, messages: [] })
+    expect(pool.query).toHaveBeenCalledTimes(2)
   })
 
   it('reads forward from the cursor id and maps message rows', async () => {
@@ -49,6 +51,26 @@ describe('messages', () => {
     expect(pool.query).toHaveBeenNthCalledWith(
       2,
       expect.stringContaining('AND id > $3'),
+      [coreId, otherId, '41']
+    )
+  })
+
+  it('reads backward from beforeId using id < $3', async () => {
+    vi.mocked(pool.query)
+      .mockResolvedValueOnce({ rowCount: 1, rows: [] } as any)
+      .mockResolvedValueOnce({
+        rows: [
+          { id: '40', sender_id: otherId, body: 'older', created_at: createdAt }
+        ]
+      } as any)
+
+    const result = await getHistory(coreId, otherId, undefined, '41')
+
+    expect(result.allowed).toBe(true)
+    expect(result.messages).toHaveLength(1)
+    expect(pool.query).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('id < $3'),
       [coreId, otherId, '41']
     )
   })

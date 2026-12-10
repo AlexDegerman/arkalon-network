@@ -5,6 +5,7 @@ vi.mock('@/lib/friends/rateLimit', () => ({
 }))
 
 vi.mock('@/lib/friendLimit', () => ({
+  MAX_FRIENDS: 100,
   checkFriendLimit: vi.fn().mockResolvedValue(true)
 }))
 vi.mock('@/lib/db', () => ({
@@ -14,10 +15,12 @@ vi.mock('@/lib/db', () => ({
 }))
 import pool from '@/lib/db'
 import { checkFriendsRateLimit } from '@/lib/friends/rateLimit'
+import { checkFriendLimit } from '@/lib/friendLimit'
 import {
   getPending,
   sendRequest,
   respondToRequest,
+  removeFriend,
   blockUser,
   unblockUser
 } from '@/lib/friends'
@@ -32,6 +35,7 @@ describe('friends', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(checkFriendsRateLimit).mockReturnValue(true)
+    vi.mocked(checkFriendLimit).mockResolvedValue(true)
   })
 
   it('separates incoming and outgoing requests by initiator', async () => {
@@ -183,6 +187,42 @@ describe('friends', () => {
     )
   })
 
+  it('rejects a mutual request when the caller is at the friend limit', async () => {
+    vi.mocked(checkFriendLimit).mockResolvedValueOnce(false)
+    vi.mocked(pool.query)
+      .mockResolvedValueOnce({ rows: [targetRow] } as any)
+      .mockResolvedValueOnce({
+        rows: [{ id: 'request-1', status: 'pending', initiated_by: otherId }]
+      } as any)
+
+    const result = await sendRequest(coreId, nickname)
+
+    expect(result).toEqual({
+      success: false,
+      error: 'You have reached the friend limit (100).'
+    })
+    expect(pool.query).toHaveBeenCalledTimes(2)
+  })
+
+  it('rejects a mutual request when the other player is at the friend limit', async () => {
+    vi.mocked(checkFriendLimit)
+      .mockResolvedValueOnce(true)
+      .mockResolvedValueOnce(false)
+    vi.mocked(pool.query)
+      .mockResolvedValueOnce({ rows: [targetRow] } as any)
+      .mockResolvedValueOnce({
+        rows: [{ id: 'request-1', status: 'pending', initiated_by: otherId }]
+      } as any)
+
+    const result = await sendRequest(coreId, nickname)
+
+    expect(result).toEqual({
+      success: false,
+      error: 'This player has reached their friend limit.'
+    })
+    expect(pool.query).toHaveBeenCalledTimes(2)
+  })
+
   it('returns already sent when a simultaneous insert conflicts', async () => {
     vi.mocked(pool.query)
       .mockResolvedValueOnce({ rows: [targetRow] } as any)
@@ -214,6 +254,56 @@ describe('friends', () => {
     )
   })
 
+  it('rejects accepting a request when the caller is at the friend limit', async () => {
+    vi.mocked(checkFriendLimit).mockResolvedValueOnce(false)
+    vi.mocked(pool.query).mockResolvedValueOnce({
+      rows: [{ user_a: coreId, user_b: otherId }]
+    } as any)
+
+    const result = await respondToRequest(coreId, 'request-1', true)
+
+    expect(result).toEqual({
+      success: false,
+      error: 'You have reached the friend limit (100).'
+    })
+    expect(pool.query).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns unavailable when accepting a request that is no longer pending', async () => {
+    vi.mocked(pool.query)
+      .mockResolvedValueOnce({
+        rows: [{ user_a: coreId, user_b: otherId }]
+      } as any)
+      .mockResolvedValueOnce({ rowCount: 0, rows: [] } as any)
+
+    const result = await respondToRequest(coreId, 'request-1', true)
+
+    expect(result).toEqual({
+      success: false,
+      error: 'This request is no longer available'
+    })
+  })
+
+  it('does not check the friend limit when declining a request', async () => {
+    vi.mocked(pool.query).mockResolvedValue({ rowCount: 1, rows: [] } as any)
+
+    const result = await respondToRequest(coreId, 'request-1', false)
+
+    expect(result).toEqual({ success: true })
+    expect(checkFriendLimit).not.toHaveBeenCalled()
+  })
+
+  it('returns an error when removeFriend deletes no row', async () => {
+    vi.mocked(pool.query).mockResolvedValue({ rowCount: 0, rows: [] } as any)
+
+    const result = await removeFriend(coreId, otherId)
+
+    expect(result).toEqual({
+      success: false,
+      error: 'You are not friends with this player'
+    })
+  })
+
   it('rejects blocking yourself', async () => {
     const result = await blockUser(coreId, coreId)
 
@@ -222,6 +312,19 @@ describe('friends', () => {
       error: 'You cannot block yourself'
     })
     expect(pool.query).not.toHaveBeenCalled()
+  })
+
+  it('returns Player not found when blockUser hits a 23503 error', async () => {
+    vi.mocked(pool.query).mockRejectedValueOnce(
+      Object.assign(new Error('foreign key violation'), { code: '23503' })
+    )
+
+    const result = await blockUser(coreId, otherId)
+
+    expect(result).toEqual({
+      success: false,
+      error: 'Player not found'
+    })
   })
 
   it('only removes blocks you created', async () => {
