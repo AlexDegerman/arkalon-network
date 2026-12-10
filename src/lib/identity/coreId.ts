@@ -1,5 +1,6 @@
 import 'server-only'
 import pool from '@/lib/db'
+import { incrementNexusCounter } from '@/lib/nexusCounters'
 import { CoreIdentityRow } from '@/types/identity'
 
 export async function createCoreIdentity(
@@ -73,6 +74,7 @@ export async function updateNickname(
     `UPDATE core_identities SET nickname = $1, last_seen_at = now() WHERE id = $2`,
     [nickname, coreId]
   )
+  incrementNexusCounter('nickname_rerolls')
 }
 
 export async function updateIdentityLocation(

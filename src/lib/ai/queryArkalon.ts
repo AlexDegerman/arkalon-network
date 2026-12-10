@@ -13,6 +13,7 @@ import { validateOwnership } from '@/lib/identity/validateOwnership'
 import { findIdentityById, updateIdentityLocation } from '@/lib/identity/coreId'
 import { isBanned } from '@/lib/bans'
 import { getCoarseLocation } from '../geo'
+import { incrementNexusCounter } from '@/lib/nexusCounters'
 
 const MessageSchema = z.object({
   role: z.enum(['user', 'assistant']),
@@ -51,6 +52,7 @@ export async function queryArkalonAction(
     const latestMessage = parsed.data[parsed.data.length - 1].content.trim()
 
     if (hasRealMoneyIntent(latestMessage)) {
+      incrementNexusCounter('ai_queries')
       return {
         status: 'success',
         response: REAL_MONEY_OVERRIDE,
@@ -130,6 +132,7 @@ export async function queryArkalonAction(
           authReason
         }).catch(() => {})
 
+        incrementNexusCounter('ai_queries')
         return {
           status: 'success',
           response: cached.response,
@@ -170,6 +173,7 @@ export async function queryArkalonAction(
       })
     })().catch(() => {})
 
+    incrementNexusCounter('ai_queries')
     return { status: 'success', response, source }
   } catch (err) {
     console.error('[queryArkalonAction]', err)
