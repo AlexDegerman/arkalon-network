@@ -699,6 +699,12 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
       'omega sphere',
       'dyson swarm',
       'allocation',
+      'allocation slider',
+      'activate construction',
+      'ar requirement',
+      '200 ar',
+      'held ar',
+      'resonance gate',
       'construction cost',
       'spacetime siphon'
     ],

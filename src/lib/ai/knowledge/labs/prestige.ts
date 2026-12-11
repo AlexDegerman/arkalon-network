@@ -32,6 +32,7 @@ The first Singular Synthesis awards Relic 3 (Zero-Point Dynamo).
 Tier II and Tier III zero your AR balance but first bank your counted AR (unspent + spent) as a permanent Resonance Memory floor. The passive Arkalon Resonance multiplier never drops below that floor again, and the memory only ever increases across resets. The confirmation screen displays the exact floor being kept.
 --- PASSIVE ARKALON RESONANCE ENGINE ---
 - Counted AR = unspent AR + AR already spent on upgrades, floored by Resonance Memory, then capped. Spending AR never weakens the bonus.
+- Held AR is only your unspent balance, and shop purchases reduce it. The Arkalon Matrix Mirror gate reads held AR (200 unspent at activation), so spending below 200 locks the Mirror even though the passive bonus is unchanged.
 - Base cap is 500 counted AR, raised by +500 per Harmonic Resonance Cap level (10 levels, maximum 5,500).
 - Each counted AR grants +10% global RP output. Super-Symmetry adds another +10% per counted AR and Node E5 adds +0.5% per counted AR.
 - Strength scaling: O_INF adds +5% per level, Node O7 adds +1% per prestige completed across all three tiers, and AC2 challenge tiers add +20% each to AR upgrade effectiveness.
