@@ -5,6 +5,7 @@ import { KnowledgeChunk } from '@/types/ai'
 import { ecosystemInfo } from '../knowledge/network/ecosystem'
 import { identitySystem } from '../knowledge/network/identity'
 import { networkFaq } from '../knowledge/network/faq'
+import { friendsInfo } from '../knowledge/network/friends'
 
 // RPS League Knowledge
 import { matchResolution } from '../knowledge/rpsleague/matchResolution'
@@ -173,7 +174,33 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
     ],
     content: networkFaq
   },
-
+  {
+    id: 'network:friends',
+    appSlug: 'network',
+    title: 'Arkalon Friends, Chat & Presence',
+    keywords: [
+      'friends',
+      'friend list',
+      'add friend',
+      'friend request',
+      'unfriend',
+      'block',
+      'blocked',
+      'unblock',
+      'report player',
+      'chat',
+      'message',
+      'unread',
+      'presence',
+      'away',
+      'mutual apps',
+      'friend notes',
+      'friend limit',
+      'friends drawer'
+    ],
+    content: friendsInfo
+  },
+  
   // --- RPS LEAGUE ---
   {
     id: 'rps:match-resolution',
@@ -523,8 +550,6 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
     title: 'Arkalon Labs Synthesizers',
     keywords: [
       'synthesizers',
-      'synthesizer',
-      'resonance synthesizer',
       'dust condenser',
       'sub-space dredger',
       'cosmic telemetry array',

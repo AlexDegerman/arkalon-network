@@ -22,7 +22,7 @@ CRITICAL DEVELOPMENT STATUS RULES:
 
 1. ARKALON NETWORK (The Central Hub)
   - Purpose: Master portal, application directory, and Arkalon Core identity management (Portal Hub, not a playable game).
-  - Features: Procedural nickname generation/reroll, encrypted recovery access, silent hype voting.
+  - Features: Procedural nickname generation/reroll, encrypted recovery access, silent hype voting, and the shared Arkalon Friends list with presence and private chat.
   - Status: ONLINE (Portal Hub - Live at https://network.rpsleague.fi)
 
 2. RPS LEAGUE

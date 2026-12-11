@@ -57,7 +57,7 @@ Separate flat cost discounts: Node R1 cuts the first Server Cluster and Quantum 
 - Each generator has 6 visual evolution stages at 1/10/25/50/100/250 units owned.
 --- VISIBILITY & UNLOCK GATES ---
 - The first 5 tiers are always visible. Higher tiers appear once owned, once lifetime RP reaches their base cost, or when within 2 tiers of the highest owned generator.
-- The Stasis Chamber panel previews the next hidden generator with its cost and time-to-afford estimate.
+- The Expansion Bay panel previews the next hidden generator with its cost and time-to-afford estimate.
 - 10 Research Desks unlock the Research Matrix; 10 Server Clusters unlock Generator Modules; 25 Server Clusters plus 10 Quantum Computers unlock Excavation probe assembly.
 --- CHALLENGE INTERACTIONS ---
 - SC1 Manual Labor: only tiers 1-3 available. Reward doubles tier 1-3 base output per tier (compounding) plus +5% global RP per tier.

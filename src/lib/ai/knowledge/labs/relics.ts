@@ -49,10 +49,10 @@ Relic 9 is excavation-exclusive. Each completed non-safe scan rolls its sector's
 - Once owned, further Relic 9 rolls convert into bonus Dust: 75 (Unstable), 200 (Void), 500 (Singularity), 1,200 (Omega), scaled by probe speed overflow.
 - Relic 4 pity is tracked separately: 1% per completed research node, guaranteed on the 25th.
 --- LOADOUT PRESETS ---
-Three memory banks appear once 4 or more relics are discovered: P1 Speedrun, P2 Deep Idle, P3 Surge Hunter. Saving stores your current socket order; loading re-equips it in one click, skipping any relic you no longer have and never duplicating one across slots. Presets are the fastest way to rebuild after a Tier II or III reset empties your sockets.
+Three memory banks appear once 4 or more relics are discovered: P1 Speedrun, P2 Deep Idle, P3 Surge Hunter. Saving stores your current socket order; loading re-equips it in one click, skipping any relic you no longer have and never duplicating one across slots. Presets swap whole configurations in one click for speedrun, idle, or surge builds.
 --- PERSISTENCE & CHALLENGES ---
-- Unlocked relics, levels, presets, and Artifact Dust survive Tier I, Tier II, and Tier III prestiges.
-- Tier II and Tier III empty every socket while keeping the collection intact.
+- Unlocked relics, levels, equipped sockets, presets, and Artifact Dust survive Tier I, Tier II, and Tier III prestiges.
+- No prestige tier empties your sockets; Tier II and Tier III keep the equipped loadout exactly as it was.
 - SC11 (Relic Vacuum) and EC4 (The Final Observation) disable relics: sockets cannot be changed and all relic effects are inactive for the run.
 - AC6 (Relic Dependency) replaces base generator output with 2% per equipped relic level, so an empty loadout produces zero RP. Each AC6 completion grants +1 free level to every unlocked relic and unlocks Auto-Equip Relic.
 - AC2 and EC1 disable prestige upgrades, which removes the Relic Resonance and Relic Preservation scaling but not the relics themselves.
@@ -65,8 +65,8 @@ Q: Which relics should a new Director socket first?
 A: Arkalon's Left Eye is free and accelerates the Arkalon branch, and Infinite Ledger cheapens your first five generators permanently. Fill all three sockets early, since even a Level 1 relic beats an empty slot.
 Q: Is stacking one class worth it?
 A: Three matching relics give +35% effect strength and +10% output to that generator class, which usually beats three unrelated relics. Two matching is a good midpoint while your collection is small.
-Q: Why did my sockets empty after prestige?
-A: Tier II and Tier III clear sockets but keep every relic and level. Save your favorite configuration to a preset and reload it in one click.
+Q: Do my equipped relics survive prestige?
+A: Yes. Sockets, levels, presets, and Dust persist through all three tiers, and loadout presets still let you swap full configurations in one click.
 Q: How do I farm Artifact Dust for upgrades?
 A: Buy Dust Condensers in the Synthesizers tab (the second tab beside Generators in Facility Equipment) as soon as the vault unlocks, add Sub-Space Dredgers with Excavation, and push your run Era for the +50%-per-Era multiplier. Omega Horizon probes pay the largest single Dust sums.
 `

@@ -35,4 +35,5 @@ Your identity is recognized automatically across every Arkalon application in th
 - Identity Creation: Maximum 5 new identities per hour.
 - Recovery Attempts: Maximum 10 per hour.
 - Arkalon AI Queries: 5 per minute, with longer cooldowns for repeated excess.
+- Generated Arkalon AI answers also have daily caps: 15 per visitor and 80 site-wide, resetting at 00:00 UTC. Cached answers do not count against them.
 `

@@ -64,10 +64,10 @@ A: No. Challenges are isolated side runs using lossless snapshots. Your main run
 Q: What carries into challenges?
 A: Permanent module levels, prestige upgrades, unlocked relics, achievements, past challenge rewards, and completed megaprojects, except where the specific challenge disables that system. Prestige starter bonuses and retained research are suppressed inside challenge runs.
 Q: What is the Mutator Sandbox?
-A: Unlocked by completing EC4, it lets you compose custom restriction sets from Manual Labor, Blind Research, Relic Vacuum, Chronal Freeze, and Stable Reality with a custom RP goal from 10^20 to 10^155. Sandbox runs record completions and best RP but grant no permanent facility rewards.
+A: Unlocked by completing EC4, it lets you compose custom restriction sets from Manual Labor, Blind Research, Relic Vacuum, Chronal Freeze, and Stable Reality with a custom RP goal from 10^20 to 10^150. Sandbox runs record completions and best RP but grant no permanent facility rewards.
 --- RELICS, DUST & EXCAVATION ---
 Q: Do relics reset on prestige?
-A: No. Unlocked relics, levels, presets, and Artifact Dust persist through all three prestige tiers. Tier II and Tier III empty your sockets but keep the collection, so use Loadout Presets to re-equip in one click.
+A: No. Unlocked relics, levels, equipped sockets, presets, and Artifact Dust persist through all three prestige tiers. Loadout Presets remain available for swapping full configurations in one click.
 Q: How do I farm Artifact Dust?
 A: Buy Dust Condensers (10,000 RP each, +1 Dust/min) in the Synthesizers tab, the second tab beside Generators in the Facility Equipment panel. The tab appears once Relics & Artifacts unlocks, which requires resolving your first anomaly or completing Node O1. Dust income scales with run Era, Dyson Swarm levels, and the Relic Master achievement; Sub-Space Dredgers and Excavation probe scans add more. Dust upgrades relics and powers the Particle Collider.
 Q: How do I get the Void Compass relic?
@@ -87,7 +87,7 @@ A: 1-9 and 0 buy generators 1-10, Shift+1-0 buy generators 11-20, B cycles the b
 Q: How do I change number formatting?
 A: Settings then Number Format toggles between Suffix notation such as 1.50M and 3.40T and Scientific notation such as 1.50e6 and 3.40e12. This affects display only, and the underlying BigInt values are identical.
 Q: How do I unlock more interface themes?
-A: Electric Cyan is the default. Matrix Green unlocks at first Tier I prestige, Vaporwave at 10 anomalies resolved, Solar Amber at first Tier II prestige, and Absolute Void at first Tier III prestige. Themes are purely cosmetic.
+A: Electric Cyan is the default. Matrix Green unlocks at first Tier I prestige, Vaporwave at 10 anomalies resolved, Solar Amber at first Tier II prestige, and Silver Monolith at first Tier III prestige. Themes are purely cosmetic.
 Q: Do automation systems run offline?
 A: Only the research queue auto-advance and probe auto-relaunch are simulated offline. Auto-buy, auto-upgrade, and auto-prestige execute only while the game is open.
 --- TROUBLESHOOTING ---

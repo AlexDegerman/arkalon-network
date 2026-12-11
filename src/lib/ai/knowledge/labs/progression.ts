@@ -53,9 +53,9 @@ TIER II — TIMELINE SEVERANCE (CF — Chronal Fractures)
 - Gate: Chronos Array megaproject complete + 10^35 lifetime RP.
 - Grants: Chronal Fractures (CF).
 - Resets: Everything Tier I resets, plus AR balance, infinite research
-  levels, synthesizers, and equipped relics (relics remain unlocked).
+levels, and synthesizers. Equipped relic sockets persist.
 - Keeps: Standard research (C1-O10), AR/CF shop upgrades, Resonance
-  Memory AR floor, completed megaprojects, relics, operations.
+Memory AR floor, completed megaprojects, relics with sockets, operations.
 
 TIER III — SINGULAR SYNTHESIS (OS — Omni-Spars)
 - Gate: Omega Singularity Sphere megaproject complete + 10^85 lifetime RP.

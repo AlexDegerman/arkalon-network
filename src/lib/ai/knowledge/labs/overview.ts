@@ -25,6 +25,7 @@ Arkalon Labs (Arkalon Laboratories, https://labs.rpsleague.fi) is a sci-fi resea
 --- PLATFORM ---
 - Free to play with no ads, purchases, or subscriptions. All points are strictly virtual with zero monetary value.
 - Identity is shared Arkalon Core SSO: the same UUID, nickname, and recovery code as the rest of the network, managed on the Network Settings page.
+- The header Friends button opens Arkalon Friends, the ecosystem-wide friend list with presence and private chat; game hotkeys pause while the drawer is open.
 - Progress autosaves locally every 5 seconds and syncs to the cloud every 60 seconds; manual export/import save strings are available in Settings.
 - Installable PWA; a single-tab guard prevents duplicate sessions from desynchronizing saves.
 Q: How is Labs different from RPS League?

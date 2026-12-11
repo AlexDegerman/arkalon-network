@@ -53,7 +53,18 @@ const APP_TRIGGERS: Record<string, string[]> = {
     'casual',
     'crops',
     'silo',
-    'sanctuary'
+    'sanctuary',
+    'friend',
+    'friends',
+    'chat',
+    'message',
+    'messages',
+    'block',
+    'blocked',
+    'unblock',
+    'unfriend',
+    'presence',
+    'unread'
   ],
   daily: [
     'daily',
@@ -224,10 +235,19 @@ const STOP_WORDS = new Set([
   'does'
 ])
 
-// Whole-word match with an optional plural, so "rp" does not match "rps"
+// Whole-word match with plural tolerance in both directions; tokens of 3
+// characters or fewer are never stemmed, so "rps" cannot collapse into "rp"
 function matchesTerm(text: string, term: string): boolean {
-  const escaped = term.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return new RegExp(`(?<![a-z0-9])${escaped}s?(?![a-z0-9])`).test(text)
+  const cleaned = term.trim()
+  const escaped = cleaned.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  if (new RegExp(`(?<![a-z0-9])${escaped}s?(?![a-z0-9])`).test(text)) {
+    return true
+  }
+  if (cleaned.endsWith('s') && cleaned.length > 3) {
+    const stem = cleaned.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return new RegExp(`(?<![a-z0-9])${stem}(?![a-z0-9])`).test(text)
+  }
+  return false
 }
 
 export function retrieveRelevantChunks(

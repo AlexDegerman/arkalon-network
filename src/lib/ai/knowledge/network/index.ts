@@ -1,6 +1,7 @@
 import { ecosystemInfo } from './ecosystem'
 import { identitySystem } from './identity'
 import { networkFaq } from './faq'
+import { friendsInfo } from './friends'
 
 export const NETWORK_KNOWLEDGE = `
 NETWORK ECOSYSTEM:
@@ -11,4 +12,7 @@ ${identitySystem}
 
 NETWORK FAQ:
 ${networkFaq}
+
+ARKALON FRIENDS:
+${friendsInfo}
 `.trim()

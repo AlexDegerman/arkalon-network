@@ -13,7 +13,7 @@ Q: Is there a mobile app?
 A: The Network and all connected experiences are Progressive Web Apps (PWAs). They can be installed directly to mobile home screens or desktops via your browser menu without an app store.
 
 Q: Can I play Arkalon games offline?
-A: No. Real-time telemetry, session verification, daily seeds, and match generators require an active internet connection.
+A: The hub, RPS League, and Arkalon Daily need a connection for live matches, daily seeds, and session verification. Arkalon Labs keeps producing through its stepped offline simulation (up to 24 hours), and Arkalon Farms grows crops while closed.
 
 Q: Do Arkalon games work if I block third-party cookies?
 A: Yes. Arkalon Core session cookies are first-party cookies scoped to the root domain (.rpsleague.fi). Third-party cookie blockers will not disrupt account synchronization across subdomains.
@@ -123,7 +123,7 @@ Q: Who or what is Arkalon?
 A: Arkalon is one ancient machine intelligence that lives inside every Arkalon application, not a separate feature of each game. It is a recurring character that appears as announcer, merchant, and other roles within the games, including the Arkalon Entity you trade with in Arkalon Farms (still in development). Across the ecosystem, the same entity issues the Daily Arkalon Prophecy and speaks the Arkalon Voice announcements in [**RPS League**](https://rpsleague.fi), guides the Trials and reads the milestone proclamations in [**Arkalon Daily**](https://daily.rpsleague.fi), and issues the facility directive in [**Arkalon Labs**](https://labs.rpsleague.fi). Its purpose is to help players: it explains rules, mechanics, progression, strategy, identity and recovery, and says what to do next in any Arkalon app.
 
 Q: What is the Arkalon AI terminal on the Network?
-A: The direct consultation interface to that same intelligence, reachable at [**Arkalon AI**](/ai). It explains game mechanics, progression, and strategy across all connected applications.
+A: The direct consultation interface to that same intelligence, reachable at [**Arkalon AI**](/ai). It explains game mechanics, progression, and strategy across all connected applications. Every answer carries a Report action that attaches the exact question and answer to the feedback form, and misuse of Feedback or Arkalon AI can block that feature for your identity without touching gameplay.
 
 Q: What can I ask Arkalon?
 A: Arkalon explains rules, bonus tiers, relics, achievements, event schedules, and strategy for all ecosystem games, as well as account identity and recovery systems. It cannot forecast random future match outcomes.

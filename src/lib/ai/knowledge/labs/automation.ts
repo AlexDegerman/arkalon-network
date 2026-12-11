@@ -16,8 +16,8 @@ Auto-Prestige Tier II | 1s | OS Automated Timeline Severance, 20 OS | Executes T
 --- SMART AUTO-PRESTIGE CALIBRATION ---
 Three selectable Tier I trigger modes, configured in the Automation panel:
 - Fixed AR: fires when the projected AR gain reaches your target (1 to 10,000,000, default 1,000).
-- Multiplier (default): fires when the projected gain reaches your ratio multiplied by a baseline of max(current AR, 25% of Resonance Memory). Ratio range 1-100 in 0.5 steps, default 2x, with a floor of 25 AR and a ceiling of 1.5 Billion AR.
-- PPS Stall: fires after 45 seconds of run time when RP/sec growth stalls at 1% or less across a rolling 15-second window.
+- Multiplier (default): fires when the projected gain reaches your ratio multiplied by a baseline of max(current AR, 25% of Resonance Memory capped at 500,000). Ratio range 0.1-100 in 0.1 steps, default 2x, with a floor of 25 AR and a ceiling of 1.5 Billion AR.
+- PPS Stall: fires after 45 seconds of run time when RP/sec growth stalls at 1% or less across a rolling 15-second window; once triggered it stays latched through the countdown until output grows more than 5% again.
 Tier II uses a simple target-yield input (1 to 1,000,000, default 10 CF). When both tiers qualify simultaneously, Tier II executes first.
 --- SAFETY GUARDS ---
 - Minimum run length: no auto-prestige fires before 15 seconds of run time, preventing instant reset loops with Chronal Anchor.

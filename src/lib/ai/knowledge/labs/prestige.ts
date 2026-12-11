@@ -14,13 +14,14 @@ CF = floor(10 x (lifetimeRP / 10^35)^0.2): 10 CF at the Tier II threshold.
 OS = floor(10 x (lifetimeRP / 10^85)^0.1): 10 OS at the Tier III threshold.
 Node R8 (Timeline Collapse Protocol) amplifies all three gains by 1 + 4 x (log10(lifetimeRP) / 162)^2, reaching 5x as lifetime RP approaches 10^162.
 Additional AR multipliers: Void Compass relic (+3% per level), CF Resonance Amplification (x1.5 per CF held, minimum 1.5x), EC3 completion (+25%), and the Dimensional Veteran achievement for 50 Tier I resets (+10%).
+Projected AR above 500,000 softcaps: extra magnitude scales at ^0.25 in log space, and all three currency gains hard-cap at 2,000,000,000.
 --- TIER I RESET & RETAIN ---
 Resets: Research Points and lifetime RP back to the 35 RP start (plus starter perks), all generator quantities and their milestone/Century Mutation progress, active megaproject construction and allocation, the active anomaly buff, and the current-run Era. Operation epoch rotation continues uninterrupted.
 Retains: every research node (standard and Infinite), active study timers and the queue, all installed module levels, all Synthesizers, AR/CF/OS shop upgrades, CF and OS balances, relics with levels, sockets and Artifact Dust, achievements, Anomalous Operations progress, completed megaprojects, Dyson Swarm levels, feature unlocks, automation toggles, and challenge records.
 Your first Tier I reset also unlocks Anomalous Operations and Facility Challenges.
 --- TIER II RESET & RETAIN ---
-Performs the full Tier I reset, then additionally zeroes your AR balance, resets all Synthesizer counts, clears Infinite research levels, empties every relic socket, and refreshes the O6 prerequisite bypass charge.
-Retains: standard research (C1-O10) with active timers and queue, AR and CF upgrades, completed megaprojects, the full relic collection with levels, presets and Dust, Omni-Spars, Operations progress, achievements, and the Resonance Memory floor.
+Performs the full Tier I reset, then additionally zeroes your AR balance, resets all Synthesizer counts, clears Infinite research levels, and refreshes the O6 prerequisite bypass charge. Equipped relic sockets persist exactly as they were.
+Retains: standard research (C1-O10) with active timers and queue, AR and CF upgrades, completed megaprojects, the full relic collection with levels, sockets, presets and Dust, Omni-Spars, Operations progress, achievements, and the Resonance Memory floor.
 The first Timeline Severance awards Relic 8 (Tachyon Prism).
 --- TIER III RESET & RETAIN ---
 Performs the full Tier II reset, then additionally zeroes your CF balance and wipes economic AR and CF upgrades.

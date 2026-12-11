@@ -8,7 +8,7 @@ Settings open with the comma key and persist through all three prestige tiers.
 - Matrix Green: unlocks after 1 Tier I prestige.
 - Vaporwave: unlocks after resolving 10 anomalies.
 - Solar Amber: unlocks after 1 Tier II prestige.
-- Absolute Void: unlocks after 1 Tier III prestige.
+- Silver Monolith: unlocks after 1 Tier III prestige.
 
 --- NUMBER FORMAT ---
 Suffix notation (default, such as 1.50M) or Scientific notation (such as 1.50e6). This changes display only.

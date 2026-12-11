@@ -5,7 +5,7 @@ Megaprojects are giant structures built by diverting a share of passive Research
 - Only one megaproject can be under construction at a time, and construction is suspended entirely during challenge runs.
 - Activating a structure opens an allocation slider from 0% to 100% in 5% steps. It defaults to 10% and remembers your last non-zero allocation for the next activation.
 - The slider allocates only Research Points income, never prestige currency. It exists only while a structure is actively building; before activation the card lists unmet requirements instead, and a finished one-time structure never shows a slider.
-- Allocated RP is siphoned out of your income before it reaches your balance; the surplus still accrues normally. Generator cards and the Stasis Chamber show time-to-afford against this net spendable rate.
+- Allocated RP is siphoned out of your income before it reaches your balance; the surplus still accrues normally. Generator cards and the Expansion Bay show time-to-afford against this net spendable rate.
 - Progress is measured as absorbed RP against the construction cost, with a live percentage bar and an ETA readout (shown as > 1y beyond a year).
 - Deactivating a structure forfeits all absorbed RP and requires a confirmation step. Completed structures can never be lost.
 - CF Megaproject Efficiency reduces construction costs by 10% per level (3 levels, -30%). It is suspended during AC2 and EC1, where prestige upgrades are disabled.
@@ -14,8 +14,7 @@ Chronos Array | 5 x 10^25 RP | 100 Quantum Computers, 50 Reality Engines, 10^24 
 Arkalon Matrix Mirror | 5 x 10^46 RP | Chronos Array complete, 200 Arkalon Resonance held unspent, 100 Infinite Simulations, 10^45 lifetime RP | Permanently reduces all research study times by 30%, on top of its Phase 1-3 perks.
 Omega Singularity Sphere | 10^82 RP | Matrix Mirror complete, 50 Stellar Harvesters, 25 Galactic Engines, 10^80 lifetime RP | Unlocks Tier III Singular Synthesis at 10^85 RP and adds +0.25 to the master production exponent.
 Arkalon Dyson Swarm | 10^85 RP, multiplied by 10^5 per level | Omega Sphere complete and 10^85 lifetime RP | Repeatable endless structure: +10% compounding global RP and an asymptotic production exponent bonus per level.
-The Matrix Mirror's 200 AR requirement is a held-balance gate, not a payment: hold at least 200 unspent Arkalon Resonance when you press Activate Construction, and nothing ever consumes, converts, or allocates that AR. Spending AR in the Resonance shop lowers your held balance and can lock the Mirror until you prestige for more, so keep 200 AR unspent until the build starts. The gate is checked only at activation, so once construction is running you can spend AR freely, but re-activating a deactivated structure must meet every requirement again.
-No research node, Synthesizer, relic, or Artifact Dust purchase ever gates a megaproject; the roster requirements above are the only gates. If the Mirror stays locked after the Chronos Array, the missing gate is held AR below 200 (earn more through Tier I Reality Recalibration), fewer than 100 Infinite Simulations, or lifetime RP below 10^45.
+Requirements are activation gates, not costs: they are checked only when you press Activate Construction, and nothing is ever deducted, converted, or allocated, so the Mirror's 200 AR simply sits unspent in your balance at that moment. Spending AR in the Resonance shop lowers your held balance and can lock the Mirror until you earn more through Tier I Reality Recalibration, the only AR source; once construction is running you can spend freely, but re-activating a deactivated structure must meet every gate again. No research node, Synthesizer, relic, or Artifact Dust purchase ever gates a megaproject; the roster requirements above are the only gates.
 --- PHASED CONSTRUCTION PERKS ---
 Every structure grants perks at 25%, 50%, 75%, and 100% absorption. Perks activate mid-build and remain permanently once the structure is complete.
 Chronos Array:
@@ -67,12 +66,4 @@ Q: Why is my Dyson Swarm cost jumping so hard?
 A: Each level multiplies the cost by 100,000. The payoff scales too: +10% compounding global RP, +25% Dust, and a growing exponent bonus per level, which is what carries progress toward the 10^1000 ceiling.
 Q: Do megaproject perks disappear after prestige?
 A: Completed structures and all their phase perks are permanent. Only the structure you are actively building loses its absorbed RP.
-Q: How do I allocate Arkalon Resonance to the Arkalon Matrix Mirror?
-A: You cannot allocate AR anywhere; the allocation slider only diverts Research Points income. Hold 200 unspent AR with Chronos Array complete, 100 Infinite Simulations, and 10^45 lifetime RP, then press Activate Construction and the RP slider appears.
-Q: Why does my Matrix Mirror card show requirements instead of an allocation slider?
-A: The slider exists only while a structure is actively under construction, and a finished structure like the Chronos Array never shows one. Until every requirement is met and you press Activate Construction the card lists what is missing, and only one structure can build at a time.
-Q: Does activating the Matrix Mirror spend my 200 AR?
-A: No. The 200 AR is a held-balance gate checked at activation and is never deducted, converted, or consumed.
-Q: I completed the Chronos Array, so why is the Arkalon Matrix Mirror still locked?
-A: The Chronos Array is only one of four gates; the card also needs 200 unspent AR held, 100 Infinite Simulations, and 10^45 lifetime RP. Nothing in the Research Matrix or Synthesizers tab unlocks a megaproject, so if AR is short, run Tier I Reality Recalibration prestiges until you hold 200.
 `
