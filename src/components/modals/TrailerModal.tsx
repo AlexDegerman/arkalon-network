@@ -48,7 +48,7 @@ export function TrailerModal({ url, appName, variant, onClose }: Props) {
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-active)',
                 color: '#ffffff',
-                fontFamily: "'JetBrains Mono', monospace"
+                fontFamily: "var(--font-jetbrains-mono), monospace"
               }}
             >
               <Maximize2 size={13} />

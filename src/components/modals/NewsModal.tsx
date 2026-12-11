@@ -75,7 +75,7 @@ export function NewsModal({ onClose }: NewsModalProps) {
                 className="text-[10px] font-black uppercase tracking-widest mb-3"
                 style={{
                   color: 'var(--text-muted)',
-                  fontFamily: "'JetBrains Mono', monospace"
+                  fontFamily: "var(--font-jetbrains-mono), monospace"
                 }}
               >
                 {LATEST_NEWS.date}

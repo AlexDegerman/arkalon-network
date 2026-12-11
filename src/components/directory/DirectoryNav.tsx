@@ -18,7 +18,7 @@ const NAV_STYLE = {
   backgroundColor: 'var(--bg-surface)',
   borderColor: 'var(--border-default)',
   color: 'var(--text-primary)',
-  fontFamily: "'JetBrains Mono', monospace"
+  fontFamily: "var(--font-jetbrains-mono), monospace"
 }
 
 const BADGE_STYLE = {

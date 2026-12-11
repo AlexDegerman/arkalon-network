@@ -42,7 +42,7 @@ export default function NewsPage() {
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
             color: 'var(--text-secondary)',
-            fontFamily: "'JetBrains Mono', monospace"
+            fontFamily: "var(--font-jetbrains-mono), monospace"
           }}
           aria-label="Back to Hub"
         >
@@ -215,7 +215,7 @@ export default function NewsPage() {
                         className="text-[10px] font-black uppercase tracking-widest"
                         style={{
                           color: 'var(--text-muted)',
-                          fontFamily: "'JetBrains Mono', monospace"
+                          fontFamily: "var(--font-jetbrains-mono), monospace"
                         }}
                       >
                         {item.date}

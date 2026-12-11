@@ -15,7 +15,7 @@ export default function AIPage() {
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
             color: 'var(--text-secondary)',
-            fontFamily: "'JetBrains Mono', monospace"
+            fontFamily: "var(--font-jetbrains-mono), monospace"
           }}
           aria-label="Back to Hub"
         >

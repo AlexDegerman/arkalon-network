@@ -80,7 +80,7 @@ export function AudioControls() {
               className="text-[10px] font-black uppercase tracking-widest"
               style={{
                 color: 'var(--text-muted)',
-                fontFamily: "'JetBrains Mono', monospace"
+                fontFamily: "var(--font-jetbrains-mono), monospace"
               }}
             >
               BACKGROUND MUSIC
@@ -119,7 +119,7 @@ export function AudioControls() {
                 className="text-[11px] font-bold tracking-wide truncate"
                 style={{
                   color: 'var(--text-primary)',
-                  fontFamily: "'JetBrains Mono', monospace"
+                  fontFamily: "var(--font-jetbrains-mono), monospace"
                 }}
               >
                 {currentTrack.title}

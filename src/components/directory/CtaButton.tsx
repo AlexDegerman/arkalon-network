@@ -36,7 +36,7 @@ export function CtaButton({ label, route, onClick }: Props) {
         background: 'linear-gradient(135deg, var(--accent-network), #818cf8)',
         color: '#ffffff',
         boxShadow: '0 0 12px rgba(99, 102, 241, 0.3)',
-        fontFamily: "'JetBrains Mono', monospace"
+        fontFamily: "var(--font-jetbrains-mono), monospace"
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.boxShadow = '0 0 20px rgba(99, 102, 241, 0.5)'

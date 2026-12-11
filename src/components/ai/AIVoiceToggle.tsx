@@ -44,7 +44,7 @@ export function AiVoiceToggle() {
           : '1px solid var(--border-default)',
         color: voiceEnabled ? '#ffffff' : 'var(--text-secondary)',
         boxShadow: voiceEnabled ? '0 0 12px rgba(99, 102, 241, 0.35)' : 'none',
-        fontFamily: "'JetBrains Mono', monospace"
+        fontFamily: "var(--font-jetbrains-mono), monospace"
       }}
     >
       {voiceEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}

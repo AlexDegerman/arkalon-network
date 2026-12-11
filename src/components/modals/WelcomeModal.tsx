@@ -113,7 +113,7 @@ export function WelcomeModal() {
                 <span
                   className="flex-1 whitespace-nowrap tracking-tight font-bold leading-snug text-left"
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "var(--font-jetbrains-mono), monospace",
                     fontSize:
                       nickname.length > 18
                         ? '10px'
@@ -134,7 +134,7 @@ export function WelcomeModal() {
                     backgroundColor: 'var(--bg-primary)',
                     borderColor: 'var(--border-active)',
                     color: 'var(--accent-network)',
-                    fontFamily: "'JetBrains Mono', monospace"
+                    fontFamily: "var(--font-jetbrains-mono), monospace"
                   }}
                 >
                   <Dices size={12} />

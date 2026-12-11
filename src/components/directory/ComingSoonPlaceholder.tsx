@@ -17,7 +17,7 @@ export function ComingSoonPlaceholder({ appName }: Props) {
         className="text-[0.6875rem] font-semibold tracking-widest"
         style={{
           color: 'var(--text-muted)',
-          fontFamily: "'JetBrains Mono', monospace"
+          fontFamily: "var(--font-jetbrains-mono), monospace"
         }}
       >
         COMING SOON

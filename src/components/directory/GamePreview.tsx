@@ -96,7 +96,7 @@ export function GamePreview({ app, featured = false }: Props) {
               className="text-[0.625rem] font-semibold tracking-widest uppercase"
               style={{
                 color: 'var(--text-muted)',
-                fontFamily: "'JetBrains Mono', monospace"
+                fontFamily: "var(--font-jetbrains-mono), monospace"
               }}
             >
               WORK IN PROGRESS
@@ -160,7 +160,7 @@ export function GamePreview({ app, featured = false }: Props) {
           className="text-[0.625rem] font-semibold tracking-[0.2em]"
           style={{
             color: 'var(--text-muted)',
-            fontFamily: "'JetBrains Mono', monospace",
+            fontFamily: "var(--font-jetbrains-mono), monospace",
             opacity: 0.7
           }}
         >

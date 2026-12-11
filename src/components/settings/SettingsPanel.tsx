@@ -213,7 +213,7 @@ function SettingsPanelInner({
                 className="text-[0.6875rem] font-semibold tracking-widest"
                 style={{
                   color: 'var(--text-muted)',
-                  fontFamily: "'JetBrains Mono', monospace"
+                  fontFamily: "var(--font-jetbrains-mono), monospace"
                 }}
               >
                 CURRENT IDENTITY
@@ -223,7 +223,7 @@ function SettingsPanelInner({
                 <span
                   className="flex-1 whitespace-nowrap tracking-tight font-black leading-tight text-left"
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
+                    fontFamily: "var(--font-jetbrains-mono), monospace",
                     fontSize:
                       identity.nickname.length > 18
                         ? '11px'
@@ -245,7 +245,7 @@ function SettingsPanelInner({
                     backgroundColor: 'var(--bg-primary)',
                     borderColor: 'var(--border-active)',
                     color: 'var(--accent-network)',
-                    fontFamily: "'JetBrains Mono', monospace"
+                    fontFamily: "var(--font-jetbrains-mono), monospace"
                   }}
                 >
                   <Dices
@@ -260,7 +260,7 @@ function SettingsPanelInner({
                 className="text-[0.75rem] tracking-wider"
                 style={{
                   color: 'var(--accent-network)',
-                  fontFamily: "'JetBrains Mono', monospace"
+                  fontFamily: "var(--font-jetbrains-mono), monospace"
                 }}
               >
                 ID: {identity.shortId}
@@ -340,7 +340,7 @@ function SettingsPanelInner({
                         backgroundColor: 'var(--bg-primary)',
                         borderColor: 'var(--border-default)',
                         color: 'var(--text-primary)',
-                        fontFamily: "'JetBrains Mono', monospace",
+                        fontFamily: "var(--font-jetbrains-mono), monospace",
                         filter: !codeRevealed ? 'blur(6px)' : 'none',
                         userSelect: !codeRevealed ? 'none' : 'text'
                       }}

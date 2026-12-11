@@ -125,7 +125,7 @@ function AppCardInner({
               backgroundColor: 'rgba(0, 0, 0, 0.7)',
               color: '#ffffff',
               backdropFilter: 'blur(8px)',
-              fontFamily: "'JetBrains Mono', monospace"
+              fontFamily: "var(--font-jetbrains-mono), monospace"
             }}
           >
             <Play size={10} />
@@ -143,7 +143,7 @@ function AppCardInner({
               className="text-[0.625rem] font-semibold tracking-widest uppercase"
               style={{
                 color: 'var(--status-development)',
-                fontFamily: "'JetBrains Mono', monospace"
+                fontFamily: "var(--font-jetbrains-mono), monospace"
               }}
             >
               IN DEVELOPMENT

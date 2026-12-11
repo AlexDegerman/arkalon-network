@@ -87,7 +87,7 @@ export function RecoveryCodeEntry({ onRestored }: Props) {
               backgroundColor: 'var(--bg-primary)',
               border: '1px solid var(--border-default)',
               color: 'var(--text-primary)',
-              fontFamily: "'JetBrains Mono', monospace",
+              fontFamily: "var(--font-jetbrains-mono), monospace",
               '--tw-outline-color': 'var(--accent-network)'
             } as React.CSSProperties
           }

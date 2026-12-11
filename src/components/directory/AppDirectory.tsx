@@ -80,7 +80,7 @@ export function AppDirectory() {
                     border: isActive
                       ? '1px solid var(--accent-network)'
                       : '1px solid var(--border-default)',
-                    fontFamily: "'JetBrains Mono', monospace"
+                    fontFamily: "var(--font-jetbrains-mono), monospace"
                   }}
                 >
                   <span>{filter.label}</span>
@@ -171,7 +171,7 @@ export function AppDirectory() {
               className="text-[0.5625rem] font-semibold tracking-[0.15em]"
               style={{
                 color: 'var(--text-muted)',
-                fontFamily: "'JetBrains Mono', monospace"
+                fontFamily: "var(--font-jetbrains-mono), monospace"
               }}
             >
               {stat.label}

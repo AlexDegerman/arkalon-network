@@ -14,7 +14,7 @@ export default function SettingsPage() {
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-default)',
             color: 'var(--text-secondary)',
-            fontFamily: "'JetBrains Mono', monospace"
+            fontFamily: "var(--font-jetbrains-mono), monospace"
           }}
           aria-label="Back to Hub"
         >

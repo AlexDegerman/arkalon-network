@@ -374,7 +374,7 @@ export default function FeedbackPage() {
               className="font-bold"
               style={{
                 color: 'var(--accent-network)',
-                fontFamily: "'JetBrains Mono', monospace"
+                fontFamily: "var(--font-jetbrains-mono), monospace"
               }}
             >
               {nickname ?? 'Anonymous'}
@@ -466,7 +466,7 @@ export default function FeedbackPage() {
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
             color: 'var(--text-secondary)',
-            fontFamily: "'JetBrains Mono', monospace"
+            fontFamily: "var(--font-jetbrains-mono), monospace"
           }}
           aria-label="Back to Hub"
         >
@@ -509,7 +509,7 @@ export default function FeedbackPage() {
                 className="text-[10px] font-black uppercase tracking-widest"
                 style={{
                   color: 'var(--text-label)',
-                  fontFamily: "'JetBrains Mono', monospace"
+                  fontFamily: "var(--font-jetbrains-mono), monospace"
                 }}
               >
                 Anonymous transmission
@@ -518,7 +518,7 @@ export default function FeedbackPage() {
                 className="text-[11px] font-bold truncate"
                 style={{
                   color: 'var(--accent-network)',
-                  fontFamily: "'JetBrains Mono', monospace"
+                  fontFamily: "var(--font-jetbrains-mono), monospace"
                 }}
               >
                 {nickname ?? 'Linking identity...'}
@@ -551,7 +551,7 @@ export default function FeedbackPage() {
                   backgroundColor: 'var(--bg-primary)',
                   border: '1px solid var(--border-default)',
                   color: 'var(--text-primary)',
-                  fontFamily: "'JetBrains Mono', monospace",
+                  fontFamily: "var(--font-jetbrains-mono), monospace",
                   '--tw-outline-color': 'var(--accent-network)'
                 } as React.CSSProperties
               }
@@ -738,7 +738,7 @@ export default function FeedbackPage() {
                 backgroundColor: 'var(--bg-primary)',
                 border: '1px solid var(--border-default)',
                 color: 'var(--text-primary)',
-                fontFamily: "'Inter', system-ui, sans-serif",
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
                 '--tw-outline-color': 'var(--accent-network)'
               } as React.CSSProperties
             }
@@ -815,7 +815,7 @@ export default function FeedbackPage() {
                     backgroundColor: 'var(--bg-primary)',
                     border: '1px solid var(--border-default)',
                     color: 'var(--text-primary)',
-                    fontFamily: "'Inter', system-ui, sans-serif",
+                    fontFamily: "var(--font-inter), system-ui, sans-serif",
                     '--tw-outline-color': 'var(--accent-network)'
                   } as React.CSSProperties
                 }

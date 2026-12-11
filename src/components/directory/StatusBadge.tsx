@@ -33,7 +33,7 @@ export function StatusBadge({ status }: Props) {
         className="text-[0.6875rem] font-semibold leading-none tracking-wide"
         style={{
           color,
-          fontFamily: "'JetBrains Mono', monospace"
+          fontFamily: "var(--font-jetbrains-mono), monospace"
         }}
       >
         {label}
