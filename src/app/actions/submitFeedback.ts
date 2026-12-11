@@ -2,20 +2,40 @@
 import { validateOwnership } from '@/lib/identity/validateOwnership'
 import { findIdentityById } from '@/lib/identity/coreId'
 import { OwnershipResult } from '@/types/identity'
-import { PUBLIC_APPS } from '@/lib/registry/apps'
-import { isBanned, getBanUrl } from '@/lib/bans'
+import { isBanned } from '@/lib/bans'
 import { sendDiscordWebhook } from '@/lib/discord'
+import { APP_SLUG_RE } from '@/lib/internalAuth'
+import { buildFeedbackEmbed } from '@/lib/feedbackDiscord'
+import { isFeedbackCategory } from '@/constants/feedback'
+import {
+  cleanFeedbackBody,
+  createThread,
+  deleteThread,
+  isFeedbackRateLimited,
+  purgeExpiredThreads
+} from '@/lib/feedback'
 
-export async function submitFeedbackAction(formData: FormData) {
+export type SubmitFeedbackResult =
+  | { status: 'success'; number: number | null }
+  | { status: 'banned' }
+  | { status: 'error'; message: string }
+
+export async function submitFeedbackAction(
+  formData: FormData
+): Promise<SubmitFeedbackResult> {
   try {
-    const category = formData.get('category') as string
-    const message = formData.get('message') as string
-    const email = (formData.get('email') as string) || ''
-    const appSlug = (formData.get('appSlug') as string) || 'any'
+    const category = formData.get('category')
+    const message = cleanFeedbackBody(formData.get('message'))
+    const rawSlug = (formData.get('appSlug') as string) || 'any'
+    const appSlug = APP_SLUG_RE.test(rawSlug) ? rawSlug : 'any'
     const screenshot = formData.get('screenshot') as File | null
+    const hasScreenshot = Boolean(screenshot && screenshot.size > 0)
 
-    if (!message?.trim()) {
+    if (!message) {
       return { status: 'error', message: 'Message is required.' }
+    }
+    if (!isFeedbackCategory(category)) {
+      return { status: 'error', message: 'Invalid category.' }
     }
 
     let nickname = 'Anonymous'
@@ -46,86 +66,27 @@ export async function submitFeedbackAction(formData: FormData) {
       return { status: 'error', message: 'Server configuration error.' }
     }
 
+    if (category === 'deletion' && !ownership?.valid) {
+      return {
+        status: 'error',
+        message: 'Account deletion requests need a signed-in identity.'
+      }
+    }
+
     if (ownership?.valid) {
       const banned = await isBanned(ownership.coreId, 'feedback')
       if (banned) {
         return { status: 'banned' }
       }
-    }
-
-    const app =
-      appSlug === 'network'
-        ? { name: 'Arkalon Network' }
-        : appSlug === 'any'
-          ? { name: 'Any App' }
-          : PUBLIC_APPS.find((a) => a.slug === appSlug) || {
-              name: 'Unknown App'
-            }
-
-    const categoryLabels: Record<string, string> = {
-      general: '💬 General Feedback',
-      suggestion: '💡 Feature Request',
-      bug: '🐛 Bug Report',
-      ai: '🔮 AI Arkalon',
-      gameplay: '⚖️ Gameplay & Balance',
-      visuals: '🎨 Visuals & Audio'
-    }
-
-    const colors: Record<string, number> = {
-      general: 0x95a5a6,
-      suggestion: 0x3498db,
-      bug: 0xe74c3c,
-      ai: 0xe67e22,
-      gameplay: 0x2ecc71,
-      visuals: 0x9b59b6
-    }
-
-    const catLabel = categoryLabels[category] || ' Uncategorized'
-    const embedTitle =
-      appSlug === 'any' ? catLabel : `[${app.name}] ${catLabel}`
-
-    const payload = {
-      embeds: [
-        {
-          title: embedTitle,
-          color: colors[category] || 0x95a5a6,
-          description: message,
-          fields: [
-            {
-              name: '👤 Player',
-              value: `**${nickname}**${email ? `\n*${email}*` : ''}\n\`${shortId}\``,
-              inline: true
-            },
-            {
-              name: '📱 App',
-              value: app.name,
-              inline: true
-            },
-            ...(location
-              ? [
-                  {
-                    name: '📍 Location',
-                    value: `\`${location}\``,
-                    inline: true
-                  }
-                ]
-              : []),
-            ...(ownership?.valid
-              ? [
-                  {
-                    name: ' Admin',
-                    value: `[Ban User](${getBanUrl(ownership.coreId, 'feedback')})`,
-                    inline: true
-                  }
-                ]
-              : [])
-          ],
-          timestamp: new Date().toISOString()
+      if (await isFeedbackRateLimited(ownership.coreId)) {
+        return {
+          status: 'error',
+          message: 'Too much feedback in a short time. Try again later.'
         }
-      ]
+      }
     }
 
-    if (screenshot && screenshot.size > 0) {
+    if (screenshot && hasScreenshot) {
       if (screenshot.size > 5 * 1024 * 1024) {
         return { status: 'error', message: 'Screenshot must be under 5MB.' }
       }
@@ -139,19 +100,44 @@ export async function submitFeedbackAction(formData: FormData) {
       }
     }
 
+    // Signed-out feedback still reaches Discord, but has no thread to reply in
+    const thread = ownership?.valid
+      ? await createThread({
+          coreId: ownership.coreId,
+          appSlug,
+          category,
+          body: message,
+          hasScreenshot
+        })
+      : null
+
+    const embed = buildFeedbackEmbed({
+      appSlug,
+      category,
+      body: message,
+      nickname,
+      shortId,
+      location,
+      coreId: ownership?.valid ? ownership.coreId : undefined,
+      number: thread?.number
+    })
+
     const sent = await sendDiscordWebhook({
       webhookUrl,
-      payload,
+      payload: { embeds: [embed] },
       file: screenshot
     })
 
     if (!sent) {
+      if (thread) await deleteThread(thread.id)
       return {
         status: 'error',
         message: 'Discord webhook error.'
       }
     }
-    return { status: 'success' }
+
+    purgeExpiredThreads()
+    return { status: 'success', number: thread?.number ?? null }
   } catch (err) {
     console.error('[submitFeedbackAction]', err)
     const errorMessage = err instanceof Error ? err.message : 'Unknown error'
