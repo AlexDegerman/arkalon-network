@@ -14,9 +14,9 @@ The Arkalon Network is the central hub and identity anchor for the entire Arkalo
 --- APPLICATION DIRECTORY ---
 
 CRITICAL DEVELOPMENT STATUS RULES:
-- LIVE / ONLINE (real deployed URLs): Arkalon Network hub, RPS League, Arkalon Daily, Arkalon Labs.
+- LIVE / ONLINE (real deployed URLs): Arkalon Network hub, RPS League, Arkalon Daily, Arkalon Labs, and Arkalon Nexus (community stats platform, not a game).
 - IN DEV (active development, NOT live, NO public URL): Arkalon Farms ONLY. It is the sole title currently being developed.
-- COMING SOON (design/experimental phase only, NOT in active development, NO public URL): Arkalon TD, Realms, Chaos Racing, Market, Dungeons, Nexus, Party, Colony, Arena, Dreadwood, Raids, Auction, Dispatch.
+- COMING SOON (design/experimental phase only, NOT in active development, NO public URL): Arkalon TD, Realms, Chaos Racing, Market, Dungeons, Party, Colony, Arena, Dreadwood, Raids, Auction, Dispatch.
 - Never state or imply that all upcoming titles are in development. When asked what is in development, the answer is Arkalon Farms only.
 - Never provide, guess, or link URLs for IN DEV or COMING SOON titles — their routes do not exist yet. Refer to them by name only.
 
@@ -95,8 +95,8 @@ CRITICAL DEVELOPMENT STATUS RULES:
 
 12. ARKALON NEXUS
 - Purpose: Public community stats across every Arkalon game (Analytics Platform, not a playable game).
-- Features: Anonymous community totals, collective playtime, and live charts. No individual players or leaderboards.
-- Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
+- Features: Anonymous community totals, collective playtime, trends, and milestones across every live Arkalon app. No individual players or leaderboards.
+- Status: ONLINE (Live at https://nexus.rpsleague.fi since December 10, 2026)
 
 13. ARKALON PARTY
 - Purpose: Chaotic 2.5D multiplayer physics party game.

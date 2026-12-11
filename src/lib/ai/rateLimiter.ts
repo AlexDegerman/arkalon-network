@@ -56,6 +56,43 @@ export function checkRateLimit(ip: string): RateLimitResult {
   return { allowed: true }
 }
 
+// Daily caps keep the paid AI budget safe from scripted draining
+const DAILY_LIMIT_PER_IP = 20
+const GLOBAL_DAILY_LIMIT = 120
+
+interface DailyCount {
+  day: string
+  count: number
+}
+
+const dailyMap = new Map<string, DailyCount>()
+let globalDaily: DailyCount = { day: '', count: 0 }
+
+function utcDay(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
+// Counts only generated answers, so cached and canned replies cost nothing
+export function checkDailyBudget(ip: string): boolean {
+  const day = utcDay()
+  if (globalDaily.day !== day) {
+    globalDaily = { day, count: 0 }
+  }
+  if (globalDaily.count >= GLOBAL_DAILY_LIMIT) {
+    return false
+  }
+
+  const entry = dailyMap.get(ip)
+  const ipCount = entry && entry.day === day ? entry.count : 0
+  if (ipCount >= DAILY_LIMIT_PER_IP) {
+    return false
+  }
+
+  dailyMap.set(ip, { day, count: ipCount + 1 })
+  globalDaily.count++
+  return true
+}
+
 export function pruneRateLimiter(): void {
   const now = Date.now()
   for (const [ip, state] of rateLimitMap.entries()) {
@@ -72,6 +109,11 @@ export function pruneRateLimiter(): void {
     if (!isActive) rateLimitMap.delete(ip)
   }
   if (rateLimitMap.size > 1000) rateLimitMap.clear()
+
+  const day = utcDay()
+  for (const [ip, entry] of dailyMap.entries()) {
+    if (entry.day !== day) dailyMap.delete(ip)
+  }
 }
 
 if (process.env.NODE_ENV !== 'test') {

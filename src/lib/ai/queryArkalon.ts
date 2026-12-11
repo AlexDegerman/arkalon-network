@@ -3,7 +3,7 @@
 import { z } from 'zod'
 import { headers } from 'next/headers'
 import { createHash } from 'crypto'
-import { checkRateLimit } from './rateLimiter'
+import { checkRateLimit, checkDailyBudget } from './rateLimiter'
 import { buildContext } from './contextBuilder'
 import { generateWithFallback } from './fallbackModel'
 import { getCached, setCache } from './cache'
@@ -20,7 +20,8 @@ const MessageSchema = z.object({
   content: z.string().min(1).max(2000)
 })
 
-const ConversationSchema = z.array(MessageSchema).min(1)
+// Three player turns at most: user, assistant, user, assistant, user
+const ConversationSchema = z.array(MessageSchema).min(1).max(5)
 
 const REAL_MONEY_PATTERNS = [
   /\bcash(ing)?[\s-]?out\b/,
@@ -49,7 +50,13 @@ export async function queryArkalonAction(
       return { status: 'error', message: 'Invalid query format.' }
     }
 
-    const latestMessage = parsed.data[parsed.data.length - 1].content.trim()
+    const userTurns = parsed.data.filter((m) => m.role === 'user').length
+    const lastMessage = parsed.data[parsed.data.length - 1]
+    if (userTurns > 3 || lastMessage.role !== 'user') {
+      return { status: 'error', message: 'Invalid query format.' }
+    }
+
+    const latestMessage = lastMessage.content.trim()
 
     if (hasRealMoneyIntent(latestMessage)) {
       incrementNexusCounter('ai_queries')
@@ -140,6 +147,11 @@ export async function queryArkalonAction(
         }
       }
     }
+    // Daily caps protect the paid AI budget; cached answers stay free
+    if (!checkDailyBudget(ip)) {
+      return { status: 'rate_limited' }
+    }
+
     const priorQuery = parsed.data
       .slice(0, -1)
       .filter((m) => m.role === 'user')

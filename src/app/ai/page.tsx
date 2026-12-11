@@ -15,7 +15,7 @@ export default function AIPage() {
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
             color: 'var(--text-secondary)',
-            fontFamily: "var(--font-jetbrains-mono), monospace"
+            fontFamily: 'var(--font-jetbrains-mono), monospace'
           }}
           aria-label="Back to Hub"
         >
@@ -37,7 +37,21 @@ export default function AIPage() {
       <div className="flex-1 flex flex-col min-h-0 justify-start">
         <ArkalonOracle />
         <p
-          className="mt-2 text-center text-[10px] font-mono"
+          className="mt-2 text-center text-[10px] font-mono leading-relaxed"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Arkalon AI is an AI assistant powered by Mistral AI. Questions are
+          logged with your nickname and approximate town for 90 days.{' '}
+          <Link
+            href="/privacy"
+            className="font-bold hover:underline"
+            style={{ color: 'var(--accent-network)' }}
+          >
+            Privacy Policy
+          </Link>
+        </p>
+        <p
+          className="mt-1 text-center text-[10px] font-mono"
           style={{ color: 'var(--text-muted)' }}
         >
           Spotted a bug or have an idea?{' '}

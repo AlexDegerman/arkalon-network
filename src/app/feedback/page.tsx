@@ -466,7 +466,7 @@ export default function FeedbackPage() {
             backgroundColor: 'var(--bg-surface)',
             border: '1px solid var(--border-default)',
             color: 'var(--text-secondary)',
-            fontFamily: "var(--font-jetbrains-mono), monospace"
+            fontFamily: 'var(--font-jetbrains-mono), monospace'
           }}
           aria-label="Back to Hub"
         >
@@ -509,7 +509,7 @@ export default function FeedbackPage() {
                 className="text-[10px] font-black uppercase tracking-widest"
                 style={{
                   color: 'var(--text-label)',
-                  fontFamily: "var(--font-jetbrains-mono), monospace"
+                  fontFamily: 'var(--font-jetbrains-mono), monospace'
                 }}
               >
                 Anonymous transmission
@@ -518,7 +518,7 @@ export default function FeedbackPage() {
                 className="text-[11px] font-bold truncate"
                 style={{
                   color: 'var(--accent-network)',
-                  fontFamily: "var(--font-jetbrains-mono), monospace"
+                  fontFamily: 'var(--font-jetbrains-mono), monospace'
                 }}
               >
                 {nickname ?? 'Linking identity...'}
@@ -528,8 +528,8 @@ export default function FeedbackPage() {
               className="text-[11px] leading-relaxed mt-0.5"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Sent under your random Arkalon nickname. No name or personal data
-              is attached, and nothing is posted publicly.
+              Sent under your random Arkalon nickname, Short ID and approximate
+              town. No real name is needed, and nothing is posted publicly.
             </p>
           </div>
         </div>
@@ -551,7 +551,7 @@ export default function FeedbackPage() {
                   backgroundColor: 'var(--bg-primary)',
                   border: '1px solid var(--border-default)',
                   color: 'var(--text-primary)',
-                  fontFamily: "var(--font-jetbrains-mono), monospace",
+                  fontFamily: 'var(--font-jetbrains-mono), monospace',
                   '--tw-outline-color': 'var(--accent-network)'
                 } as React.CSSProperties
               }
@@ -738,7 +738,7 @@ export default function FeedbackPage() {
                 backgroundColor: 'var(--bg-primary)',
                 border: '1px solid var(--border-default)',
                 color: 'var(--text-primary)',
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontFamily: 'var(--font-inter), system-ui, sans-serif',
                 '--tw-outline-color': 'var(--accent-network)'
               } as React.CSSProperties
             }
@@ -815,13 +815,14 @@ export default function FeedbackPage() {
                     backgroundColor: 'var(--bg-primary)',
                     border: '1px solid var(--border-default)',
                     color: 'var(--text-primary)',
-                    fontFamily: "var(--font-inter), system-ui, sans-serif",
+                    fontFamily: 'var(--font-inter), system-ui, sans-serif',
                     '--tw-outline-color': 'var(--accent-network)'
                   } as React.CSSProperties
                 }
               />
               <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                Used once to answer this report. Never linked to your profile.
+                Used only to reply to this report, and deleted with it after 180
+                days.
               </p>
             </div>
           )}
@@ -930,8 +931,15 @@ export default function FeedbackPage() {
           className="text-center text-[10px] -mt-2"
           style={{ color: 'var(--text-muted)' }}
         >
-          Goes to a private Discord only the developer can open. A short message
-          is enough.
+          Goes to a private Discord only the developer can open, and is kept for
+          180 days. A short message is enough.{' '}
+          <Link
+            href="/privacy"
+            className="font-bold hover:underline"
+            style={{ color: 'var(--accent-network)' }}
+          >
+            Privacy Policy
+          </Link>
         </p>
       </div>
     </main>

@@ -30,9 +30,9 @@ export function InfoDisclaimer() {
           color: 'var(--text-secondary)'
         }}
       >
-        Powered by Google Gemini. Prompts and answers are logged with your
-        Arkalon nickname and approximate town to improve accuracy and prevent
-        abuse. Request deletion through Feedback.
+        Powered by Mistral AI. Prompts and answers are logged with your Arkalon
+        nickname and approximate town for 90 days to improve accuracy and
+        prevent abuse. Request deletion through Feedback.
       </div>
     </div>
   )

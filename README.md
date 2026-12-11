@@ -1,6 +1,6 @@
 # Arkalon Network
 
-The central hub of the Arkalon ecosystem, which I designed, directed and operate solo with LLM-generated code. It owns identity for every app and ties the games together as one platform: a zero-friction account system with cross-app single sign-on, an app directory, a RAG-powered in-universe AI assistant, one shared friend list with private chat, and a feedback and moderation channel, serving four live apps.
+The central hub of the Arkalon ecosystem, which I designed, directed and operate solo with LLM-generated code. It owns identity for every app and ties the games together as one platform: a zero-friction account system with cross-app single sign-on, an app directory, a RAG-powered in-universe AI assistant, one shared friend list with private chat, and a feedback and moderation channel, at the center of five live apps.
 
 **Explore:** [https://network.rpsleague.fi/](https://network.rpsleague.fi/?utm_source=github) (free, no ads, no email or password)
 
@@ -13,9 +13,9 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | | |
 | --- | --- |
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
-| Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Gemini API |
+| Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Mistral API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity and social APIs for satellite apps |
-| Quality | 231 Vitest tests across 30 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+Evidence: tests validate failover on HTTP 404, 429 and 500 responses.
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -29,7 +29,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | System | What it is |
 | --- | --- |
 | Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
-| Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Gemini |
+| Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Mistral, an EU-based model provider |
 | App directory | Featured hero card + grid cards with app logos, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
 | Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
 | Friends and chat | One friend list for the whole ecosystem: add by Short ID or nickname, requests, blocks, reports, presence, private notes and friends-only private chat, rendered by the shared `@alexdegerman/arkalonfriends` package |
@@ -55,11 +55,11 @@ Rather than sending the full ecosystem knowledge to the model on every query, an
 Evidence: tests cover query keyword scoring, multi-app trigger detection, default fallback matching, dynamic XML context assembly, and turn-aware guidance on the final turn.
 
 **4. A model fallback chain that is tested, not assumed**
-Queries cascade through `gemini-3.5-flash-lite`, then `gemini-2.5-flash-lite`, then `gemini-2.5-flash`, recovering from capacity throttles, network spikes and model deprecation.
+Queries cascade through `mistral-small-latest`, then `ministral-8b-latest`, then `ministral-3b-latest` over a plain `fetch` call with a 15-second timeout, recovering from capacity throttles, network spikes and model deprecation. Each model has its own quota, so one throttled model never takes the assistant offline.
 Evidence: tests validate failover on HTTP 404, 429 and 500 responses.
 
 **5. Layered abuse protection**
-In-memory sliding-window rate limits guard recovery attempts (10 per hour), identity creation (5 per hour) and AI queries (5 per minute with escalating cooldowns). System-level refusals intercept prompt injection, context extraction, real-money cashout questions and attempts to fish for user data. Feedback arrives with a one-click `[Ban User]` action that flags the user's identity against feedback and AI use without touching their account or gameplay.
+In-memory sliding-window rate limits guard recovery attempts (10 per hour), identity creation (5 per hour) and AI queries (5 per minute with escalating cooldowns). Because the AI is a paid API, generated answers also have daily caps per IP and site-wide, and the three-turn limit is enforced on the server, so a script cannot drain the monthly budget. Cached answers never count against the caps. System-level refusals intercept prompt injection, context extraction, real-money cashout questions and attempts to fish for user data. Feedback arrives with a one-click `[Ban User]` action that flags the user's identity against feedback and AI use without touching their account or gameplay.
 Evidence: tests cover sliding-window rate limiting, real-money trigger overrides, per-IP AI limits, prompt caching and webhook dispatch.
 
 **6. A hub that other apps can depend on**
@@ -92,7 +92,7 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 - Silent hype telemetry: votes are private and counts are never shown publicly, to avoid bandwagon bias.
 
 **Feedback**
-- Anonymous by default: an identity strip shows the procedural Arkalon nickname each report is sent under, and states that no name or personal data is attached and nothing is posted publicly.
+- Nickname-based by default: an identity strip shows the procedural Arkalon nickname, Short ID and approximate town each report is sent under, and states that no real name is needed and nothing is posted publicly.
 - One form routes to any ecosystem app, with categories, contextual placeholders, and app-agnostic quick starters that prefill the message box.
 - AI answer reports arrive with the exact question and answer attached as a collapsible transcript, preselect Arkalon Network and the AI category, and offer toggleable "what looked off" reasons so a report can be sent without typing.
 - Email is strictly opt-in behind a "Want a reply?" disclosure and is cleared when the disclosure closes, so nothing hidden is ever transmitted.
@@ -106,9 +106,14 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 - Presence: online, away or offline for each friend with the app they are in, plus badges for the apps you both use.
 - Private notes per friend, unread counts on the list and a navigation badge for new requests and messages.
 - Report a player with a reason and optional details, tagged with the app it came from and reviewed manually.
-- Friends-only chat: 500 characters, 20 per minute, pages of 50, older messages on demand, paused in a hidden tab. History is kept but readable only while friends.
+- Friends-only chat: 500 characters, 20 per minute, pages of 50, older messages on demand, paused in a hidden tab. History is deleted when either player unfriends or blocks, and after 12 months in any case.
+
 **Cross-app beacon**
-- A collapsible widget embedded in every satellite app links to the directory, Arkalon AI and the feedback portal, and lights up when an app is new or updated, driving players from beacon to directory to patch notes to play.
+- A collapsible widget embedded in every satellite app links to the directory, Arkalon AI, the feedback portal and the ecosystem Privacy Policy and Terms, and lights up when an app is new or updated, driving players from beacon to directory to patch notes to play.
+
+**Privacy and terms**
+- One Privacy Policy and one set of Terms of Use at `/privacy` and `/terms` cover every Arkalon app, reachable from the Settings panel and every satellite widget.
+- The retention periods they state are enforced by nightly jobs: chat after 12 months, reports and campaign visits after 12 months, expired sessions after 30 days, and the private Discord logs after 90 days (AI) and 180 days (feedback).
 
 ---
 
@@ -118,7 +123,7 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 | --- | --- | --- |
 | Framework | Next.js 16 (Turbopack, App Router) | Server rendering and a standalone production build |
 | Runtime | React 19, TypeScript 5.8 | Strict type contracts |
-| Intelligence | `@google/generative-ai` (Gemini) | Multi-model fallback RAG engine with prompt caching |
+| Intelligence | Mistral chat completions API (no SDK) | Multi-model fallback RAG engine with response caching and daily budget caps |
 | Styling | Tailwind CSS v4 | Hardware-accelerated CSS, custom metallic shaders |
 | State | Zustand 5 | Client UI and modal state machines |
 | Database | PostgreSQL 17 (`pg` Pool) | Identity, sessions, friendships, messages, reports, hype telemetry |
@@ -131,12 +136,12 @@ graph TD
     Hub[Arkalon Network Hub]
     DB[(PostgreSQL 17)]
     Apps[Satellite apps: RPS League, Daily, Labs]
-    Gemini[Gemini API]
+    Mistral[Mistral API]
 
     Browser -->|Root-domain session cookie| Hub
     Hub <-->|Identity, sessions, friendships, messages, telemetry| DB
     Apps -->|Identity, friends and chat APIs, internal secret| Hub
-    Hub -->|Top-3 RAG chunks, fallback chain| Gemini
+    Hub -->|Top-3 RAG chunks, fallback chain| Mistral
     Browser --> Apps
 ```
 
@@ -153,12 +158,12 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-231 Vitest tests across 30 test files (details in [tests.md](./tests.md)):
+258 Vitest tests across 35 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
 | Server actions (5 files) | Identity creation and recovery, session validation, interest telemetry, friends actions |
-| AI and RAG (2 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, prompt caching |
+| AI and RAG (3 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, daily budget caps, server-side turn limits, response caching, model fallback chain |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
 | Registry (1 file) | App registry fields, public filtering and logos on every live app |
 | Components (11 files) | Directory, navigation badge, app cards and logos, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
@@ -171,21 +176,22 @@ Design decisions:
 - **CI** (`ci.yml`): `tsc --noEmit`, the test suite and a production build on pushes to `develop` and pull requests to `main`.
 - **Deploy** (`deploy.yml`): on pushes to `main` (documentation-only changes are ignored), CI runs first as a gate. Source syncs to the Hetzner VPS preserving server-managed `.env` files, a Docker image is tagged with the commit SHA, the container is recreated with Docker Compose, health-checked, and old images pruned. A concurrency group queues deploys so two never run at once.
 - **Hosting:** the app runs in its own Docker container behind a shared Caddy reverse proxy with automatic HTTPS. The database sits on a private Docker network with no public port.
-- **Backups:** daily database backups synced to Backblaze B2 with Rclone, shared across the ecosystem.
-- **Privacy by design:** no third-party trackers, data brokers or marketing scripts. Campaign attribution (UTM and referrer, once per session) is first-party and stored in PostgreSQL. Session secrets are isolated from frontend code.
+- **Backups:** daily database backups synced to Backblaze B2 with Rclone, shared across the ecosystem, kept 14 days on the server and 30 days off-site.
+- **Privacy by design:** no third-party trackers, data brokers or marketing scripts, and fonts are self-hosted. Campaign attribution (UTM and referrer, once per session) is first-party and stored in PostgreSQL. Session secrets are isolated from frontend code. Nightly jobs enforce the retention periods in the Privacy Policy.
 
 ---
 
 ## The Arkalon ecosystem
 
-The Network is the central hub of the Arkalon ecosystem, which has four apps in production. It is a hub-and-satellite design: one identity hub and portal, plus independent apps that each run in their own container with their own isolated database.
+The Network is the central hub of the Arkalon ecosystem, which has five apps in production. It is a hub-and-satellite design: one identity hub and portal, plus independent apps that each run in their own container with their own isolated database.
 
 | App | Link | What it is |
 | --- | --- | --- |
 | Arkalon Network | [network.rpsleague.fi](https://network.rpsleague.fi) | This hub: identity, directory, Arkalon AI, friends, feedback |
-| RPS League | [rpsleague.fi](https://rpsleague.fi/) | Live-service Rock Paper Scissors prediction arena, 3M+ matches processed |
+| RPS League | [rpsleague.fi](https://rpsleague.fi/) | Live-service Rock Paper Scissors prediction arena, 4M+ matches processed |
 | Arkalon Daily | [daily.rpsleague.fi](https://daily.rpsleague.fi) | Five daily cognitive puzzles with streaks and leaderboards |
 | Arkalon Laboratories | [labs.rpsleague.fi](https://labs.rpsleague.fi) | Sci-fi incremental management game with nested prestige and BigInt scaling to 10^1000 |
+| Arkalon Nexus | [nexus.rpsleague.fi](https://nexus.rpsleague.fi) | Anonymous live stats for the whole ecosystem, with no leaderboards |
 
 The directory also lists planned experiences marked `COMING SOON`, such as a tower defense game, a browser roguelike and a market simulation.
 
@@ -197,7 +203,7 @@ The directory also lists planned experiences marked `COMING SOON`, such as a tow
 
 ## How this was built
 
-Arkalon Network was designed and directed by me, and all of its code is generated by LLMs. It is part of a year of continuous work on the Arkalon ecosystem, with four apps now live in production.
+Arkalon Network was designed and directed by me, and all of its code is generated by LLMs. It is part of a year of continuous work on the Arkalon ecosystem, with five apps now live in production.
 
 I start with a detailed design, then have LLMs generate the project from it. After that it is an iterative loop: I give the repo to an LLM to audit and fix startup errors, and once it runs I test it, direct the visual design, and tell the LLM what to change. I apply the code it returns, test it by hand, and repeat until I judge the project complete.
 
@@ -206,7 +212,7 @@ AI use, stated plainly:
 - **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 231 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
-- **Product feature:** Arkalon AI calls the Gemini API at runtime. That is a feature of the app and is separate from how its code was written.
+- **Product feature:** Arkalon AI calls the Mistral API at runtime. That is a feature of the app and is separate from how its code was written.
 - **Tools:** several LLMs were used across the project.
 
 What is mine: the design, the direction of every change, the testing, the deployment and the ongoing operation.
@@ -231,11 +237,11 @@ The Network is live and serves as the anchor for the ecosystem. It grows as each
 ## Compatibility, privacy and license
 
 - **Supported:** current Chrome, Firefox, Safari and Edge, as a responsive installable PWA for desktop and mobile. The layout holds down to 320 px with no horizontal overflow and uses dynamic viewport height so controls are never hidden by mobile browser bars. Animations fall back to static frames under `prefers-reduced-motion`.
-- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or personal information are required; the feedback form transmits an email only when you explicitly opt in to a reply, and it is never linked to your profile.
-- **Disclaimer:** all points, credits, ratings, cosmetics and rewards across the ecosystem are virtual, with no monetary value. No real-money gambling, cash payouts or withdrawable balances are offered anywhere.
+- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or real names are required; the feedback form transmits an email only when you explicitly opt in to a reply, and it is deleted with the report after 180 days. Full details are in the [Privacy Policy](https://network.rpsleague.fi/privacy).
+- **Disclaimer:** all points, credits, ratings, cosmetics and rewards across the ecosystem are virtual, with no monetary value. No real-money gambling, cash payouts or withdrawable balances are offered anywhere. See the [Terms of Use](https://network.rpsleague.fi/terms).
 
 Copyright (c) 2026 Alex Degerman. All Rights Reserved.
 
 Arkalon Network and all associated source code, assets, systems and files are proprietary. Unauthorized copying, modification, distribution, public hosting, sublicensing, or use of this software, in whole or in part, is strictly prohibited without prior written permission from the copyright holder.
 
-One of four apps in production in the [Arkalon ecosystem](https://network.rpsleague.fi): Arkalon Network, RPS League, Arkalon Daily and Arkalon Laboratories.
+One of five apps in production in the [Arkalon ecosystem](https://network.rpsleague.fi): Arkalon Network, RPS League, Arkalon Daily, Arkalon Laboratories and Arkalon Nexus.

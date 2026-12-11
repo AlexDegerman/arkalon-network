@@ -7,14 +7,14 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Identity Actions**: Validates core identity creation, existing session detection, recovery code restoration, nickname rerolling, and rate limit enforcement for creation and recovery endpoints.
 - **Session Validation**: Verifies HMAC token verification, cookie matching, database session lookup, and expiration handling.
 - **Interest Telemetry**: Tests private vote submission, upsert logic, vote removal, and retrieval of user interest states.
-- **AI Actions**: Validates AI query submission, multi-turn schema parsing, real-money trigger overrides, IP sliding-window rate limiting, prompt caching, and Discord webhook dispatch.
+- **AI Actions**: Validates AI query submission, multi-turn schema parsing, real-money trigger overrides, IP sliding-window rate limiting, daily budget caps that skip cached answers, server-side rejection of conversations beyond three player turns or not ending with a player message, response caching, and Discord webhook dispatch.
 - **Friends Actions**: Validates session-bound caller identity, signed-out defaults, getter error rethrowing, mutation error mapping and domain failure passthrough, invalid UUID and cursor rejection, `beforeId` forwarding, and presence reporting.
 - **Security Utilities**: Validates recovery code generation format, session token signing, constant-time verification, and sliding-window rate limiting.
 
 ## 🤖 AI & RAG Intelligence Test Coverage
 
 - **RAG Semantic Retriever**: Tests query keyword scoring, multi-game trigger detection, and fallback default matching across the 17 ecosystem titles, including Arkalon Farms cozy/casual discovery and offline-progression retrieval.
-- **Model Fallback Chain**: Validates graceful failover handling across `gemini-3.5-flash-lite`, `gemini-2.5-flash-lite`, and `gemini-2.5-flash` on HTTP 404, 429, and 500 errors.
+- **Model Fallback Chain**: Validates failover across `mistral-small-latest`, `ministral-8b-latest`, and `ministral-3b-latest` on HTTP 404, 429, and 500 errors, network failures, and empty answers, the system prompt and conversation sent to the API, and that a missing API key never triggers a request.
 - **Context Builder**: Tests dynamic XML context assembly, hardcoded security boundaries, and turn-aware guidance injection for final turns.
 
 ## 🖥️ Frontend Test Coverage
@@ -45,7 +45,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 ## 📊 Coverage Summary
 
 - **Server Actions**: 5 test files covering identity, session, and interest operations
-- **AI & RAG Utilities**: 2 test files covering retriever scoring, knowledge chunk mapping, and AI query operations
+- **AI & RAG Utilities**: 3 test files covering retriever scoring, knowledge chunk mapping, AI query operations, and the model fallback chain
 - **Lib Utilities**: 5 test files covering cookie, coreId, rateLimit, recoveryCode, and validateOwnership
 - **Registry**: 1 test file covering app registry fields, public filtering, and a logo on every online app
 - **Components**: 11 test files covering directory, navigation, settings, layout, modals, and Arkalon AI components

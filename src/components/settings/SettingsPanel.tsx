@@ -16,6 +16,7 @@ import { validateSessionAction } from '@/app/actions/validateSession'
 import { createCoreIdentityAction } from '@/app/actions/createCoreIdentity'
 import { rerollNicknameAction } from '@/app/actions/rerollNickname'
 import type { CoreIdentity } from '@/types/identity'
+import Link from 'next/link'
 
 interface SettingsPanelProps {
   forceOpen?: boolean
@@ -213,7 +214,7 @@ function SettingsPanelInner({
                 className="text-[0.6875rem] font-semibold tracking-widest"
                 style={{
                   color: 'var(--text-muted)',
-                  fontFamily: "var(--font-jetbrains-mono), monospace"
+                  fontFamily: 'var(--font-jetbrains-mono), monospace'
                 }}
               >
                 CURRENT IDENTITY
@@ -223,7 +224,7 @@ function SettingsPanelInner({
                 <span
                   className="flex-1 whitespace-nowrap tracking-tight font-black leading-tight text-left"
                   style={{
-                    fontFamily: "var(--font-jetbrains-mono), monospace",
+                    fontFamily: 'var(--font-jetbrains-mono), monospace',
                     fontSize:
                       identity.nickname.length > 18
                         ? '11px'
@@ -245,7 +246,7 @@ function SettingsPanelInner({
                     backgroundColor: 'var(--bg-primary)',
                     borderColor: 'var(--border-active)',
                     color: 'var(--accent-network)',
-                    fontFamily: "var(--font-jetbrains-mono), monospace"
+                    fontFamily: 'var(--font-jetbrains-mono), monospace'
                   }}
                 >
                   <Dices
@@ -260,7 +261,7 @@ function SettingsPanelInner({
                 className="text-[0.75rem] tracking-wider"
                 style={{
                   color: 'var(--accent-network)',
-                  fontFamily: "var(--font-jetbrains-mono), monospace"
+                  fontFamily: 'var(--font-jetbrains-mono), monospace'
                 }}
               >
                 ID: {identity.shortId}
@@ -340,7 +341,7 @@ function SettingsPanelInner({
                         backgroundColor: 'var(--bg-primary)',
                         borderColor: 'var(--border-default)',
                         color: 'var(--text-primary)',
-                        fontFamily: "var(--font-jetbrains-mono), monospace",
+                        fontFamily: 'var(--font-jetbrains-mono), monospace',
                         filter: !codeRevealed ? 'blur(6px)' : 'none',
                         userSelect: !codeRevealed ? 'none' : 'text'
                       }}
@@ -419,6 +420,31 @@ function SettingsPanelInner({
               )}
             </>
           )}
+
+          <div
+            className="mt-auto pt-4 border-t flex items-center gap-4 text-[0.6875rem] font-semibold tracking-wider"
+            style={{
+              borderColor: 'var(--border-default)',
+              fontFamily: 'var(--font-jetbrains-mono), monospace'
+            }}
+          >
+            <Link
+              href="/privacy"
+              onClick={() => setSettingsPanelOpen(false)}
+              className="transition-colors duration-150 hover:text-text-primary"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              PRIVACY POLICY
+            </Link>
+            <Link
+              href="/terms"
+              onClick={() => setSettingsPanelOpen(false)}
+              className="transition-colors duration-150 hover:text-text-primary"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              TERMS OF USE
+            </Link>
+          </div>
         </div>
       </div>
     </>

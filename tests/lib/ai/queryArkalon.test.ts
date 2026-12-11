@@ -11,7 +11,8 @@ vi.mock('next/headers', () => ({
 }))
 
 vi.mock('@/lib/ai/rateLimiter', () => ({
-  checkRateLimit: vi.fn(() => ({ allowed: true }))
+  checkRateLimit: vi.fn(() => ({ allowed: true })),
+  checkDailyBudget: vi.fn(() => true)
 }))
 
 vi.mock('@/lib/ai/contextBuilder', () => ({
@@ -38,7 +39,7 @@ vi.mock('@/lib/identity/validateOwnership', () => ({
   validateOwnership: vi.fn(async () => ({ valid: false }))
 }))
 
-import { checkRateLimit } from '@/lib/ai/rateLimiter'
+import { checkRateLimit, checkDailyBudget } from '@/lib/ai/rateLimiter'
 import { buildContext } from '@/lib/ai/contextBuilder'
 import { generateWithFallback } from '@/lib/ai/fallbackModel'
 import { getCached, setCache } from '@/lib/ai/cache'
@@ -47,6 +48,7 @@ describe('queryArkalonAction', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(checkRateLimit).mockReturnValue({ allowed: true })
+    vi.mocked(checkDailyBudget).mockReturnValue(true)
     vi.mocked(getCached).mockReturnValue(null)
   })
 
@@ -146,5 +148,51 @@ describe('queryArkalonAction', () => {
     if (result.status === 'error') {
       expect(result.message).toContain('temporarily unreachable')
     }
+  })
+
+  it('returns rate_limited when the daily budget is exhausted', async () => {
+    vi.mocked(checkDailyBudget).mockReturnValue(false)
+
+    const messages = [{ role: 'user' as const, content: 'What is Arkalon?' }]
+    const result = await queryArkalonAction(messages)
+
+    expect(result.status).toBe('rate_limited')
+    expect(generateWithFallback).not.toHaveBeenCalled()
+  })
+
+  it('serves cached answers without touching the daily budget', async () => {
+    vi.mocked(getCached).mockReturnValue({
+      response: 'Cached prediction calculation.',
+      source: 'Arkalon Core'
+    })
+
+    const messages = [{ role: 'user' as const, content: 'What is Arkalon?' }]
+    await queryArkalonAction(messages)
+
+    expect(checkDailyBudget).not.toHaveBeenCalled()
+  })
+
+  it('rejects conversations beyond three player turns', async () => {
+    const messages = [
+      { role: 'user' as const, content: 'One' },
+      { role: 'user' as const, content: 'Two' },
+      { role: 'user' as const, content: 'Three' },
+      { role: 'user' as const, content: 'Four' }
+    ]
+    const result = await queryArkalonAction(messages)
+
+    expect(result.status).toBe('error')
+    expect(generateWithFallback).not.toHaveBeenCalled()
+  })
+
+  it('rejects conversations that do not end with a player message', async () => {
+    const messages = [
+      { role: 'user' as const, content: 'What is Arkalon?' },
+      { role: 'assistant' as const, content: 'An ancient intelligence.' }
+    ]
+    const result = await queryArkalonAction(messages)
+
+    expect(result.status).toBe('error')
+    expect(generateWithFallback).not.toHaveBeenCalled()
   })
 })
