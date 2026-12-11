@@ -17,6 +17,8 @@ import { submitFeedbackAction } from '@/app/actions/submitFeedback'
 import { validateSessionAction } from '@/app/actions/validateSession'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
 import { AudioControls } from '@/components/layout/AudioControls'
+import { FeedbackHeader } from '@/components/feedback/FeedbackHeader'
+import { email } from 'zod/v4'
 
 const APP_OPTIONS = [
   { slug: 'any', name: 'Any App' },
@@ -24,13 +26,15 @@ const APP_OPTIONS = [
   ...PUBLIC_APPS.map((a) => ({ slug: a.slug, name: a.name }))
 ]
 
-function getCategories(slug: string) {
+// Account deletion is offered only to signed-in players, so the request is tied to their identity
+function getCategories(slug: string, signedIn: boolean) {
   if (slug === 'any' || slug === 'network') {
     return [
       { key: 'general', label: '💬 General Feedback' },
       { key: 'suggestion', label: '💡 Feature Request' },
       { key: 'bug', label: '🐛 Bug Report' },
-      { key: 'ai', label: '🔮 AI Arkalon' }
+      { key: 'ai', label: '🔮 AI Arkalon' },
+      ...(signedIn ? [{ key: 'deletion', label: '🗑️ Account Deletion' }] : [])
     ]
   }
   if (slug === 'nexus') {
@@ -57,10 +61,11 @@ function getPlaceholder(category: string, appSlug: string) {
       bug: 'Describe the issue, steps to reproduce, and expected behavior...',
       ai: 'Ask Arkalon a question or provide feedback about Arkalon AI...',
       gameplay: 'Share feedback on mechanics, difficulty, or balance...',
-      visuals: 'Feedback on graphics, UI, animations, or sound design...'
+      visuals: 'Feedback on graphics, UI, animations, or sound design...',
+      deletion: 'Ask to delete your Arkalon account and all of its data...'
     }[category] || 'Describe your feedback...'
 
-  if (appSlug === 'any') return base
+  if (appSlug === 'any' || category === 'deletion') return base
   const appName = APP_OPTIONS.find((a) => a.slug === appSlug)?.name || appSlug
   return `${base} for ${appName}`
 }
@@ -101,6 +106,12 @@ const STARTERS: Record<string, { label: string; text: string }[]> = {
     { label: 'Visual polish', text: 'The visuals could improve: ' },
     { label: 'Audio issue', text: 'A sound or music issue: ' },
     { label: 'Animation idea', text: 'An animation or effect idea: ' }
+  ],
+  deletion: [
+    {
+      label: 'Delete my account',
+      text: 'Please delete my Arkalon account and all of its data.'
+    }
   ]
 }
 
@@ -171,9 +182,8 @@ function FieldLabel({
 
 export default function FeedbackPage() {
   const [appSlug, setAppSlug] = useState('any')
-  const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
-  const [category, setCategory] = useState(getCategories('any')[0].key)
+  const [category, setCategory] = useState(getCategories('any', false)[0].key)
   const [screenshot, setScreenshot] = useState<File | null>(null)
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(
     null
@@ -182,7 +192,8 @@ export default function FeedbackPage() {
   const [errorMsg, setErrorMsg] = useState('')
   const [isDragging, setIsDragging] = useState(false)
   const [isBanned, setIsBanned] = useState(false)
-  const [emailOpen, setEmailOpen] = useState(false)
+  const [signedIn, setSignedIn] = useState(false)
+  const [threadNumber, setThreadNumber] = useState<number | null>(null)
   const [nickname, setNickname] = useState<string | null>(null)
   const [aiReport, setAiReport] = useState<{
     query: string
@@ -238,6 +249,7 @@ export default function FeedbackPage() {
       .then((session) => {
         if (!cancelled) {
           setNickname(session.valid ? session.nickname : 'Anonymous')
+          setSignedIn(session.valid)
         }
       })
       .catch(() => {
@@ -264,11 +276,6 @@ export default function FeedbackPage() {
       })
     } catch {}
   }, [])
-
-  const toggleEmail = () => {
-    if (emailOpen) setEmail('')
-    setEmailOpen(!emailOpen)
-  }
 
   const applyStarter = (text: string) => {
     setMessage(text)
@@ -324,15 +331,13 @@ export default function FeedbackPage() {
     const formData = new FormData()
     formData.append('appSlug', appSlug)
     formData.append('category', category)
-    formData.append('email', email)
     formData.append('message', buildMessage())
     if (screenshot) formData.append('screenshot', screenshot)
     const result = await submitFeedbackAction(formData)
     if (result.status === 'success') {
       setStatus('success')
+      setThreadNumber(result.number)
       setMessage('')
-      setEmail('')
-      setEmailOpen(false)
       setAiReport(null)
       setAiReasons([])
       setTranscriptOpen(true)
@@ -374,15 +379,30 @@ export default function FeedbackPage() {
               className="font-bold"
               style={{
                 color: 'var(--accent-network)',
-                fontFamily: "var(--font-jetbrains-mono), monospace"
+                fontFamily: 'var(--font-jetbrains-mono), monospace'
               }}
             >
               {nickname ?? 'Anonymous'}
             </span>{' '}
-            and delivered straight to the developer. Thank you for shaping the
-            network.
+            and delivered straight to the developer.{' '}
+            {threadNumber
+              ? 'If there is a reply, it shows up under My feedback.'
+              : 'Thank you for shaping the network.'}
           </p>
           <div className="mt-2 flex flex-col sm:flex-row items-center gap-2">
+            {threadNumber && (
+              <Link
+                href={`/feedback/mine/${threadNumber}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-primary)',
+                  border: '1px solid var(--accent-network)',
+                  color: 'var(--text-primary)'
+                }}
+              >
+                VIEW MY FEEDBACK
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => setStatus('idle')}
@@ -458,33 +478,7 @@ export default function FeedbackPage() {
 
   return (
     <main className="mx-auto w-full max-w-2xl px-3 sm:px-4 pt-3 pb-6 sm:py-5 min-h-dvh flex flex-col">
-      <div className="flex items-center justify-between gap-3 mb-5 shrink-0">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold tracking-wider transition-colors duration-150 hover:bg-bg-elevated cursor-pointer"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            border: '1px solid var(--border-default)',
-            color: 'var(--text-secondary)',
-            fontFamily: 'var(--font-jetbrains-mono), monospace'
-          }}
-          aria-label="Back to Hub"
-        >
-          <ArrowLeft size={13} />
-          <span>HUB</span>
-        </Link>
-        <div className="flex items-center gap-2">
-          <h1
-            className="text-sm sm:text-base font-black tracking-wider"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            FEEDBACK
-          </h1>
-        </div>
-        <div className="w-14 shrink-0 flex justify-end">
-          <AudioControls />
-        </div>
-      </div>
+      <FeedbackHeader active="send" />
 
       <div className="flex flex-col gap-5 flex-1">
         <div
@@ -543,7 +537,7 @@ export default function FeedbackPage() {
               value={appSlug}
               onChange={(e) => {
                 setAppSlug(e.target.value)
-                setCategory(getCategories(e.target.value)[0].key)
+                setCategory(getCategories(e.target.value, signedIn)[0].key)
               }}
               className="w-full appearance-none rounded-md px-3 py-2.5 text-sm font-bold tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
               style={
@@ -574,7 +568,7 @@ export default function FeedbackPage() {
         <div className="flex flex-col gap-1.5">
           <FieldLabel>Category</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
-            {getCategories(appSlug).map(({ key, label }) => (
+            {getCategories(appSlug, signedIn).map(({ key, label }) => (
               <button
                 key={key}
                 type="button"
@@ -765,70 +759,6 @@ export default function FeedbackPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <button
-            type="button"
-            onClick={toggleEmail}
-            aria-expanded={emailOpen}
-            className="flex items-center gap-2 rounded-md border px-3 py-2.5 text-left transition-colors cursor-pointer hover:bg-bg-elevated"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-default)'
-            }}
-          >
-            <Mail size={13} style={{ color: 'var(--text-muted)' }} />
-            <span
-              className="flex-1 text-[11px] font-semibold"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              Want a reply? Add an email
-            </span>
-            <span
-              className="text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded"
-              style={{
-                backgroundColor: 'var(--bg-primary)',
-                color: 'var(--text-muted)'
-              }}
-            >
-              Optional
-            </span>
-            <ChevronDown
-              size={13}
-              className="transition-transform duration-150"
-              style={{
-                color: 'var(--text-muted)',
-                transform: emailOpen ? 'rotate(180deg)' : 'rotate(0deg)'
-              }}
-            />
-          </button>
-          {emailOpen && (
-            <div className="flex flex-col gap-1">
-              <input
-                id="feedback-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                aria-label="Email for reply"
-                className="w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
-                style={
-                  {
-                    backgroundColor: 'var(--bg-primary)',
-                    border: '1px solid var(--border-default)',
-                    color: 'var(--text-primary)',
-                    fontFamily: 'var(--font-inter), system-ui, sans-serif',
-                    '--tw-outline-color': 'var(--accent-network)'
-                  } as React.CSSProperties
-                }
-              />
-              <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                Used only to reply to this report, and deleted with it after 180
-                days.
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-1.5">
           <FieldLabel>Screenshot (Optional)</FieldLabel>
           <div
             onDragOver={(e) => {
@@ -931,8 +861,9 @@ export default function FeedbackPage() {
           className="text-center text-[10px] -mt-2"
           style={{ color: 'var(--text-muted)' }}
         >
-          Goes to a private Discord only the developer can open, and is kept for
-          180 days. A short message is enough.{' '}
+          Goes to a private Discord only the developer can open. Replies show up
+          under My feedback, and threads are kept for 180 days. A short message
+          is enough.{' '}
           <Link
             href="/privacy"
             className="font-bold hover:underline"
