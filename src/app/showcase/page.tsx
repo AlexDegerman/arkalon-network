@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Arkalon Ecosystem Showcase',
     description:
-      'Video demonstration and architecture showcase of Arkalon Network, RPS League, Arkalon Daily, and Arkalon Laboratories.',
+      'Video demonstration and architecture showcase of Arkalon Network, RPS League, Arkalon Daily, Arkalon Laboratories, and Arkalon Nexus.',
     url: 'https://network.rpsleague.fi/showcase',
     siteName: 'Arkalon Network',
     images: [
@@ -145,7 +145,7 @@ export default function ShowcasePage() {
         </h1>
 
         <p className="text-xs sm:text-sm text-(--text-secondary) max-w-2xl leading-relaxed">
-          Four live production web applications unified by custom
+          Five live production web applications unified by custom
           cross-subdomain SSO, isolated PostgreSQL databases, real-time
           Server-Sent Events, deterministic puzzle engines, and BigInt
           progression math.
@@ -266,7 +266,7 @@ export default function ShowcasePage() {
             </li>
             <li>
               <strong className="text-white">Real-time &amp; BigInt:</strong>{' '}
-              RPS League streams 5-second rounds via SSE and has processed 3M+
+              RPS League streams 5-second rounds via SSE and has processed 4M+
               matches; Labs scales exact BigInt math to{' '}
               <code className="text-indigo-300 font-mono text-xs">10^1000</code>
               .
@@ -290,6 +290,31 @@ export default function ShowcasePage() {
         </div>
       </section>
 
+      {/* Nexus Walkthrough: public stats dashboard (16:9) */}
+      <section className="w-full max-w-3xl flex flex-col items-center mb-14 sm:mb-16">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-(--text-secondary) mb-2.5">
+          03 &middot; Arkalon Nexus Stats Dashboard
+        </span>
+        <div
+          className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden border-2 bg-black shadow-2xl"
+          style={{
+            borderColor: 'var(--border-active)',
+            boxShadow: '0 0 50px rgba(14, 165, 233, 0.15)'
+          }}
+        >
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster="/nexus-poster.jpg"
+            className="w-full h-full object-contain bg-black"
+          >
+            <source src="/nexus.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </section>
+
       {/* Production Satellite Applications */}
       <section className="max-w-4xl w-full mb-14">
         <div className="text-center mb-5">
@@ -304,7 +329,7 @@ export default function ShowcasePage() {
             titleClass="g-dqgs"
             category="SSO Hub & AI Oracle"
             description="Master identity authority issuing cryptographic mnemonic recovery codes, 3-word handles, dual-cookie root SSO, shared friends APIs, and in-memory RAG support."
-            stack={['Next.js 16', 'HMAC SSO', 'Gemini RAG', 'PostgreSQL']}
+            stack={['Next.js 16', 'HMAC SSO', 'Mistral RAG', 'PostgreSQL']}
             href="https://network.rpsleague.fi"
             repoHref="https://github.com/AlexDegerman/arkalon-network"
           />
@@ -337,6 +362,16 @@ export default function ShowcasePage() {
             stack={['Next.js 16', 'BigInt', 'Offline Sim', 'PostgreSQL']}
             href="https://labs.rpsleague.fi"
             repoHref="https://github.com/AlexDegerman/arkalon-labs"
+          />
+
+          <ShowcaseAppCard
+            name="ARKALON NEXUS"
+            titleClass="title-nexus"
+            category="Public Stats Dashboard"
+            description="Anonymous, aggregate-only stats for the whole ecosystem, pulled every five minutes through one versioned contract, with small-group masking and no leaderboards."
+            stack={['Next.js 16', 'zod', 'SVG Charts', 'PostgreSQL']}
+            href="https://nexus.rpsleague.fi"
+            repoHref="https://github.com/AlexDegerman/arkalon-nexus"
           />
         </div>
 

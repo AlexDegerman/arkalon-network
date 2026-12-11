@@ -57,6 +57,8 @@ export async function buildContext(
           <route name="Settings &amp; Identity" url="https://network.rpsleague.fi/settings" path="/settings" />
           <route name="Ecosystem Showcase" url="https://network.rpsleague.fi/showcase" path="/showcase" />
           <route name="Arkalon AI" url="https://network.rpsleague.fi/ai" path="/ai" />
+          <route name="Privacy Policy" url="https://network.rpsleague.fi/privacy" path="/privacy" />
+          <route name="Terms of Use" url="https://network.rpsleague.fi/terms" path="/terms" />
         </system_routes>
       </ecosystem_overview>
 
