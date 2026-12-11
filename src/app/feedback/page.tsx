@@ -16,9 +16,7 @@ import {
 import { submitFeedbackAction } from '@/app/actions/submitFeedback'
 import { validateSessionAction } from '@/app/actions/validateSession'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
-import { AudioControls } from '@/components/layout/AudioControls'
 import { FeedbackHeader } from '@/components/feedback/FeedbackHeader'
-import { email } from 'zod/v4'
 
 const APP_OPTIONS = [
   { slug: 'any', name: 'Any App' },

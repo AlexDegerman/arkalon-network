@@ -4,6 +4,7 @@ import { Newspaper, Bot, MessageSquare, Users } from 'lucide-react'
 import { getSummary } from '@/app/actions/friends'
 import { useFriendsSummary } from '@alexdegerman/arkalonfriends'
 import { useUiStore } from '@/app/stores/uiStore'
+import { useFeedbackUnread } from '@/components/feedback/useFeedbackUnread'
 
 const NAV_ITEMS = [
   { href: '/news', label: 'NEWS', Icon: Newspaper },

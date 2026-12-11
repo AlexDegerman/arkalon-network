@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 
-const { mockUseFriendsSummary } = vi.hoisted(() => ({
-  mockUseFriendsSummary: vi.fn()
+const { mockUseFriendsSummary, mockUseFeedbackUnread } = vi.hoisted(() => ({
+  mockUseFriendsSummary: vi.fn(),
+  mockUseFeedbackUnread: vi.fn()
 }))
 
 vi.mock('@alexdegerman/arkalonfriends', () => ({
@@ -13,11 +14,16 @@ vi.mock('@/app/actions/friends', () => ({
   getSummary: vi.fn()
 }))
 
+vi.mock('@/components/feedback/useFeedbackUnread', () => ({
+  useFeedbackUnread: mockUseFeedbackUnread
+}))
+
 import { DirectoryNav } from '@/components/directory/DirectoryNav'
 
 describe('DirectoryNav', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mockUseFeedbackUnread.mockReturnValue(0)
   })
 
   it('renders no badge when total is 0', () => {
@@ -61,5 +67,49 @@ describe('DirectoryNav', () => {
       '4 friend requests, 6 unread messages'
     )
     expect(badges[0]).toHaveTextContent('9+')
+  })
+
+  it('renders no feedback badge when there are no new replies', () => {
+    mockUseFriendsSummary.mockReturnValue({
+      total: 0,
+      incomingRequests: 0,
+      unreadMessages: 0
+    })
+
+    render(<DirectoryNav />)
+
+    expect(
+      screen.queryByLabelText(/new feedback replies/)
+    ).not.toBeInTheDocument()
+  })
+
+  it('renders the feedback reply badge with an accessible label', () => {
+    mockUseFriendsSummary.mockReturnValue({
+      total: 0,
+      incomingRequests: 0,
+      unreadMessages: 0
+    })
+    mockUseFeedbackUnread.mockReturnValue(2)
+
+    render(<DirectoryNav />)
+
+    const badges = screen.getAllByLabelText('2 new feedback replies')
+    expect(badges.length).toBeGreaterThan(0)
+    expect(badges[0]).toHaveTextContent('2')
+  })
+
+  it('caps the feedback reply badge at 9+', () => {
+    mockUseFriendsSummary.mockReturnValue({
+      total: 0,
+      incomingRequests: 0,
+      unreadMessages: 0
+    })
+    mockUseFeedbackUnread.mockReturnValue(12)
+
+    render(<DirectoryNav />)
+
+    expect(
+      screen.getAllByLabelText('12 new feedback replies')[0]
+    ).toHaveTextContent('9+')
   })
 })

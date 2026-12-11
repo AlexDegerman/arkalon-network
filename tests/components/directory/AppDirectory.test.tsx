@@ -10,6 +10,10 @@ vi.mock('@/components/directory/AppCard', () => ({
   )
 }))
 
+vi.mock('@/app/actions/myFeedback', () => ({
+  getFeedbackUnreadAction: vi.fn().mockResolvedValue(0)
+}))
+
 describe('AppDirectory', () => {
   beforeEach(() => {
     vi.clearAllMocks()

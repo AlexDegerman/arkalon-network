@@ -13,11 +13,18 @@ vi.mock('@/app/actions/validateSession', () => ({
   validateSessionAction: (...args: any[]) => mockValidateSessionAction(...args)
 }))
 
+vi.mock('@/app/actions/myFeedback', () => ({
+  getFeedbackUnreadAction: vi.fn().mockResolvedValue(0)
+}))
+
 describe('FeedbackPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     sessionStorage.clear()
-    mockSubmitFeedbackAction.mockResolvedValue({ status: 'success' })
+    mockSubmitFeedbackAction.mockResolvedValue({
+      status: 'success',
+      number: 42
+    })
     mockValidateSessionAction.mockResolvedValue({
       valid: true,
       coreId: '123e4567-e89b-12d3-a456-426614174000',
@@ -32,12 +39,27 @@ describe('FeedbackPage', () => {
     expect(screen.getByText('FEEDBACK')).toBeInTheDocument()
   })
 
-  it('renders all form fields: app, category, email, and message', () => {
+  it('renders all form fields: app, category, and message, with no email field', () => {
     render(<FeedbackPage />)
     expect(screen.getByText('App')).toBeInTheDocument()
     expect(screen.getByText('Category')).toBeInTheDocument()
-    expect(screen.getByText(/email/i)).toBeInTheDocument()
     expect(screen.getByText('Message')).toBeInTheDocument()
+    expect(screen.queryByText(/email/i)).not.toBeInTheDocument()
+    expect(
+      screen.queryByPlaceholderText('your@email.com')
+    ).not.toBeInTheDocument()
+  })
+
+  it('renders the Send and My feedback tabs with Send active', () => {
+    render(<FeedbackPage />)
+    expect(screen.getByRole('link', { name: 'Send' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+    expect(screen.getByRole('link', { name: 'My feedback' })).toHaveAttribute(
+      'href',
+      '/feedback/mine'
+    )
   })
 
   it('defaults to "any" app slug', () => {
@@ -194,21 +216,71 @@ describe('FeedbackPage', () => {
     expect(await screen.findByText('Anonymous')).toBeInTheDocument()
   })
 
-  it('keeps the email input hidden until the reply toggle is opened', () => {
+  it('offers the Account Deletion category only to signed-in players', async () => {
     render(<FeedbackPage />)
     expect(
-      screen.queryByPlaceholderText('your@email.com')
-    ).not.toBeInTheDocument()
-    fireEvent.click(screen.getByText('Want a reply? Add an email'))
-    fireEvent.change(screen.getByPlaceholderText('your@email.com'), {
-      target: { value: 'dev@example.com' }
-    })
-    fireEvent.click(screen.getByText('Want a reply? Add an email'))
+      await screen.findByRole('button', { name: /account deletion/i })
+    ).toBeInTheDocument()
+  })
+
+  it('hides the Account Deletion category without a session', async () => {
+    mockValidateSessionAction.mockResolvedValue({ valid: false })
+    render(<FeedbackPage />)
+    await screen.findByText('Anonymous')
     expect(
-      screen.queryByPlaceholderText('your@email.com')
+      screen.queryByRole('button', { name: /account deletion/i })
     ).not.toBeInTheDocument()
-    fireEvent.click(screen.getByText('Want a reply? Add an email'))
-    expect(screen.getByPlaceholderText('your@email.com')).toHaveValue('')
+  })
+
+  it('hides the Account Deletion category for a specific app', async () => {
+    render(<FeedbackPage />)
+    await screen.findByRole('button', { name: /account deletion/i })
+    fireEvent.change(screen.getAllByRole('combobox')[0], {
+      target: { value: 'rps' }
+    })
+    expect(
+      screen.queryByRole('button', { name: /account deletion/i })
+    ).not.toBeInTheDocument()
+  })
+
+  it('sends no email field with the submission', async () => {
+    render(<FeedbackPage />)
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Test message' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: /transmit feedback/i }))
+    await waitFor(() => {
+      expect(mockSubmitFeedbackAction).toHaveBeenCalledTimes(1)
+    })
+    const sent = mockSubmitFeedbackAction.mock.calls[0][0] as FormData
+    expect(sent.has('email')).toBe(false)
+  })
+
+  it('links to the new thread after a signed-in submission', async () => {
+    render(<FeedbackPage />)
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Test message' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: /transmit feedback/i }))
+    const link = await screen.findByRole('link', { name: /view my feedback/i })
+    expect(link).toHaveAttribute('href', '/feedback/mine/42')
+    expect(screen.getByText(/shows up under My feedback/i)).toBeInTheDocument()
+  })
+
+  it('shows no thread link when the submission had no thread', async () => {
+    mockSubmitFeedbackAction.mockResolvedValue({
+      status: 'success',
+      number: null
+    })
+    render(<FeedbackPage />)
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'Test message' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: /transmit feedback/i }))
+    await screen.findByText(/transmission received/i)
+    expect(
+      screen.queryByRole('link', { name: /view my feedback/i })
+    ).not.toBeInTheDocument()
   })
 
   it('inserts a quick starter into the message box', () => {
