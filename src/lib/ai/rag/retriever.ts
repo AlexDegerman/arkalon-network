@@ -254,23 +254,22 @@ export function retrieveRelevantChunks(
     } else if (carriedApps.has(chunk.appSlug)) {
       score += 8
     }
-
     if (q.includes(chunk.title.toLowerCase())) {
       score += 20
     }
-
     for (const kw of chunk.keywords) {
       if (matchesTerm(q, kw)) {
         score += 8
+      } else if (prior && matchesTerm(prior, kw)) {
+        // Follow-ups keep the prior topic's chunks in context at half weight
+        score += 4
       }
     }
-
     for (const word of words) {
       if (chunk.content.toLowerCase().includes(word)) {
         score += 1
       }
     }
-
     return { chunk, score }
   })
 

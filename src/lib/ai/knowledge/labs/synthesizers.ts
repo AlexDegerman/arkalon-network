@@ -1,6 +1,6 @@
 export const labsSynthesizers = `
 SYSTEM DEFINITIONS: ARKALON LABS SYNTHESIZERS
-Synthesizers are 4 secondary buildings purchased with Research Points that generate Artifact Dust and Operation Points instead of RP. They live in the Synthesizers tab, the second tab beside Generators at the top of the Facility Equipment panel (the generator list on desktop, the Lab screen on mobile). The tab is completely hidden until Relics & Artifacts unlocks, then appears with a NEW badge until you own your first Synthesizer. Purchases share the x1 / x10 / x100 / MAX bulk selector with generators. Synthesizers never add RP/sec; they convert RP investment into the facility's secondary economy.
+Synthesizers are 4 secondary buildings purchased with Research Points that generate Artifact Dust and Operation Points instead of RP. They live in the Synthesizers tab, the second tab beside Generators at the top of the Facility Equipment panel (the generator list on desktop, the Lab screen on mobile). The tab is completely hidden until Relics & Artifacts unlocks, then appears with a NEW badge until you own your first Synthesizer. Purchases share the x1 / x10 / x100 / MAX bulk selector with generators. Synthesizers never add RP/sec; they convert RP investment into the facility's secondary economy. The four buildings in the roster below are the only Synthesizers that exist; there is no Arkalon Resonance Synthesizer or Reality Synthesizer, and no Synthesizer produces Arkalon Resonance or gates a megaproject.
 --- BUILDING ROSTER (Name | Unlock Gate | Base Cost | Growth | Output per Unit) ---
 Dust Condenser | Relics unlocked | 10,000 RP | 1.35 | +1.0 Artifact Dust/min
 Sub-Space Dredger | Excavation unlocked | 50,000 RP | 1.35 | +4 Artifact Dust/min and +5% probe scan speed
@@ -55,4 +55,6 @@ Q: Are Cosmic Telemetry Arrays worth it before Operations?
 A: They stay locked until your first Tier I prestige, and their PTS output only flows while Anomalous Operations is unlocked, which arrives at the same milestone.
 Q: Do Entropic Crucibles boost probe Dust?
 A: No. The Crucible amplifier only multiplies Synthesizer output. Probe yields scale with Era, Dyson Swarm, veteran ranks, and subsystems instead.
+Q: Which Synthesizer produces Arkalon Resonance?
+A: None; Synthesizers only produce Artifact Dust and Operation Points. AR is granted solely by Tier I Reality Recalibration prestige, and the Matrix Mirror needs 200 AR held unspent, never a Synthesizer.
 `

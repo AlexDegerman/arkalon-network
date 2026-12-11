@@ -15,6 +15,7 @@ Arkalon Matrix Mirror | 5 x 10^46 RP | Chronos Array complete, 200 Arkalon Reson
 Omega Singularity Sphere | 10^82 RP | Matrix Mirror complete, 50 Stellar Harvesters, 25 Galactic Engines, 10^80 lifetime RP | Unlocks Tier III Singular Synthesis at 10^85 RP and adds +0.25 to the master production exponent.
 Arkalon Dyson Swarm | 10^85 RP, multiplied by 10^5 per level | Omega Sphere complete and 10^85 lifetime RP | Repeatable endless structure: +10% compounding global RP and an asymptotic production exponent bonus per level.
 The Matrix Mirror's 200 AR requirement is a held-balance gate, not a payment: hold at least 200 unspent Arkalon Resonance when you press Activate Construction, and nothing ever consumes, converts, or allocates that AR. Spending AR in the Resonance shop lowers your held balance and can lock the Mirror until you prestige for more, so keep 200 AR unspent until the build starts. The gate is checked only at activation, so once construction is running you can spend AR freely, but re-activating a deactivated structure must meet every requirement again.
+No research node, Synthesizer, relic, or Artifact Dust purchase ever gates a megaproject; the roster requirements above are the only gates. If the Mirror stays locked after the Chronos Array, the missing gate is held AR below 200 (earn more through Tier I Reality Recalibration), fewer than 100 Infinite Simulations, or lifetime RP below 10^45.
 --- PHASED CONSTRUCTION PERKS ---
 Every structure grants perks at 25%, 50%, 75%, and 100% absorption. Perks activate mid-build and remain permanently once the structure is complete.
 Chronos Array:
@@ -72,4 +73,6 @@ Q: Why does my Matrix Mirror card show requirements instead of an allocation sli
 A: The slider exists only while a structure is actively under construction, and a finished structure like the Chronos Array never shows one. Until every requirement is met and you press Activate Construction the card lists what is missing, and only one structure can build at a time.
 Q: Does activating the Matrix Mirror spend my 200 AR?
 A: No. The 200 AR is a held-balance gate checked at activation and is never deducted, converted, or consumed.
+Q: I completed the Chronos Array, so why is the Arkalon Matrix Mirror still locked?
+A: The Chronos Array is only one of four gates; the card also needs 200 unspent AR held, 100 Infinite Simulations, and 10^45 lifetime RP. Nothing in the Research Matrix or Synthesizers tab unlocks a megaproject, so if AR is short, run Tier I Reality Recalibration prestiges until you hold 200.
 `

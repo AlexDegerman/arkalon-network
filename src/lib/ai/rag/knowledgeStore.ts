@@ -523,6 +523,8 @@ export const KNOWLEDGE_REGISTRY: KnowledgeChunk[] = [
     title: 'Arkalon Labs Synthesizers',
     keywords: [
       'synthesizers',
+      'synthesizer',
+      'resonance synthesizer',
       'dust condenser',
       'sub-space dredger',
       'cosmic telemetry array',
