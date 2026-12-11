@@ -12,6 +12,25 @@ interface RateLimitState {
 
 const rateLimitMap = new Map<string, RateLimitState>()
 
+// IPv6 users hold a whole /64 block, so limits key on the block, not the address
+export function rateLimitKey(ip: string): string {
+  if (!ip.includes(':')) return ip
+
+  // IPv4-mapped IPv6 such as ::ffff:1.2.3.4
+  if (ip.includes('.')) return ip.slice(ip.lastIndexOf(':') + 1)
+
+  const [head, tail = ''] = ip.split('::')
+  const headParts = head ? head.split(':') : []
+  const tailParts = tail ? tail.split(':') : []
+  const missing = Math.max(0, 8 - headParts.length - tailParts.length)
+  const parts = [
+    ...headParts,
+    ...Array<string>(missing).fill('0'),
+    ...tailParts
+  ]
+  return `${parts.slice(0, 4).join(':').toLowerCase()}::/64`
+}
+
 export function checkRateLimit(ip: string): RateLimitResult {
   const now = Date.now()
 
@@ -57,8 +76,9 @@ export function checkRateLimit(ip: string): RateLimitResult {
 }
 
 // Daily caps keep the paid AI budget safe from scripted draining
-const DAILY_LIMIT_PER_IP = 20
-const GLOBAL_DAILY_LIMIT = 120
+// 80 answers at the largest possible request stay under the monthly cap
+const DAILY_LIMIT_PER_IP = 15
+const GLOBAL_DAILY_LIMIT = 80
 
 interface DailyCount {
   day: string
@@ -90,6 +110,19 @@ export function checkDailyBudget(ip: string): boolean {
 
   dailyMap.set(ip, { day, count: ipCount + 1 })
   globalDaily.count++
+  return true
+}
+
+let budgetAlertDay = ''
+
+// True once per UTC day after the site-wide cap is reached, so the alert fires only once
+export function consumeBudgetAlert(): boolean {
+  const day = utcDay()
+  if (globalDaily.day !== day || globalDaily.count < GLOBAL_DAILY_LIMIT) {
+    return false
+  }
+  if (budgetAlertDay === day) return false
+  budgetAlertDay = day
   return true
 }
 

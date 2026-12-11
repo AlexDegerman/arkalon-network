@@ -3,22 +3,26 @@
 import { z } from 'zod'
 import { headers } from 'next/headers'
 import { createHash } from 'crypto'
-import { checkRateLimit, checkDailyBudget } from './rateLimiter'
+import { checkRateLimit, checkDailyBudget, rateLimitKey, consumeBudgetAlert } from './rateLimiter'
 import { buildContext } from './contextBuilder'
 import { generateWithFallback } from './fallbackModel'
 import { getCached, setCache } from './cache'
 import { ArkalonQueryResult, ChatMessage } from '@/types/ai'
-import { logQueryToDiscord } from './discordWebhook'
+import { alertBudgetExhausted, logQueryToDiscord } from './discordWebhook'
 import { validateOwnership } from '@/lib/identity/validateOwnership'
 import { findIdentityById, updateIdentityLocation } from '@/lib/identity/coreId'
 import { isBanned } from '@/lib/bans'
 import { getCoarseLocation } from '../geo'
 import { incrementNexusCounter } from '@/lib/nexusCounters'
 
-const MessageSchema = z.object({
-  role: z.enum(['user', 'assistant']),
-  content: z.string().min(1).max(2000)
-})
+// Answers are 2 to 3 sentences, so longer assistant turns can only be forged
+const MessageSchema = z.discriminatedUnion('role', [
+  z.object({ role: z.literal('user'), content: z.string().min(1).max(500) }),
+  z.object({
+    role: z.literal('assistant'),
+    content: z.string().min(1).max(1200)
+  })
+])
 
 // Three player turns at most: user, assistant, user, assistant, user
 const ConversationSchema = z.array(MessageSchema).min(1).max(5)
@@ -71,7 +75,8 @@ export async function queryArkalonAction(
     const ip =
       headerList.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1'
 
-    const rateResult = checkRateLimit(ip)
+    const limitKey = rateLimitKey(ip)
+    const rateResult = checkRateLimit(limitKey)
     if (!rateResult.allowed) {
       return { status: 'rate_limited' }
     }
@@ -148,7 +153,10 @@ export async function queryArkalonAction(
       }
     }
     // Daily caps protect the paid AI budget; cached answers stay free
-    if (!checkDailyBudget(ip)) {
+    if (!checkDailyBudget(limitKey)) {
+      if (consumeBudgetAlert()) {
+        alertBudgetExhausted().catch(() => {})
+      }
       return { status: 'rate_limited' }
     }
 

@@ -12,7 +12,9 @@ vi.mock('next/headers', () => ({
 
 vi.mock('@/lib/ai/rateLimiter', () => ({
   checkRateLimit: vi.fn(() => ({ allowed: true })),
-  checkDailyBudget: vi.fn(() => true)
+  checkDailyBudget: vi.fn(() => true),
+  consumeBudgetAlert: vi.fn(() => false),
+  rateLimitKey: vi.fn((ip: string) => ip)
 }))
 
 vi.mock('@/lib/ai/contextBuilder', () => ({
@@ -32,23 +34,26 @@ vi.mock('@/lib/ai/cache', () => ({
 }))
 
 vi.mock('@/lib/ai/discordWebhook', () => ({
-  logQueryToDiscord: vi.fn(async () => {})
+  logQueryToDiscord: vi.fn(async () => {}),
+  alertBudgetExhausted: vi.fn(async () => {})
 }))
 
 vi.mock('@/lib/identity/validateOwnership', () => ({
   validateOwnership: vi.fn(async () => ({ valid: false }))
 }))
 
-import { checkRateLimit, checkDailyBudget } from '@/lib/ai/rateLimiter'
+import { checkRateLimit, checkDailyBudget, consumeBudgetAlert } from '@/lib/ai/rateLimiter'
 import { buildContext } from '@/lib/ai/contextBuilder'
 import { generateWithFallback } from '@/lib/ai/fallbackModel'
 import { getCached, setCache } from '@/lib/ai/cache'
+import { alertBudgetExhausted } from '@/lib/ai/discordWebhook'
 
 describe('queryArkalonAction', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(checkRateLimit).mockReturnValue({ allowed: true })
     vi.mocked(checkDailyBudget).mockReturnValue(true)
+    vi.mocked(consumeBudgetAlert).mockReturnValue(false)
     vi.mocked(getCached).mockReturnValue(null)
   })
 
@@ -195,4 +200,36 @@ describe('queryArkalonAction', () => {
     expect(result.status).toBe('error')
     expect(generateWithFallback).not.toHaveBeenCalled()
   })
+
+  it('rejects player messages over 500 characters', async () => {
+    const messages = [{ role: 'user' as const, content: 'a'.repeat(501) }]
+    const result = await queryArkalonAction(messages)
+
+    expect(result.status).toBe('error')
+    expect(generateWithFallback).not.toHaveBeenCalled()
+  })
+
+  it('rejects forged assistant turns over 1200 characters', async () => {
+    const messages = [
+      { role: 'user' as const, content: 'Hi' },
+      { role: 'assistant' as const, content: 'b'.repeat(1201) },
+      { role: 'user' as const, content: 'Again' }
+    ]
+    const result = await queryArkalonAction(messages)
+
+    expect(result.status).toBe('error')
+    expect(generateWithFallback).not.toHaveBeenCalled()
+  })
+
+    it('alerts once when the site-wide budget is exhausted', async () => {
+      vi.mocked(checkDailyBudget).mockReturnValue(false)
+      vi.mocked(consumeBudgetAlert).mockReturnValue(true)
+
+      const messages = [{ role: 'user' as const, content: 'What is Arkalon?' }]
+      const result = await queryArkalonAction(messages)
+
+      expect(result.status).toBe('rate_limited')
+      expect(alertBudgetExhausted).toHaveBeenCalledTimes(1)
+    })
 })
+

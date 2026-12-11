@@ -85,6 +85,17 @@ export async function createCoreIdentityAction(): Promise<CreateIdentityResult> 
       return { status: 'rate_limited' }
     }
 
+    // Site-wide cap against scripted account creation
+    const globalAllowed = checkRateLimit(
+      'global',
+      'identity_creation',
+      300,
+      60 * 60 * 1000
+    )
+    if (!globalAllowed) {
+      return { status: 'rate_limited' }
+    }
+
     const recoveryCode = generateRecoveryCode()
     const nickname = generateNickname()
     const shortId = generateShortId()

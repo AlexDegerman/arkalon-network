@@ -1,4 +1,5 @@
 import 'server-only'
+import { rateLimitKey } from '../ai/rateLimiter'
 
 type RateLimitEntry = {
   count: number
@@ -13,8 +14,9 @@ let checksSinceCleanup = 0
 const CLEANUP_INTERVAL = 100
 const MAX_WINDOW_MS = 60 * 60 * 1000
 
+// IPv6 addresses are grouped by /64 block so rotating addresses gains nothing
 function makeKey(ip: string, action: RateLimitKey): string {
-  return `${action}:${ip}`
+  return `${action}:${rateLimitKey(ip)}`
 }
 
 function cleanupStaleEntries(): void {

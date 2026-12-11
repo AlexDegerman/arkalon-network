@@ -276,7 +276,7 @@ export function ArkalonOracle() {
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border-default)',
                   color: 'var(--text-secondary)',
-                  fontFamily: "var(--font-jetbrains-mono), monospace"
+                  fontFamily: 'var(--font-jetbrains-mono), monospace'
                 }}
               >
                 {s}
@@ -448,6 +448,7 @@ export function ArkalonOracle() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
+                maxLength={500}
                 placeholder={
                   userTurnCount === 0
                     ? 'Query Arkalon or tap a suggestion...'
@@ -459,7 +460,7 @@ export function ArkalonOracle() {
                     backgroundColor: 'var(--bg-surface)',
                     border: '1px solid var(--border-default)',
                     color: 'var(--text-primary)',
-                    fontFamily: "var(--font-jetbrains-mono), monospace",
+                    fontFamily: 'var(--font-jetbrains-mono), monospace',
                     '--tw-outline-color': 'var(--accent-network)'
                   } as React.CSSProperties
                 }

@@ -92,3 +92,23 @@ export async function logQueryToDiscord({
     payload: { embeds: [embed] }
   })
 }
+
+export async function alertBudgetExhausted(): Promise<void> {
+  const webhookUrl = process.env.DISCORD_AI_WEBHOOK_URL
+  if (!webhookUrl) return
+
+  await sendDiscordWebhook({
+    webhookUrl,
+    payload: {
+      embeds: [
+        {
+          title: '⚠️ Arkalon AI daily budget reached',
+          color: 0xef4444,
+          description:
+            'The site-wide daily cap of generated answers was reached. Further questions get the rate limit message until 00:00 UTC. If traffic looks unusual, check the AI log for abuse.',
+          timestamp: new Date().toISOString()
+        }
+      ]
+    }
+  })
+}

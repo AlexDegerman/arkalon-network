@@ -24,6 +24,15 @@ export async function restoreCoreIdentityAction(
     const allowed = checkRateLimit(ip, 'recovery_entry', 10, 60 * 60 * 1000)
     if (!allowed) return { status: 'rate_limited' }
 
+    // Site-wide cap, since a guess only needs to match any account
+    const globalAllowed = checkRateLimit(
+      'global',
+      'recovery_entry',
+      30,
+      60 * 60 * 1000
+    )
+    if (!globalAllowed) return { status: 'rate_limited' }
+
     const parsed = RecoveryCodeSchema.safeParse(code.trim())
     if (!parsed.success) return { status: 'not_found' }
 

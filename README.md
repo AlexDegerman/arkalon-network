@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Mistral API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity and social APIs for satellite apps |
-Evidence: tests validate failover on HTTP 404, 429 and 500 responses.
+| Quality | 266 Vitest tests across 36 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -56,11 +56,11 @@ Evidence: tests cover query keyword scoring, multi-app trigger detection, defaul
 
 **4. A model fallback chain that is tested, not assumed**
 Queries cascade through `mistral-small-latest`, then `ministral-8b-latest`, then `ministral-3b-latest` over a plain `fetch` call with a 15-second timeout, recovering from capacity throttles, network spikes and model deprecation. Each model has its own quota, so one throttled model never takes the assistant offline.
-Evidence: tests validate failover on HTTP 404, 429 and 500 responses.
+Evidence: tests validate failover on HTTP 404, 429 and 500 responses, network failures and empty answers, and that a missing key never reaches the API.
 
 **5. Layered abuse protection**
-In-memory sliding-window rate limits guard recovery attempts (10 per hour), identity creation (5 per hour) and AI queries (5 per minute with escalating cooldowns). Because the AI is a paid API, generated answers also have daily caps per IP and site-wide, and the three-turn limit is enforced on the server, so a script cannot drain the monthly budget. Cached answers never count against the caps. System-level refusals intercept prompt injection, context extraction, real-money cashout questions and attempts to fish for user data. Feedback arrives with a one-click `[Ban User]` action that flags the user's identity against feedback and AI use without touching their account or gameplay.
-Evidence: tests cover sliding-window rate limiting, real-money trigger overrides, per-IP AI limits, prompt caching and webhook dispatch.
+In-memory sliding-window rate limits guard recovery attempts (10 per hour per address and 30 per hour site-wide, since a guessed code only needs to match any account), identity creation (5 per hour per address, 300 per hour site-wide) and AI queries (5 per minute with escalating cooldowns). IPv6 addresses are limited per /64 block everywhere, so rotating addresses gains nothing. Because the AI is a paid API, generated answers also have daily caps per address and site-wide, and the three-turn limit and message sizes are enforced on the server, so a script cannot drain the monthly budget. Cached answers never count against the caps, and reaching the site-wide cap posts a one-time Discord alert. System-level refusals intercept prompt injection, context extraction, real-money cashout questions and attempts to fish for user data. Feedback arrives with a one-click `[Ban User]` action that flags the user's identity against feedback and AI use without touching their account or gameplay.
+Evidence: tests cover sliding-window rate limiting, real-money trigger overrides, per-IP AI limits, daily budget caps and the budget alert, IPv6 block grouping, message size limits, prompt caching and webhook dispatch.
 
 **6. A hub that other apps can depend on**
 Satellite apps call secret-protected internal endpoints, so the Network stays the single source of truth for dictionaries, wordbanks and identity persistence. It also carried the zero-downtime migration of 1,500+ legacy RPS League players into the unified identity system. For Arkalon Nexus, the public stats dashboard, the hub serves an aggregate-only stats route with player, friendship and message counts, plus fire-and-forget counters for answered AI questions and nickname rerolls that never affect the request they count.
@@ -158,12 +158,12 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-258 Vitest tests across 35 test files (details in [tests.md](./tests.md)):
+266 Vitest tests across 36 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
-| Server actions (5 files) | Identity creation and recovery, session validation, interest telemetry, friends actions |
-| AI and RAG (3 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, daily budget caps, server-side turn limits, response caching, model fallback chain |
+| Server actions (6 files) | Identity creation and recovery, session validation, interest telemetry, friends actions |
+| AI and RAG (4 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, daily budget caps and the exhaustion alert, IPv6 block grouping, server-side turn and message size limits, response caching, model fallback chain |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
 | Registry (1 file) | App registry fields, public filtering and logos on every live app |
 | Components (11 files) | Directory, navigation badge, app cards and logos, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
@@ -209,7 +209,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 231 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 266 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Mistral API at runtime. That is a feature of the app and is separate from how its code was written.
