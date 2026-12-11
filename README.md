@@ -31,7 +31,7 @@ A visitor arrives at any Arkalon app and is instantly provisioned a permanent id
 | Arkalon Core | Zero-friction accounts: UUID, procedural nickname, recovery phrase, cross-subdomain SSO |
 | Arkalon AI | In-universe intelligence at `/ai` that answers questions about the ecosystem using in-memory RAG over Mistral, an EU-based model provider |
 | App directory | Featured hero card + grid cards with app logos, autoplaying video previews, NEW and UPDATED badges, a full-video modal player |
-| Feedback and moderation | Anonymous bug, suggestion, and AI-answer reports under your Arkalon nickname, delivered by Discord webhook with one-click abuse bans |
+| Feedback and moderation | Bug, suggestion and AI-answer reports under your Arkalon nickname, kept as private threads with developer replies, Discord alerts and one-click abuse bans |
 | Friends and chat | One friend list for the whole ecosystem: add by Short ID or nickname, requests, blocks, reports, presence, private notes and friends-only private chat, rendered by the shared `@alexdegerman/arkalonfriends` package |
 | Onboarding | A welcome modal with free nickname rerolls, and a "What's New" transmission log |
 | Hype telemetry | Private HYPED or NOT INTERESTED votes that signal demand for upcoming apps |
@@ -95,9 +95,11 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 - Nickname-based by default: an identity strip shows the procedural Arkalon nickname, Short ID and approximate town each report is sent under, and states that no real name is needed and nothing is posted publicly.
 - One form routes to any ecosystem app, with categories, contextual placeholders, and app-agnostic quick starters that prefill the message box.
 - AI answer reports arrive with the exact question and answer attached as a collapsible transcript, preselect Arkalon Network and the AI category, and offer toggleable "what looked off" reasons so a report can be sent without typing.
-- Email is strictly opt-in behind a "Want a reply?" disclosure and is cleared when the disclosure closes, so nothing hidden is ever transmitted.
+- No email: every signed-in report becomes a private thread under My feedback, where the developer's replies arrive and the player can follow up. A badge on the FEEDBACK button shows waiting replies.
 - Optional screenshots by paste or drag and drop (5 MB, PNG, JPG or WEBP).
-- Discord webhooks replace email ticketing: reports land in a private Discord only the developer can open, with immediate push notifications, inline images and no deliverability or DNS to maintain.
+- Discord stays the inbox: reports land in a private Discord only the developer can open, with the thread number, a Reply link to a key-protected admin page, push notifications and inline images.
+- Account deletion requests have their own category, offered only to signed-in players, and are confirmed in the thread.
+- 10 feedback messages per hour per identity, counted in SQL.
 
 **Arkalon Friends**
 - One list across every app: the hub owns the data, the shared `@alexdegerman/arkalonfriends` package owns the interface, and each app's own tokens theme it through a Tailwind v4 bridge. On the hub it opens as a slide-in drawer from any page.
@@ -113,7 +115,7 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 
 **Privacy and terms**
 - One Privacy Policy and one set of Terms of Use at `/privacy` and `/terms` cover every Arkalon app, reachable from the Settings panel and every satellite widget.
-- The retention periods they state are enforced by nightly jobs: chat after 12 months, reports and campaign visits after 12 months, expired sessions after 30 days, and the private Discord logs after 90 days (AI) and 180 days (feedback).
+- The retention periods they state are enforced by nightly jobs: chat after 12 months, reports and campaign visits after 12 months, expired sessions after 30 days, and the private Discord logs after 90 days (AI) and 180 days (feedback). Feedback threads are removed by the app 180 days after their last message.
 
 ---
 
@@ -126,7 +128,7 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 | Intelligence | Mistral chat completions API (no SDK) | Multi-model fallback RAG engine with response caching and daily budget caps |
 | Styling | Tailwind CSS v4 | Hardware-accelerated CSS, custom metallic shaders |
 | State | Zustand 5 | Client UI and modal state machines |
-| Database | PostgreSQL 17 (`pg` Pool) | Identity, sessions, friendships, messages, reports, hype telemetry |
+| Database | PostgreSQL 17 (`pg` Pool) | Identity, sessions, friendships, messages, reports, feedback threads, hype telemetry |
 | Validation | Zod 3 | Runtime schema validation for Server Actions |
 | Infrastructure | Docker, Rclone, Backblaze B2 | Containerized deploys and automated off-site database backups |
 
@@ -152,7 +154,7 @@ Design decisions:
 - **One friend graph.** Satellites keep no copy of the social graph, so moderation has a single place to look.
 - **No free-text nicknames.** A fixed vocabulary preserves the universe flavor and removes profanity moderation.
 - **Retrieval before generation.** Only relevant chunks reach the model, which keeps answers grounded and cheap.
-- **Discord webhooks for support.** Real-time alerts and one-click moderation without running a ticketing system.
+- **Discord for alerts, threads on the hub.** Discord gives real-time alerts and one-click moderation, while replies live in two small tables on the hub, so players never need to give an email.
 
 ---
 
@@ -237,7 +239,7 @@ The Network is live and serves as the anchor for the ecosystem. It grows as each
 ## Compatibility, privacy and license
 
 - **Supported:** current Chrome, Firefox, Safari and Edge, as a responsive installable PWA for desktop and mobile. The layout holds down to 320 px with no horizontal overflow and uses dynamic viewport height so controls are never hidden by mobile browser bars. Animations fall back to static frames under `prefers-reduced-motion`.
-- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or real names are required; the feedback form transmits an email only when you explicitly opt in to a reply, and it is deleted with the report after 180 days. Full details are in the [Privacy Policy](https://network.rpsleague.fi/privacy).
+- **Privacy:** client IP addresses are processed transiently in memory only to resolve city and country, and raw or masked IPs are never stored in databases, logs or webhooks. No emails, passwords or real names are required; feedback replies arrive in the player's own private threads, which are deleted 180 days after the last message. Full details are in the [Privacy Policy](https://network.rpsleague.fi/privacy).
 - **Disclaimer:** all points, credits, ratings, cosmetics and rewards across the ecosystem are virtual, with no monetary value. No real-money gambling, cash payouts or withdrawable balances are offered anywhere. See the [Terms of Use](https://network.rpsleague.fi/terms).
 
 Copyright (c) 2026 Alex Degerman. All Rights Reserved.

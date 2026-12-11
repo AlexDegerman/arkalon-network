@@ -35,7 +35,7 @@ const PROCESSORS = [
 const RETENTION = [
   ['Account and game progress', 'Until you ask for deletion'],
   ['Arkalon AI logs', '90 days'],
-  ['Feedback', '180 days'],
+  ['Feedback and replies', '180 days after the last message'],
   [
     'Chat messages',
     '12 months, and deleted when either player removes the friendship'
@@ -140,10 +140,13 @@ export default function PrivacyPage() {
 
         <LegalSubheading>Feedback</LegalSubheading>
         <LegalText>
-          When you send feedback, your message, nickname, Short ID, approximate
-          town and country, any screenshot you attach and your email address, if
-          you choose to give one, are sent to a private Discord channel. We use
-          your email only to reply to that feedback.
+          When you send feedback while signed in, your message, the app and
+          category you chose, and whether you attached a screenshot are stored
+          with your account on Arkalon Network. This lets you read replies from
+          the developer and answer them under My feedback. Your message,
+          nickname, Short ID, approximate town and country and any screenshot
+          are also sent to a private Discord channel. Screenshots are kept only
+          in Discord. No email address is collected.
         </LegalText>
 
         <LegalSubheading>Bans</LegalSubheading>
@@ -190,10 +193,12 @@ export default function PrivacyPage() {
       <LegalSection title="Your rights">
         <LegalText>
           You can ask to see, correct, export or delete your data, or object to
-          how it is used. To delete your account, send a request through
-          Feedback while signed in, so we know the request comes from you.
-          Deletion removes your account and data from every Arkalon app. Copies
-          in backups disappear within 30 days.
+          how it is used. To delete your account, send an Account Deletion
+          request from Feedback while signed in, so we know the request comes
+          from you. We confirm in that feedback thread before deleting, and the
+          thread is removed together with your account. Deletion removes your
+          account and data from every Arkalon app. Copies in backups disappear
+          within 30 days.
         </LegalText>
         <LegalText>
           You can also complain to the Finnish Data Protection Ombudsman (

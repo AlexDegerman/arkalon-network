@@ -1,5 +1,15 @@
 export const NEWS_ITEMS = [
   {
+    id: 'v1.4-feedback-replies',
+    date: 'December 11, 2026',
+    title: 'Feedback Replies Are Here!',
+    notes: [
+      'My Feedback: Everything you send from FEEDBACK is now saved in a private thread, so the developer can answer you directly.',
+      'Reply Badge: A badge on the FEEDBACK button shows when a reply is waiting, and you can answer back in the same thread.',
+      'No Email Needed: The email field is gone. Replies come straight to your Arkalon identity, and account deletion requests now have their own category.'
+    ]
+  },
+  {
     id: 'v1.3-nexus-launch',
     date: 'December 10, 2026',
     title: 'Arkalon Nexus is Live!',

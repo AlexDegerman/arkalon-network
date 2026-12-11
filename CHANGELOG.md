@@ -2,6 +2,25 @@
 
 All notable changes to Arkalon Network are documented here, newest first.
 
+## 1.4.0 - 2026-12-11
+
+### Added
+
+- Feedback threads: every signed-in submission is stored as a private thread on the hub, and the developer replies from a key-protected admin page linked from the Discord alert.
+- My feedback: a tab beside the form lists sent feedback with Received, Replied and Closed states, replies and follow-ups. A follow-up reopens a closed thread.
+- Reply badge on the FEEDBACK navigation button and the My feedback tab, refreshed on load, tab focus and after reading, with no polling.
+- Account Deletion feedback category, offered only to signed-in players.
+- Feedback rate limit of 10 messages per hour per identity, counted in SQL.
+
+### Changed
+
+- Discord feedback alerts carry the thread number and a Reply link, and player follow-ups post to the same channel.
+- Feedback threads are deleted 180 days after their last message.
+
+### Removed
+
+- The optional email field on the feedback form. Replies now arrive in My feedback.
+
 ## 1.3.0 - 2026-12-10
 
 ### Added
