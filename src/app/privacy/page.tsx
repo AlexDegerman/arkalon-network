@@ -26,7 +26,7 @@ const PROCESSORS = [
   ['Backblaze B2', 'Stores encrypted database backups', 'EU'],
   [
     'Discord',
-    'Receives feedback and Arkalon AI logs in a private channel',
+    'Receives feedback, Arkalon AI logs and error alerts in a private channel',
     'United States'
   ],
   ['Mistral AI', 'Generates Arkalon AI answers', 'EU']
@@ -35,6 +35,10 @@ const PROCESSORS = [
 const RETENTION = [
   ['Account and game progress', 'Until you ask for deletion'],
   ['Arkalon AI logs', '90 days'],
+  [
+    'Error reports',
+    '90 days after the error last occurs, once fixed or dismissed'
+  ],
   ['Feedback and replies', '180 days after the last message'],
   [
     'Chat messages',
@@ -59,7 +63,7 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             'No email, password or real name is needed to play.',
-            'IP addresses are never stored.',
+            'Full IP addresses are never stored.',
             'No ads, no third-party analytics, no tracking cookies, and your data is never sold.',
             'Arkalon Nexus is anonymous: it shows totals only and sets no cookies.'
           ]}
@@ -147,6 +151,15 @@ export default function PrivacyPage() {
           nickname, Short ID, approximate town and country and any screenshot
           are also sent to a private Discord channel. Screenshots are kept only
           in Discord. No email address is collected.
+        </LegalText>
+
+        <LegalSubheading>Error reports</LegalSubheading>
+        <LegalText>
+          When something breaks, our own error tracker records technical details
+          such as the error message, the page address and the app version, with
+          IP addresses, cookies and recovery codes removed. A report can still
+          contain a public Short ID or nickname if it was part of the error. An
+          alert goes to the same private Discord.
         </LegalText>
 
         <LegalSubheading>Bans</LegalSubheading>
