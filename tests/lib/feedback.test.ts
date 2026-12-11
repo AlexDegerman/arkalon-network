@@ -17,8 +17,7 @@ import {
   getUnreadCount,
   isFeedbackRateLimited,
   listThreads,
-  markThreadRead,
-  purgeExpiredThreads
+  markThreadRead
 } from '@/lib/feedback'
 
 describe('feedback threads', () => {
@@ -93,22 +92,6 @@ describe('feedback threads', () => {
         expect.stringContaining('INSERT INTO feedback_messages'),
         [coreId, 'rps', 'bug', true, 'It breaks']
       )
-    })
-  })
-
-  describe('purgeExpiredThreads', () => {
-    it('deletes threads idle for 180 days and swallows errors', async () => {
-      const error = vi.spyOn(console, 'error').mockImplementation(() => {})
-      vi.mocked(pool.query).mockRejectedValue(new Error('DB down'))
-
-      expect(() => purgeExpiredThreads()).not.toThrow()
-      await new Promise((resolve) => setTimeout(resolve, 0))
-
-      expect(pool.query).toHaveBeenCalledWith(
-        expect.stringContaining("interval '180 days'")
-      )
-      expect(error).toHaveBeenCalled()
-      error.mockRestore()
     })
   })
 
@@ -238,7 +221,7 @@ describe('feedback threads', () => {
       expect(await addPlayerMessage(coreId, 5, 'Hi')).toBeNull()
     })
 
-    it('reopens the thread and returns its app and category', async () => {
+    it('moves the thread to received and returns its app and category', async () => {
       vi.mocked(pool.query).mockResolvedValue({
         rows: [{ app_slug: 'daily', category: 'suggestion' }]
       } as any)
@@ -249,6 +232,16 @@ describe('feedback threads', () => {
       })
       expect(pool.query).toHaveBeenCalledWith(
         expect.stringContaining("status = 'received'"),
+        [5, coreId, 'Hi']
+      )
+    })
+
+    it('never writes to a closed thread', async () => {
+      vi.mocked(pool.query).mockResolvedValue({ rows: [] } as any)
+
+      expect(await addPlayerMessage(coreId, 5, 'Hi')).toBeNull()
+      expect(pool.query).toHaveBeenCalledWith(
+        expect.stringContaining("AND status != 'closed'"),
         [5, coreId, 'Hi']
       )
     })
@@ -268,6 +261,16 @@ describe('feedback threads', () => {
     it('reports failure for an unknown thread', async () => {
       vi.mocked(pool.query).mockResolvedValue({ rowCount: 0 } as any)
       expect(await addDevReply(99, 'Thanks')).toBe(false)
+    })
+
+    it('never writes to a closed thread', async () => {
+      vi.mocked(pool.query).mockResolvedValue({ rowCount: 0 } as any)
+
+      expect(await addDevReply(5, 'Thanks')).toBe(false)
+      expect(pool.query).toHaveBeenCalledWith(
+        expect.stringContaining("AND status != 'closed'"),
+        [5, 'Thanks']
+      )
     })
   })
 

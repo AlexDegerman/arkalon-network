@@ -15,7 +15,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 | Role | Solo creator: design, direction, testing, deployment and operations. The code is LLM generated. |
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Zustand 5, PostgreSQL 17, Zod, Mistral API |
 | Technical highlights | Root-domain SSO with HMAC-signed sessions, an in-memory RAG retriever (sub-2 ms), a tested multi-model fallback chain, secret-protected identity and social APIs for satellite apps |
-| Quality | 366 Vitest tests across 44 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
+| Quality | 373 Vitest tests across 45 test files, CI on every push and pull request (type check, tests, build), CI-gated, health-checked Docker deploys, automated daily off-site backups |
 | Role in the ecosystem | Central hub that owns identity for the live production apps: itself, RPS League, Arkalon Daily and Arkalon Laboratories |
 | Status | Live in production, with ongoing additions as new apps join the ecosystem |
 | AI use | Code, tests, text and graphics are LLM written, described in [How this was built](#how-this-was-built). The Arkalon AI assistant is a separate, user-facing product feature. |
@@ -115,7 +115,7 @@ Evidence: tests cover request rules and ownership guards, friendship-gated chat 
 
 **Privacy and terms**
 - One Privacy Policy and one set of Terms of Use at `/privacy` and `/terms` cover every Arkalon app, reachable from the Settings panel and every satellite widget.
-- The retention periods they state are enforced by nightly jobs: chat after 12 months, reports and campaign visits after 12 months, expired sessions after 30 days, and the private Discord logs after 90 days (AI) and 180 days (feedback). Feedback threads are removed by the app 180 days after their last message.
+- The retention periods they state are enforced by nightly jobs: chat after 12 months, reports and campaign visits after 12 months, expired sessions after 30 days, feedback threads 180 days after their last activity, and the private Discord logs after 90 days (AI) and 180 days (feedback).
 
 ---
 
@@ -160,17 +160,17 @@ Design decisions:
 
 ## Testing, CI/CD and operations
 
-366 Vitest tests across 44 test files (details in [tests.md](./tests.md)):
+373 Vitest tests across 45 test files (details in [tests.md](./tests.md)):
 
 | Area | Covers |
 | --- | --- |
 | Server actions (9 files) | Identity creation and recovery, session validation, interest telemetry, friends actions, feedback submission, My feedback and the feedback admin |
 | AI and RAG (4 files) | Retriever scoring, knowledge chunk mapping, AI queries, rate limits, daily budget caps and the exhaustion alert, IPv6 block grouping, server-side turn and message size limits, response caching, model fallback chain |
 | Library utilities (5 files) | Cookies, core IDs, rate limiting, recovery codes, ownership validation |
-| Feedback threads (3 files) | Thread store and owner scoping, hourly limit, 180-day purge, admin cookie auth, Discord embeds |
+| Feedback threads (3 files) | Thread store and owner scoping, hourly limit, admin cookie auth, Discord embeds |
 | Registry (1 file) | App registry fields, public filtering and logos on every live app |
 | Components (12 files) | Directory, navigation badges, feedback tabs, app cards and logos, hype selector, welcome and news modals, settings panel, Arkalon AI terminal and per-answer reporting |
-| Feedback pages (2 files) | Anonymous identity strip, account deletion visibility, quick starters, AI report handoff, reason toggles, submission states, My feedback list and threads |
+| Feedback pages (3 files) | Anonymous identity strip, account deletion visibility, quick starters, AI report handoff, reason toggles, submission states, My feedback list and threads, admin thread page with locked closed threads |
 | State (1 file) | UI store and popup queue |
 | Friends and messaging (5 files) | Friend graph rules and ownership guards, friend summary, mutual apps, friendship-gated chat, abuse report validation |
 | Friends API routes (1 file) | Internal friends and messages POST routes, secret auth, payload validation, and error mapping |
@@ -212,7 +212,7 @@ I start with a detailed design, then have LLMs generate the project from it. Aft
 
 AI use, stated plainly:
 
-- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 366 tests.
+- **Code:** all of it is LLM generated, including the logo and brand SVGs, the Tailwind and CSS interface and title shaders, and the 373 tests.
 - **Text:** the interface copy and the Arkalon lore were written with LLMs.
 - **Audio:** sound and music are free Pixabay assets.
 - **Product feature:** Arkalon AI calls the Mistral API at runtime. That is a feature of the app and is separate from how its code was written.

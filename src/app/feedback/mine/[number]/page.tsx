@@ -193,56 +193,75 @@ export default function MyFeedbackThreadPage() {
             })}
           </ol>
 
-          <div className="flex flex-col gap-2">
-            <textarea
-              value={reply}
-              onChange={(e) => setReply(e.target.value)}
-              placeholder={
-                thread.status === 'closed'
-                  ? 'Sending a message reopens this thread...'
-                  : 'Add a follow-up...'
-              }
-              aria-label="Follow-up message"
-              rows={3}
-              maxLength={REPLY_MAX}
-              className="arkalon-scroll w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 resize-none"
-              style={
-                {
-                  backgroundColor: 'var(--bg-primary)',
-                  border: '1px solid var(--border-default)',
-                  color: 'var(--text-primary)',
-                  fontFamily: 'var(--font-inter), system-ui, sans-serif',
-                  '--tw-outline-color': 'var(--accent-network)'
-                } as React.CSSProperties
-              }
-            />
-            {errorMsg && (
-              <div
-                className="flex items-start gap-2 rounded-md border p-2.5 text-xs"
-                style={{
-                  borderColor: 'var(--status-maintenance)',
-                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                  color: 'var(--status-maintenance)'
-                }}
-              >
-                <AlertCircle size={14} className="mt-0.5 shrink-0" />
-                <p>{errorMsg}</p>
-              </div>
-            )}
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={handleSend}
-                disabled={busy || !reply.trim()}
-                className="flex-1 py-2.5 rounded-md text-xs font-black uppercase tracking-widest transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          {thread.status === 'closed' ? (
+            <div
+              className="rounded-lg border px-3.5 py-3 flex flex-col items-center gap-2 text-center"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-default)'
+              }}
+            >
+              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                This thread is closed. Send new feedback if something else comes
+                up.
+              </p>
+              <Link
+                href="/feedback"
+                className="px-4 py-2 rounded-md text-xs font-semibold tracking-wider cursor-pointer"
                 style={{
                   backgroundColor: 'var(--accent-network)',
                   color: '#ffffff'
                 }}
               >
-                {busy ? 'SENDING...' : 'SEND'}
-              </button>
-              {thread.status !== 'closed' && (
+                SEND FEEDBACK
+              </Link>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <textarea
+                value={reply}
+                onChange={(e) => setReply(e.target.value)}
+                placeholder="Add a follow-up..."
+                aria-label="Follow-up message"
+                rows={3}
+                maxLength={REPLY_MAX}
+                className="arkalon-scroll w-full rounded-md px-3 py-2.5 text-sm tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 resize-none"
+                style={
+                  {
+                    backgroundColor: 'var(--bg-primary)',
+                    border: '1px solid var(--border-default)',
+                    color: 'var(--text-primary)',
+                    fontFamily: 'var(--font-inter), system-ui, sans-serif',
+                    '--tw-outline-color': 'var(--accent-network)'
+                  } as React.CSSProperties
+                }
+              />
+              {errorMsg && (
+                <div
+                  className="flex items-start gap-2 rounded-md border p-2.5 text-xs"
+                  style={{
+                    borderColor: 'var(--status-maintenance)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    color: 'var(--status-maintenance)'
+                  }}
+                >
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" />
+                  <p>{errorMsg}</p>
+                </div>
+              )}
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={handleSend}
+                  disabled={busy || !reply.trim()}
+                  className="flex-1 py-2.5 rounded-md text-xs font-black uppercase tracking-widest transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  style={{
+                    backgroundColor: 'var(--accent-network)',
+                    color: '#ffffff'
+                  }}
+                >
+                  {busy ? 'SENDING...' : 'SEND'}
+                </button>
                 <button
                   type="button"
                   onClick={handleClose}
@@ -256,9 +275,9 @@ export default function MyFeedbackThreadPage() {
                 >
                   CLOSE
                 </button>
-              )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
     </main>

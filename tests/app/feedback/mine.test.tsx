@@ -180,16 +180,20 @@ describe('My feedback thread', () => {
     })
   })
 
-  it('hides Close and explains reopening on a closed thread', async () => {
+  it('locks a closed thread and links to new feedback', async () => {
     mockGetMyThreadAction.mockResolvedValue({ ...thread, status: 'closed' })
 
     render(<MyFeedbackThreadPage />)
 
-    const box = await screen.findByLabelText('Follow-up message')
-    expect(box).toHaveAttribute(
-      'placeholder',
-      'Sending a message reopens this thread...'
+    expect(await screen.findByText(/This thread is closed/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'SEND FEEDBACK' })).toHaveAttribute(
+      'href',
+      '/feedback'
     )
+    expect(screen.queryByLabelText('Follow-up message')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'SEND' })
+    ).not.toBeInTheDocument()
     expect(
       screen.queryByRole('button', { name: 'CLOSE' })
     ).not.toBeInTheDocument()

@@ -11,8 +11,7 @@ const {
   mockGetUnreadCount,
   mockIsFeedbackRateLimited,
   mockListThreads,
-  mockMarkThreadRead,
-  mockPurgeExpiredThreads
+  mockMarkThreadRead
 } = vi.hoisted(() => ({
   mockValidateOwnership: vi.fn(),
   mockFindIdentityById: vi.fn(),
@@ -24,8 +23,7 @@ const {
   mockGetUnreadCount: vi.fn(),
   mockIsFeedbackRateLimited: vi.fn(),
   mockListThreads: vi.fn(),
-  mockMarkThreadRead: vi.fn(),
-  mockPurgeExpiredThreads: vi.fn()
+  mockMarkThreadRead: vi.fn()
 }))
 
 vi.mock('@/lib/identity/validateOwnership', () => ({
@@ -55,8 +53,7 @@ vi.mock('@/lib/feedback', async (importOriginal) => {
     getUnreadCount: mockGetUnreadCount,
     isFeedbackRateLimited: mockIsFeedbackRateLimited,
     listThreads: mockListThreads,
-    markThreadRead: mockMarkThreadRead,
-    purgeExpiredThreads: mockPurgeExpiredThreads
+    markThreadRead: mockMarkThreadRead
   }
 })
 
@@ -104,11 +101,10 @@ describe('myFeedback actions', () => {
       expect(mockListThreads).not.toHaveBeenCalled()
     })
 
-    it('purges expired threads and lists the caller threads', async () => {
+    it('lists the caller threads', async () => {
       mockListThreads.mockResolvedValue([{ number: 1 }])
 
       expect(await getMyFeedbackAction()).toEqual([{ number: 1 }])
-      expect(mockPurgeExpiredThreads).toHaveBeenCalledTimes(1)
       expect(mockListThreads).toHaveBeenCalledWith(coreId)
     })
 
@@ -189,11 +185,24 @@ describe('myFeedback actions', () => {
 
     it('reports a thread that is not the caller own', async () => {
       mockAddPlayerMessage.mockResolvedValue(null)
+      mockGetThread.mockResolvedValue(null)
 
       expect(await sendFollowUpAction(5, 'Hi')).toEqual({
         success: false,
         error: 'Feedback not found.'
       })
+      expect(mockSendDiscordWebhook).not.toHaveBeenCalled()
+    })
+
+    it('rejects a follow-up on a closed thread', async () => {
+      mockAddPlayerMessage.mockResolvedValue(null)
+      mockGetThread.mockResolvedValue({ number: 5, status: 'closed' })
+
+      expect(await sendFollowUpAction(5, 'Hi')).toEqual({
+        success: false,
+        error: 'This thread is closed.'
+      })
+      expect(mockGetThread).toHaveBeenCalledWith(5, coreId)
       expect(mockSendDiscordWebhook).not.toHaveBeenCalled()
     })
 

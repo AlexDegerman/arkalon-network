@@ -189,45 +189,58 @@ export default async function FeedbackAdminPage({
         ))}
       </ol>
 
-      <form action={adminReplyAction} className="flex flex-col gap-2">
-        <input type="hidden" name="number" value={thread.number} />
-        <textarea
-          name="body"
-          required
-          rows={4}
-          maxLength={4000}
-          placeholder="Reply to the player..."
-          aria-label="Reply"
-          className={`${INPUT_CLASS} resize-y`}
-          style={INPUT_STYLE}
-        />
-        <button type="submit" className={BUTTON_CLASS} style={PRIMARY_STYLE}>
-          Send reply
-        </button>
-      </form>
+      {thread.status === 'closed' ? (
+        <p
+          className="text-xs text-center"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          Closed. Replies are locked.
+        </p>
+      ) : (
+        <>
+          <form action={adminReplyAction} className="flex flex-col gap-2">
+            <input type="hidden" name="number" value={thread.number} />
+            <textarea
+              name="body"
+              required
+              rows={4}
+              maxLength={4000}
+              placeholder="Reply to the player..."
+              aria-label="Reply"
+              className={`${INPUT_CLASS} resize-y`}
+              style={INPUT_STYLE}
+            />
+            <button
+              type="submit"
+              className={BUTTON_CLASS}
+              style={PRIMARY_STYLE}
+            >
+              Send reply
+            </button>
+          </form>
 
-      {thread.status !== 'closed' && (
-        <form action={adminCloseAction} className="flex flex-wrap gap-2">
-          <input type="hidden" name="number" value={thread.number} />
-          <button
-            type="submit"
-            name="withNote"
-            value="1"
-            className={BUTTON_CLASS}
-            style={SECONDARY_STYLE}
-          >
-            Close with thanks
-          </button>
-          <button
-            type="submit"
-            name="withNote"
-            value="0"
-            className={BUTTON_CLASS}
-            style={SECONDARY_STYLE}
-          >
-            Close
-          </button>
-        </form>
+          <form action={adminCloseAction} className="flex flex-wrap gap-2">
+            <input type="hidden" name="number" value={thread.number} />
+            <button
+              type="submit"
+              name="withNote"
+              value="1"
+              className={BUTTON_CLASS}
+              style={SECONDARY_STYLE}
+            >
+              Close with thanks
+            </button>
+            <button
+              type="submit"
+              name="withNote"
+              value="0"
+              className={BUTTON_CLASS}
+              style={SECONDARY_STYLE}
+            >
+              Close
+            </button>
+          </form>
+        </>
       )}
     </main>
   )

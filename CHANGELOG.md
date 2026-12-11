@@ -7,7 +7,7 @@ All notable changes to Arkalon Network are documented here, newest first.
 ### Added
 
 - Feedback threads: every signed-in submission is stored as a private thread on the hub, and the developer replies from a key-protected admin page linked from the Discord alert.
-- My feedback: a tab beside the form lists sent feedback with Received, Replied and Closed states, replies and follow-ups. A follow-up reopens a closed thread.
+- My feedback: a tab beside the form lists sent feedback with Received, Replied and Closed states, replies and follow-ups. Closed threads are locked for both the player and the developer.
 - Reply badge on the FEEDBACK navigation button and the My feedback tab, refreshed on load, tab focus and after reading, with no polling.
 - Account Deletion feedback category, offered only to signed-in players.
 - Feedback rate limit of 10 messages per hour per identity, counted in SQL.

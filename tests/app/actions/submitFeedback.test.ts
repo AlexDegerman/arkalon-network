@@ -7,8 +7,7 @@ const {
   mockSendDiscordWebhook,
   mockCreateThread,
   mockDeleteThread,
-  mockIsFeedbackRateLimited,
-  mockPurgeExpiredThreads
+  mockIsFeedbackRateLimited
 } = vi.hoisted(() => ({
   mockValidateOwnership: vi.fn(),
   mockFindIdentityById: vi.fn(),
@@ -16,8 +15,7 @@ const {
   mockSendDiscordWebhook: vi.fn(),
   mockCreateThread: vi.fn(),
   mockDeleteThread: vi.fn(),
-  mockIsFeedbackRateLimited: vi.fn(),
-  mockPurgeExpiredThreads: vi.fn()
+  mockIsFeedbackRateLimited: vi.fn()
 }))
 
 vi.mock('@/lib/identity/validateOwnership', () => ({
@@ -43,8 +41,7 @@ vi.mock('@/lib/feedback', async (importOriginal) => {
     cleanFeedbackBody: actual.cleanFeedbackBody,
     createThread: mockCreateThread,
     deleteThread: mockDeleteThread,
-    isFeedbackRateLimited: mockIsFeedbackRateLimited,
-    purgeExpiredThreads: mockPurgeExpiredThreads
+    isFeedbackRateLimited: mockIsFeedbackRateLimited
   }
 })
 
@@ -136,7 +133,6 @@ describe('submitFeedbackAction', () => {
     const embed = sentEmbed()
     expect(String(embed.title)).toMatch(/^#42 /)
     expect(JSON.stringify(embed.fields)).toContain('/admin/feedback/42')
-    expect(mockPurgeExpiredThreads).toHaveBeenCalledTimes(1)
   })
 
   it('never sends an email even when the form includes one', async () => {
@@ -252,6 +248,5 @@ describe('submitFeedbackAction', () => {
       message: 'Discord webhook error.'
     })
     expect(mockDeleteThread).toHaveBeenCalledWith('thread-id')
-    expect(mockPurgeExpiredThreads).not.toHaveBeenCalled()
   })
 })

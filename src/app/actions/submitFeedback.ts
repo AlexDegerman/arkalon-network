@@ -11,8 +11,7 @@ import {
   cleanFeedbackBody,
   createThread,
   deleteThread,
-  isFeedbackRateLimited,
-  purgeExpiredThreads
+  isFeedbackRateLimited
 } from '@/lib/feedback'
 
 export type SubmitFeedbackResult =
@@ -136,7 +135,6 @@ export async function submitFeedbackAction(
       }
     }
 
-    purgeExpiredThreads()
     return { status: 'success', number: thread?.number ?? null }
   } catch (err) {
     console.error('[submitFeedbackAction]', err)

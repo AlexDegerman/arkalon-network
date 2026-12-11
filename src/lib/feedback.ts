@@ -76,16 +76,6 @@ export async function deleteThread(id: string): Promise<void> {
   await pool.query(`DELETE FROM feedback_threads WHERE id = $1`, [id])
 }
 
-// Enforces the 180-day feedback retention from the Privacy Policy
-export function purgeExpiredThreads(): void {
-  pool
-    .query(
-      `DELETE FROM feedback_threads
-      WHERE updated_at < now() - interval '180 days'`
-    )
-    .catch((err) => console.error('[purgeExpiredThreads]', err))
-}
-
 export async function listThreads(
   coreId: string
 ): Promise<FeedbackThreadSummary[]> {
@@ -213,7 +203,7 @@ export async function markThreadRead(
   )
 }
 
-// A follow-up reopens the thread
+// A follow-up moves a replied thread back to received, closed threads are locked
 export async function addPlayerMessage(
   coreId: string,
   number: number,
@@ -227,6 +217,7 @@ export async function addPlayerMessage(
         updated_at = now()
       WHERE number = $1
         AND core_id = $2
+        AND status != 'closed'
       RETURNING id, app_slug, category
     ),
     message AS (
@@ -258,6 +249,7 @@ export async function addDevReply(
         last_dev_reply_at = now(),
         updated_at = now()
       WHERE number = $1
+        AND status != 'closed'
       RETURNING id
     ),
     message AS (

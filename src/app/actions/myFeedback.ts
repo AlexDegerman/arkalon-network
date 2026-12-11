@@ -13,8 +13,7 @@ import {
   getUnreadCount,
   isFeedbackRateLimited,
   listThreads,
-  markThreadRead,
-  purgeExpiredThreads
+  markThreadRead
 } from '@/lib/feedback'
 import type {
   FeedbackActionResult,
@@ -25,6 +24,7 @@ import type {
 const SIGNED_OUT = 'Not signed in.'
 const INVALID_REQUEST = 'Invalid request.'
 const NOT_FOUND = 'Feedback not found.'
+const CLOSED = 'This thread is closed.'
 const NETWORK_ERROR = 'Could not reach the network. Try again.'
 
 function isThreadNumber(value: unknown): value is number {
@@ -40,7 +40,6 @@ export async function getMyFeedbackAction(): Promise<FeedbackThreadSummary[]> {
   try {
     const coreId = await currentCoreId()
     if (!coreId) return []
-    purgeExpiredThreads()
     return await listThreads(coreId)
   } catch (err) {
     console.error('[getMyFeedbackAction]', err)
@@ -98,7 +97,13 @@ export async function sendFollowUpAction(
     }
 
     const thread = await addPlayerMessage(coreId, number, clean)
-    if (!thread) return { success: false, error: NOT_FOUND }
+    if (!thread) {
+      const existing = await getThread(number, coreId)
+      return {
+        success: false,
+        error: existing?.status === 'closed' ? CLOSED : NOT_FOUND
+      }
+    }
 
     const identity = await findIdentityById(coreId)
     const embed = buildFeedbackEmbed({

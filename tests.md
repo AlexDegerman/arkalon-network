@@ -11,7 +11,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Rate Limit Keys**: Validates that IPv4 addresses pass through unchanged, IPv6 addresses group by /64 block, compressed addresses expand before grouping, different blocks stay apart, and IPv4-mapped addresses unwrap.
 - **Friends Actions**: Validates session-bound caller identity, signed-out defaults, getter error rethrowing, mutation error mapping and domain failure passthrough, invalid UUID and cursor rejection, `beforeId` forwarding, and presence reporting.
 - **Feedback Submission**: Validates empty message and unknown category rejection, thread creation with its number and Reply link in the Discord embed, that no email is ever sent, app slug fallback, one-way signed-out feedback, the signed-in requirement for account deletion, bans, the hourly limit, screenshot validation before any write, and thread rollback when the webhook fails.
-- **My Feedback Actions**: Validates signed-out defaults, owner-scoped listing with the retention purge, read marking only for found threads, follow-up validation, bans and the hourly limit, follow-up embeds, success when only the webhook fails, owner-scoped closing, and unread counts that fall back to 0.
+- **My Feedback Actions**: Validates signed-out defaults, owner-scoped listing, read marking only for found threads, follow-up validation, bans and the hourly limit, the closed-thread rejection, follow-up embeds, success when only the webhook fails, owner-scoped closing, and unread counts that fall back to 0.
 - **Feedback Admin Actions**: Validates key login with the denied redirect, cookie-gated replies and closes, empty reply rejection, page revalidation, and the stock thanks reply on close.
 - **Security Utilities**: Validates recovery code generation format, session token signing, constant-time verification, and sliding-window rate limiting.
 
@@ -28,7 +28,8 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Hype Selector**: Tests optimistic UI updates, active state toggling (hyped vs not_interested vs null), and loading state placeholders during server action submission.
 - **Status Badge**: Tests correct color coding and text rendering for 'online', 'development', and 'coming_soon' statuses.
 - **Feedback Form**: Tests form rendering with no email field, the Send and My feedback tabs, dynamic category visibility, the Account Deletion category for signed-in players only, contextual placeholders, the anonymous identity strip and its Anonymous fallback, app-agnostic quick starters, AI report handoff (Arkalon Network routing, attached transcript, reasons sent exactly once), the thread link after a signed-in submission, send-another reset, server action submission, status transitions, and pending submission states.
-- **My Feedback Pages**: Tests the empty state, thread rows with status, app and unread replies, both sides of a thread with the screenshot note, the not-found state, sending a follow-up that clears and reloads, failed sends that keep the text, closing, and the reopen hint on closed threads.
+- **My Feedback Pages**: Tests the empty state, thread rows with status, app and unread replies, both sides of a thread with the screenshot note, the not-found state, sending a follow-up that clears and reloads, failed sends that keep the text, closing, and the locked view of closed threads with a link to new feedback.
+- **Feedback Admin Page**: Tests invalid and missing thread numbers, the key form without a thread read when signed out, the wrong-key notice, the reply and close forms on open threads, and locked replies on closed threads.
 - **Feedback Tabs**: Tests the active tab, the unread badge and its `9+` cap, and refreshes after reading a thread and on tab focus.
 - **Welcome Modal**: Tests conditional rendering, session validation, nickname provisioning, reroll interactions, dismissal flow, and recovery code information.
 - **News Modal**: Tests transmission log rendering, item count display, news content output, close actions, and backdrop dismissal behavior.
@@ -50,7 +51,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 
 ## 💬 Feedback Threads Test Coverage
 
-- **Thread Store**: Tests body trimming and the length cap, the 10-per-hour player message limit, single-query thread creation, the swallowed 180-day purge, summary mapping, owner-scoped and developer reads, read marking, follow-ups that reopen a thread, developer replies, owner-scoped and developer closing, and unread counts.
+- **Thread Store**: Tests body trimming and the length cap, the 10-per-hour player message limit, single-query thread creation, summary mapping, owner-scoped and developer reads, read marking, follow-ups and developer replies with the closed-thread lock on both, owner-scoped and developer closing, and unread counts.
 - **Admin Auth**: Tests constant-time key checks, the host-only HttpOnly cookie scoped to `/admin`, the HMAC token derived from the key, rejection of the raw key and tampered tokens, and lockout when no key is configured.
 - **Discord Embeds**: Tests thread numbers and follow-up titles, Reply and Ban User links, signed-out embeds without admin links, the player field without email, location, and the uncategorized fallback.
 
@@ -62,7 +63,7 @@ Unit and integration tests covering Arkalon Network identity flows, session secu
 - **Feedback Threads**: 3 test files covering the thread store, admin auth, and Discord embeds
 - **Registry**: 1 test file covering app registry fields, public filtering, and a logo on every online app
 - **Components**: 12 test files covering directory, navigation, feedback tabs, settings, layout, modals, and Arkalon AI components
-- **Feedback Pages**: 2 test files covering the form, account deletion visibility, the thread link, quick starters, AI report handoff, and the My feedback list and thread
+- **Feedback Pages**: 3 test files covering the form, account deletion visibility, the thread link, quick starters, AI report handoff, the My feedback list and thread, and the admin thread page
 - **State Management**: 1 test file for UI store
 - **Friends & Messaging**: 5 test files covering the friend graph, friend summary, mutual apps, direct message gating, and abuse report validation
 - **Friends API Routes**: 1 test file covering internal friends and messages POST routes
