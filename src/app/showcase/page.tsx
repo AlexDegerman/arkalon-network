@@ -35,10 +35,10 @@ export default function ShowcasePage() {
   return (
     <main className="min-h-screen w-full px-4 pt-5 pb-8 sm:pt-7 sm:pb-12 flex flex-col items-center relative z-10">
       {/* Top Header */}
-      <header className="max-w-4xl w-full text-center flex flex-col items-center mb-8 sm:mb-10">
+      <header className="max-w-4xl w-full text-center flex flex-col items-center mb-6 sm:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-(--border-default) bg-(--bg-surface) mb-4">
           <ShieldCheck size={13} style={{ color: 'var(--accent-network)' }} />
-          <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-(--text-secondary)">
+          <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-wider sm:tracking-widest uppercase whitespace-nowrap text-(--text-secondary)">
             Live Production Portfolio &middot; Solo Built
           </span>
         </div>
@@ -93,8 +93,8 @@ export default function ShowcasePage() {
       </header>
 
       {/* Live production applications */}
-      <section className="max-w-5xl w-full mb-12">
-        <h2 className="text-center text-xs font-mono font-bold uppercase tracking-[0.25em] text-(--text-muted) mb-5">
+      <section className="max-w-5xl w-full mb-8 sm:mb-12">
+        <h2 className="text-center text-xs font-mono font-bold uppercase tracking-[0.25em] text-(--text-muted) mb-4 sm:mb-5">
           Live Production Applications
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -105,8 +105,8 @@ export default function ShowcasePage() {
       </section>
 
       {/* Shared infrastructure */}
-      <section className="max-w-5xl w-full mb-12">
-        <h2 className="text-center text-xs font-mono font-bold uppercase tracking-[0.25em] text-(--text-muted) mb-5">
+      <section className="max-w-5xl w-full mb-8 sm:mb-12">
+        <h2 className="text-center text-xs font-mono font-bold uppercase tracking-[0.25em] text-(--text-muted) mb-4 sm:mb-5">
           Infrastructure
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -122,7 +122,7 @@ export default function ShowcasePage() {
 
       {/* Architecture highlights */}
       <section
-        className="max-w-5xl w-full mb-14 rounded-xl border p-5 sm:p-6 flex flex-col gap-4"
+        className="max-w-5xl w-full mb-10 sm:mb-14 rounded-xl border p-5 sm:p-6 flex flex-col gap-4"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-default)'
@@ -152,7 +152,9 @@ export default function ShowcasePage() {
           <li>
             <strong className="text-white">Deterministic &amp; RAG:</strong>{' '}
             Daily generates identical UTC puzzles from HMAC-SHA256 seeds, while
-            Network AI runs sub-2ms in-memory RAG with multi-model failover.
+            Arkalon AI grounds every answer in a curated knowledge base covering
+            all live apps, with sub-2ms keyword retrieval and multi-model
+            failover.
           </li>
           <li>
             <strong className="text-white">Self-hosted observability:</strong>{' '}

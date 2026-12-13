@@ -78,36 +78,37 @@ export function ShowcaseCard({ app, index = 0 }: Props) {
             'linear-gradient(to bottom, var(--bg-surface), rgba(10, 10, 15, 0.5))'
         }}
       >
-        <span
-          className="text-[0.625rem] font-semibold tracking-[0.2em] uppercase"
-          style={{
-            color: 'var(--text-muted)',
-            fontFamily: 'var(--font-jetbrains-mono), monospace'
-          }}
-        >
-          {app.category}
-        </span>
+        {/* Category and status share a row so the title never wraps around the badge */}
+        <div className="flex items-center justify-between gap-3">
+          <span
+            className="text-[0.625rem] font-semibold tracking-[0.15em] sm:tracking-[0.2em] uppercase"
+            style={{
+              color: 'var(--text-muted)',
+              fontFamily: 'var(--font-jetbrains-mono), monospace'
+            }}
+          >
+            {app.category}
+          </span>
+          <StatusBadge status={app.status} />
+        </div>
 
         {/* Title */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 min-w-0">
           {app.logoUrl && (
             <img
               src={app.logoUrl}
               alt=""
               aria-hidden="true"
-              width={isWide ? 32 : 26}
-              height={isWide ? 32 : 26}
-              className={`${isWide ? 'size-8' : 'size-6.5'} shrink-0 rounded-md`}
+              width={32}
+              height={32}
+              className={`size-6.5 ${isWide ? 'lg:size-8' : ''} shrink-0 rounded-md`}
             />
           )}
           <h3
-            className={`${isWide ? 'text-[1.25rem]' : 'text-[1.0625rem]'} font-black leading-snug tracking-wide ${app.titleClass}`}
+            className={`text-[1.0625rem] ${isWide ? 'lg:text-[1.25rem]' : ''} font-black leading-snug tracking-wide ${app.titleClass}`}
           >
             {app.name.toUpperCase()}
           </h3>
-          <div className="ml-auto">
-            <StatusBadge status={app.status} />
-          </div>
         </div>
 
         {/* Description */}

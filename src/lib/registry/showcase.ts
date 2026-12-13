@@ -28,9 +28,9 @@ export const SHOWCASE_APPS: ShowcaseApp[] = [
     screenshotUrl: '/network-poster.jpg',
     status: 'online',
     titleClass: 'g-dqgs',
-    category: 'SSO Hub & AI Oracle',
+    category: 'SSO Hub & AI Assistant',
     techDescription:
-      'Master identity authority issuing cryptographic mnemonic recovery codes, 3-word handles, dual-cookie root SSO, shared friends APIs, and in-memory RAG support.',
+      'Identity hub issuing cryptographic mnemonic recovery codes, 3-word handles and dual-cookie root SSO for every app. Hosts Arkalon AI, an in-universe assistant that answers questions about any live Arkalon app from a curated RAG knowledge base, with a three-model Mistral fallback chain, response caching and per-IP budgets.',
     stack: ['Next.js 16', 'HMAC SSO', 'Mistral RAG', 'PostgreSQL'],
     liveUrl: 'https://network.rpsleague.fi',
     repoUrl: 'https://github.com/AlexDegerman/arkalon-network',
