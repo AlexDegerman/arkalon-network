@@ -6,25 +6,28 @@ export const STATUS_COLOR: Record<AppStatus, string> = {
   development: 'var(--status-development)',
   coming_soon: 'var(--status-coming-soon)',
   maintenance: 'var(--status-maintenance)',
-  private: 'var(--status-coming-soon)'
+  private: 'var(--status-coming-soon)',
+  package: 'var(--accent-network)'
 }
 
-// Display label per status - Section 7.3
+// Display label per status
 export const STATUS_LABEL: Record<AppStatus, string> = {
   online: 'ONLINE',
   development: 'IN DEV',
   coming_soon: 'COMING SOON',
   maintenance: 'MAINTENANCE',
-  private: 'PRIVATE'
+  private: 'PRIVATE',
+  package: 'PACKAGE'
 }
 
-// Filled dot vs outlined dot per status - Section 7.3
+// Filled dot vs outlined dot per status
 export const STATUS_FILLED: Record<AppStatus, boolean> = {
   online: true,
   development: true,
   coming_soon: false,
   maintenance: true,
-  private: false
+  private: false,
+  package: true
 }
 
 // Whether the CTA is interactive

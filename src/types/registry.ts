@@ -4,6 +4,7 @@ export type AppStatus =
   | 'coming_soon'
   | 'maintenance'
   | 'private'
+  | 'package'
 
 export type CtaLabel = 'PLAY HERE' | 'OPEN APP' | 'COMING SOON' | 'VIEW STATS'
 
@@ -35,3 +36,17 @@ export type AppPreviewSource = Pick<
   ArkalonApp,
   'name' | 'previewMediaUrl' | 'screenshotUrl' | 'previewOrientation' | 'status'
 >
+
+export interface ShowcaseApp extends AppPreviewSource {
+  slug: string
+  titleClass: string
+  category: string
+  techDescription: string
+  stack: string[]
+  repoUrl: string
+  logoUrl?: string
+  fullVideoUrl?: string
+  liveUrl?: string
+  // Full-row card on desktop
+  wide?: boolean
+}
