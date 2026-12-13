@@ -1,10 +1,10 @@
 'use client'
 
 import { useRef, useEffect, useState } from 'react'
-import { ArkalonApp } from '@/types/registry'
+import type { AppPreviewSource } from '@/types/registry'
 
 type Props = {
-  app: ArkalonApp
+  app: AppPreviewSource
   featured?: boolean
 }
 

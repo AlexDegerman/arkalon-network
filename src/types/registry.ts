@@ -29,3 +29,9 @@ export interface ArkalonApp {
     id: string
   }
 }
+
+// Fields GamePreview reads, so non-registry entries can render previews
+export type AppPreviewSource = Pick<
+  ArkalonApp,
+  'name' | 'previewMediaUrl' | 'screenshotUrl' | 'previewOrientation' | 'status'
+>
