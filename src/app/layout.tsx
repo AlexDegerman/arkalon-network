@@ -3,9 +3,6 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { UtmTracker } from '@/components/layout/UtmTracker'
-import { IdentityBootstrap } from '@/components/layout/IdentityBootstrap'
-import { MusicBootstrap } from '@/components/layout/MusicBootstrap'
-import { FriendsBridge } from '@/components/friends/FriendsBridge'
 
 export const viewport: Viewport = {
   themeColor: '#0a0a0f',
@@ -82,9 +79,6 @@ export default function RootLayout({
       <body className="min-h-screen relative">
         <div className="metallic-sheen" aria-hidden="true" />
         <UtmTracker />
-        <IdentityBootstrap />
-        <MusicBootstrap />
-        <FriendsBridge />
         {children}
       </body>
     </html>
