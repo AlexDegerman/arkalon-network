@@ -61,7 +61,7 @@ export const REGISTRY: ArkalonApp[] = [
     slug: 'nexus',
     name: 'Arkalon Nexus',
     logoUrl: '/app/nexus.svg',
-    previewMediaUrl: '/nexus.mp4',
+    previewMediaUrl: '/nexus-showcase.mp4',
     screenshotUrl: '/nexus-poster.jpg',
     shortDescription:
       'Live ecosystem stats: players, hours played and milestones across Arkalon apps.',

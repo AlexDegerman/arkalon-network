@@ -84,7 +84,7 @@ export const SHOWCASE_INFRA: ShowcaseApp[] = [
   {
     slug: 'sentinel',
     name: 'Arkalon Sentinel',
-    previewMediaUrl: '/sentinel-short.mp4',
+    previewMediaUrl: '/sentinel-showcase.mp4',
     screenshotUrl: '/sentinel-poster.jpg',
     status: 'private',
     titleClass: 'text-white',
@@ -98,6 +98,7 @@ export const SHOWCASE_INFRA: ShowcaseApp[] = [
     slug: 'friends',
     name: 'Arkalon Friends',
     previewMediaUrl: '/friends-short.mp4',
+    fullVideoUrl: '/friends-long.mp4',
     screenshotUrl: '/friends-poster.jpg',
     status: 'package',
     titleClass: 'text-white',

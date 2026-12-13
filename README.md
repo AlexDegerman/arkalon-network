@@ -5,7 +5,7 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 **Explore:** [https://network.rpsleague.fi/](https://network.rpsleague.fi/?utm_source=github) (free, no ads, no email or password)
 
 <p align="center">
-  <img src="./assets/arkalon-network-demo.gif" width="280" alt="Arkalon Network preview" />
+  <img src="./assets/network-short.gif" width="640" alt="Arkalon Network preview" />
 </p>
 
 ## At a glance

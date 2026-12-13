@@ -1,56 +1,47 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { HypeSelector } from '@/components/directory/HypeSelector'
-import { getAppInterestAction } from '@/app/actions/getAppInterest'
 import { submitAppInterestAction } from '@/app/actions/submitAppInterest'
-
-vi.mock('@/app/actions/getAppInterest', () => ({
-  getAppInterestAction: vi.fn()
-}))
 
 vi.mock('@/app/actions/submitAppInterest', () => ({
   submitAppInterestAction: vi.fn()
 }))
 
-describe('HypeSelector', () => {
-  const mockAppSlug = 'rps'
+const mockAppSlug = 'rps'
 
+describe('HypeSelector', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(getAppInterestAction).mockResolvedValue({
-      status: 'success',
-      vote: null
-    })
-    vi.mocked(submitAppInterestAction).mockResolvedValue({ status: 'success' })
+    vi.mocked(submitAppInterestAction).mockResolvedValue({
+      status: 'success'
+    } as any)
   })
 
-  it('renders loading placeholder while fetching initial state', () => {
-    vi.mocked(getAppInterestAction).mockImplementation(
-      () => new Promise(() => {})
-    )
-    render(<HypeSelector appSlug={mockAppSlug} />)
+  it('renders a placeholder while votes are loading', () => {
+    const { container } = render(<HypeSelector appSlug={mockAppSlug} />)
+
     expect(screen.queryByText('HYPED')).not.toBeInTheDocument()
-    expect(screen.queryByText('NOT INTERESTED')).not.toBeInTheDocument()
+    expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument()
   })
 
-  it('renders both vote buttons after loading', async () => {
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() => {
-      expect(screen.getByText('HYPED')).toBeInTheDocument()
-      expect(screen.getByText('NOT INTERESTED')).toBeInTheDocument()
-    })
+  it('renders both vote buttons once the vote is loaded', () => {
+    render(<HypeSelector appSlug={mockAppSlug} initialVote={null} />)
+
+    expect(screen.getByText('HYPED')).toBeInTheDocument()
+    expect(screen.getByText('NOT INTERESTED')).toBeInTheDocument()
   })
 
-  it('fetches current vote on mount', async () => {
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() => {
-      expect(getAppInterestAction).toHaveBeenCalledWith(mockAppSlug)
-    })
+  it('shows the loaded not_interested vote as pressed', () => {
+    render(<HypeSelector appSlug={mockAppSlug} initialVote="not_interested" />)
+
+    expect(screen.getByTitle('Not interested')).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
   })
 
   it('submits hyped vote when HYPED button is clicked', async () => {
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() => expect(screen.getByText('HYPED')).toBeInTheDocument())
+    render(<HypeSelector appSlug={mockAppSlug} initialVote={null} />)
 
     fireEvent.click(screen.getByText('HYPED'))
 
@@ -60,12 +51,9 @@ describe('HypeSelector', () => {
   })
 
   it('submits not_interested vote when NOT INTERESTED button is clicked', async () => {
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() =>
-      expect(screen.getByText('NOT INTERESTED')).toBeInTheDocument()
-    )
+    render(<HypeSelector appSlug={mockAppSlug} initialVote={null} />)
 
-    fireEvent.click(screen.getByText('NOT INTERESTED'))
+    fireEvent.click(screen.getByTitle('Not interested'))
 
     await waitFor(() => {
       expect(submitAppInterestAction).toHaveBeenCalledWith(
@@ -76,12 +64,7 @@ describe('HypeSelector', () => {
   })
 
   it('toggles off active vote when clicking the same button again', async () => {
-    vi.mocked(getAppInterestAction).mockResolvedValue({
-      status: 'success',
-      vote: 'hyped'
-    })
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() => expect(screen.getByText('HYPED')).toBeInTheDocument())
+    render(<HypeSelector appSlug={mockAppSlug} initialVote="hyped" />)
 
     fireEvent.click(screen.getByText('HYPED'))
 
@@ -91,40 +74,31 @@ describe('HypeSelector', () => {
   })
 
   it('disables buttons during pending submission', async () => {
-    vi.mocked(submitAppInterestAction).mockImplementation(
-      () => new Promise(() => {})
+    vi.mocked(submitAppInterestAction).mockReturnValue(
+      new Promise(() => {}) as any
     )
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() => expect(screen.getByText('HYPED')).toBeInTheDocument())
+    render(<HypeSelector appSlug={mockAppSlug} initialVote={null} />)
 
     fireEvent.click(screen.getByText('HYPED'))
 
     await waitFor(() => {
       expect(screen.getByText('HYPED').closest('button')).toBeDisabled()
-      expect(
-        screen.getByText('NOT INTERESTED').closest('button')
-      ).toBeDisabled()
+      expect(screen.getByTitle('Not interested')).toBeDisabled()
     })
   })
 
   it('reverts optimistic update when submission fails', async () => {
     vi.mocked(submitAppInterestAction).mockResolvedValue({
       status: 'error'
-    })
-    render(<HypeSelector appSlug={mockAppSlug} />)
-    await waitFor(() => expect(screen.getByText('HYPED')).toBeInTheDocument())
+    } as any)
+    render(<HypeSelector appSlug={mockAppSlug} initialVote={null} />)
 
-    fireEvent.click(screen.getByText('HYPED'))
-
-    await waitFor(() => {
-      expect(submitAppInterestAction).toHaveBeenCalledWith(mockAppSlug, 'hyped')
-    })
+    const notInterested = screen.getByTitle('Not interested')
+    fireEvent.click(notInterested)
 
     await waitFor(() => {
-      const hypedButton = screen.getByText('HYPED').closest('button')
-      expect(hypedButton).not.toHaveStyle({
-        backgroundColor: 'var(--status-online)'
-      })
+      expect(submitAppInterestAction).toHaveBeenCalled()
+      expect(notInterested).toHaveAttribute('aria-pressed', 'false')
     })
   })
 })
