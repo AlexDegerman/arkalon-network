@@ -26,8 +26,8 @@ vi.mock('next/navigation', () => ({
   useParams: () => ({ number: '42' })
 }))
 
-import MyFeedbackPage from '@/app/feedback/mine/page'
-import MyFeedbackThreadPage from '@/app/feedback/mine/[number]/page'
+import MyFeedbackPage from '@/app/(main)/feedback/mine/page'
+import MyFeedbackThreadPage from '@/app/(main)/feedback/mine/[number]/page'
 
 const thread: FeedbackThread = {
   number: 42,

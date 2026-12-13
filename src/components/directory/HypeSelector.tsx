@@ -1,53 +1,42 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import { ThumbsUp, ThumbsDown, Check } from 'lucide-react'
-import { getAppInterestAction } from '@/app/actions/getAppInterest'
 import { submitAppInterestAction } from '@/app/actions/submitAppInterest'
-
-type Props = {
-  appSlug: string
-}
 
 type VoteState = 'hyped' | 'not_interested' | null
 
-export function HypeSelector({ appSlug }: Props) {
-  const [vote, setVote] = useState<VoteState>(null)
-  const [isPending, startTransition] = useTransition()
-  const [isLoaded, setIsLoaded] = useState(false)
+type Props = {
+  appSlug: string
+  // Undefined while the directory is still loading votes
+  initialVote?: VoteState
+}
 
-  useEffect(() => {
-    let cancelled = false
-    async function load() {
-      const res = await getAppInterestAction(appSlug)
-      if (!cancelled && res.status === 'success') {
-        setVote(res.vote)
-        setIsLoaded(true)
-      }
-    }
-    load()
-    return () => {
-      cancelled = true
-    }
-  }, [appSlug])
+export function HypeSelector({ appSlug, initialVote }: Props) {
+  // Set after a click; until then the loaded vote is shown
+  const [localVote, setLocalVote] = useState<VoteState | undefined>(undefined)
+  const [isPending, startTransition] = useTransition()
+
+  const vote: VoteState =
+    localVote !== undefined ? localVote : (initialVote ?? null)
 
   const handleVote = (newVote: 'hyped' | 'not_interested') => {
     // Toggle off if clicking the already active button
     const nextVote = vote === newVote ? null : newVote
 
-    setVote(nextVote)
+    setLocalVote(nextVote)
 
     startTransition(async () => {
       const res = await submitAppInterestAction(appSlug, nextVote)
       if (res.status !== 'success') {
         // Revert on error
-        setVote(vote)
+        setLocalVote(vote)
       }
     })
   }
 
   // Prevent layout shift while loading initial state
-  if (!isLoaded) {
+  if (initialVote === undefined) {
     return <div className="h-7 w-24" aria-hidden="true" />
   }
 

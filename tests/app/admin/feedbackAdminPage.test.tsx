@@ -28,7 +28,7 @@ vi.mock('@/app/actions/feedbackAdmin', () => ({
   adminReplyAction: vi.fn()
 }))
 
-import FeedbackAdminPage from '@/app/admin/feedback/[number]/page'
+import FeedbackAdminPage from '@/app/(main)/admin/feedback/[number]/page'
 
 const thread: FeedbackThread = {
   number: 42,

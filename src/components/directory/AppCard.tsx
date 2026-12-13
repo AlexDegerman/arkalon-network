@@ -6,7 +6,7 @@ import { GamePreview } from './GamePreview'
 import { CtaButton } from './CtaButton'
 import { HypeSelector } from './HypeSelector'
 import { Play } from 'lucide-react'
-import { ArkalonApp } from '@/types/registry'
+import { ArkalonApp, InterestVote } from '@/types/registry'
 import { TrailerModal } from '../modals/TrailerModal'
 
 type Props = {
@@ -15,6 +15,8 @@ type Props = {
   // Full-row card with the spotlight layout, without the featured badge
   wide?: boolean
   index?: number
+  // Visitor's hype vote; undefined while loading
+  initialVote?: InterestVote | null
 }
 
 const APP_TITLE_STYLES: Record<string, string> = {
@@ -41,7 +43,8 @@ function AppCardInner({
   app,
   featured = false,
   wide = false,
-  index = 0
+  index = 0,
+  initialVote
 }: Props) {
   const isWide = featured || wide
   const [badgeVisible, setBadgeVisible] = useState(false)
@@ -125,7 +128,7 @@ function AppCardInner({
               backgroundColor: 'rgba(0, 0, 0, 0.7)',
               color: '#ffffff',
               backdropFilter: 'blur(8px)',
-              fontFamily: "var(--font-jetbrains-mono), monospace"
+              fontFamily: 'var(--font-jetbrains-mono), monospace'
             }}
           >
             <Play size={10} />
@@ -143,7 +146,7 @@ function AppCardInner({
               className="text-[0.625rem] font-semibold tracking-widest uppercase"
               style={{
                 color: 'var(--status-development)',
-                fontFamily: "var(--font-jetbrains-mono), monospace"
+                fontFamily: 'var(--font-jetbrains-mono), monospace'
               }}
             >
               IN DEVELOPMENT
@@ -240,7 +243,7 @@ function AppCardInner({
             route={app.route}
             onClick={handleCtaClick}
           />
-          <HypeSelector appSlug={app.slug} />
+          <HypeSelector appSlug={app.slug} initialVote={initialVote} />
         </div>
       </div>
       {trailerOpen && app.fullVideoUrl && (

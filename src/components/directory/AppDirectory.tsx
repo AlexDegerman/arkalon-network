@@ -1,11 +1,12 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { PUBLIC_APPS } from '@/lib/registry/apps'
 import { GENRE_FILTERS } from '@/constants/genres'
+import { getAppInterestsAction } from '@/app/actions/getAppInterest'
 import { AppCard } from './AppCard'
 import { DirectoryNav } from './DirectoryNav'
-import { ArkalonApp } from '@/types/registry'
+import { ArkalonApp, InterestVote } from '@/types/registry'
 
 const FEATURED_SLUG = 'labs'
 const SHOW_GENRE_FILTERS: boolean = false
@@ -17,6 +18,30 @@ function hasLandscapeVideo(app: ArkalonApp): boolean {
 
 export function AppDirectory() {
   const [activeCategory, setActiveCategory] = useState<string>('all')
+  // Visitor's hype votes for all cards, undefined while loading
+  const [votes, setVotes] = useState<Record<string, InterestVote> | undefined>(
+    undefined
+  )
+
+  // One lookup for every card instead of one server action per card
+  useEffect(() => {
+    let cancelled = false
+    async function load() {
+      try {
+        const res = await getAppInterestsAction()
+        if (!cancelled) setVotes(res.votes)
+      } catch {
+        if (!cancelled) setVotes({})
+      }
+    }
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const voteFor = (slug: string): InterestVote | null | undefined =>
+    votes === undefined ? undefined : (votes[slug] ?? null)
 
   const counts = useMemo(() => {
     const map: Record<string, number> = {}
@@ -80,7 +105,7 @@ export function AppDirectory() {
                     border: isActive
                       ? '1px solid var(--accent-network)'
                       : '1px solid var(--border-default)',
-                    fontFamily: "var(--font-jetbrains-mono), monospace"
+                    fontFamily: 'var(--font-jetbrains-mono), monospace'
                   }}
                 >
                   <span>{filter.label}</span>
@@ -109,6 +134,7 @@ export function AppDirectory() {
             app={filteredApps.find((a) => a.slug === FEATURED_SLUG)!}
             featured
             index={0}
+            initialVote={voteFor(FEATURED_SLUG)}
           />
         </section>
       )}
@@ -126,6 +152,7 @@ export function AppDirectory() {
               app={app}
               wide={hasLandscapeVideo(app)}
               index={i + 1}
+              initialVote={voteFor(app.slug)}
             />
           ))}
       </section>
@@ -171,7 +198,7 @@ export function AppDirectory() {
               className="text-[0.5625rem] font-semibold tracking-[0.15em]"
               style={{
                 color: 'var(--text-muted)',
-                fontFamily: "var(--font-jetbrains-mono), monospace"
+                fontFamily: 'var(--font-jetbrains-mono), monospace'
               }}
             >
               {stat.label}
