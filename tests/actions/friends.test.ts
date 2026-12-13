@@ -15,7 +15,8 @@ const {
   mockSendMessage,
   mockReportUser,
   mockGetSummary,
-  mockUpsertPresence
+  mockUpsertPresence,
+  mockPoolQuery
 } = vi.hoisted(() => ({
   mockValidateOwnership: vi.fn(),
   mockGetFriends: vi.fn(),
@@ -31,7 +32,8 @@ const {
   mockSendMessage: vi.fn(),
   mockReportUser: vi.fn(),
   mockGetSummary: vi.fn(),
-  mockUpsertPresence: vi.fn()
+  mockUpsertPresence: vi.fn(),
+  mockPoolQuery: vi.fn()
 }))
 
 vi.mock('@/lib/identity/validateOwnership', () => ({
@@ -61,6 +63,10 @@ vi.mock('@/lib/reports', () => ({
 
 vi.mock('@/lib/friendsSummary', () => ({
   getSummary: mockGetSummary
+}))
+
+vi.mock('@/lib/db', () => ({
+  default: { query: mockPoolQuery }
 }))
 
 vi.mock('@/lib/presence', async (importOriginal) => {
@@ -98,6 +104,7 @@ describe('friends hub adapter actions', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockValidateOwnership.mockResolvedValue({ valid: true, coreId: CALLER_ID })
+    mockPoolQuery.mockResolvedValue({ rows: [] })
   })
 
   describe('unauthenticated paths', () => {
