@@ -82,6 +82,22 @@ export const SHOWCASE_APPS: ShowcaseApp[] = [
 
 export const SHOWCASE_INFRA: ShowcaseApp[] = [
   {
+    slug: 'engine',
+    name: 'Arkalon Engine',
+    previewMediaUrl: '/engine-short.mp4',
+    fullVideoUrl: '/engine-long.mp4',
+    screenshotUrl: '/engine-poster.jpg',
+    status: 'online',
+    titleClass: 'text-white',
+    category: '2.5D Game Engine',
+    techDescription:
+      'The shared 2.5D runtime behind the upcoming Arkalon Farms, Tower Defense and Realms. Isometric and top-down projection, a fixed-step simulation clock with interpolation, camera, input, pooled effects and fog of war in one versioned package, with a renderer-free headless core for deterministic server-side replay. The live demo runs up to 500 enemies at once.',
+    stack: ['TypeScript', 'PixiJS v8', 'React 19', 'npm Package'],
+    liveUrl: 'https://engine.rpsleague.fi',
+    repoUrl: 'https://github.com/AlexDegerman/arkalon-engine-showcase',
+    wide: true
+  },
+  {
     slug: 'sentinel',
     name: 'Arkalon Sentinel',
     previewMediaUrl: '/sentinel-showcase.mp4',

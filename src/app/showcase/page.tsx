@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Arkalon Ecosystem Showcase',
     description:
-      'Video demonstrations and architecture showcase of Arkalon Network, RPS League, Arkalon Daily, Arkalon Laboratories, Arkalon Nexus, Arkalon Sentinel and the shared Arkalon Friends package.',
+      'Video demonstrations and architecture showcase of Arkalon Network, RPS League, Arkalon Daily, Arkalon Laboratories, Arkalon Nexus, Arkalon Engine, Arkalon Sentinel and the shared Arkalon Friends package.',
     url: 'https://network.rpsleague.fi/showcase',
     siteName: 'Arkalon Network',
     images: [
@@ -50,10 +50,11 @@ export default function ShowcasePage() {
         </h1>
 
         <p className="text-xs sm:text-sm text-(--text-secondary) max-w-2xl leading-relaxed">
-          Five live production web applications, a private error tracker and a
-          shared UI package, unified by custom cross-subdomain SSO, isolated
-          PostgreSQL databases, real-time Server-Sent Events, deterministic
-          puzzle engines, and BigInt progression math.
+          Five live production web applications plus shared infrastructure: a
+          2.5D game engine, a private error tracker and a shared UI package.
+          Unified by custom cross-subdomain SSO, isolated PostgreSQL databases,
+          real-time Server-Sent Events, deterministic puzzle engines, and BigInt
+          progression math.
         </p>
 
         <p className="mt-3 text-xs text-(--text-muted) max-w-2xl leading-relaxed">
