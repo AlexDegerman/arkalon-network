@@ -6,6 +6,8 @@ The central hub of the Arkalon ecosystem, which I designed, directed and operate
 
 <p align="center">
   <img src="./assets/network-short.gif" width="640" alt="Arkalon Network preview" />
+  <br />
+  <a href="https://network.rpsleague.fi/network-long.mp4">Watch the full walkthrough with sound</a>
 </p>
 
 ## At a glance
