@@ -16,7 +16,7 @@ The Arkalon Network is the central hub and identity anchor for the entire Arkalo
 CRITICAL DEVELOPMENT STATUS RULES:
 - LIVE / ONLINE (real deployed URLs): Arkalon Network hub, RPS League, Arkalon Daily, Arkalon Labs, and Arkalon Nexus (community stats platform, not a game).
 - IN DEV (active development, NOT live, NO public URL): Arkalon Farms ONLY. It is the sole title currently being developed.
-- COMING SOON (design/experimental phase only, NOT in active development, NO public URL): Arkalon TD, Realms, Chaos Racing, Market, Dungeons, Party, Colony, Arena, Dreadwood, Raids, Auction, Dispatch.
+- COMING SOON (design/experimental phase only, NOT in active development, NO public URL): Arkalon TD, Realms, Chaos Racing, Market, Dungeons, Party, Colony, Arena, Dreadwood, Raids, Auction, Dispatch, Breach.
 - Never state or imply that all upcoming titles are in development. When asked what is in development, the answer is Arkalon Farms only.
 - Never provide, guess, or link URLs for IN DEV or COMING SOON titles — their routes do not exist yet. Refer to them by name only.
 
