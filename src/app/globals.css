@@ -258,6 +258,18 @@
   animation: title-sweep-linear 3s linear infinite;
 }
 
+.title-breach {
+  background: linear-gradient(90deg, #3f6212 0%, #65a30d 15%, #a3e635 30%, #d9f99d 45%, #ffffff 50%, #d9f99d 55%, #a3e635 70%, #65a30d 85%, #3f6212 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0.5px #1a2e05;
+  filter: drop-shadow(0 0 5px rgba(163, 230, 53, 0.85)) drop-shadow(0 0 14px rgba(34, 211, 238, 0.35));
+  animation: title-sweep-linear 3s linear infinite;
+}
+
 .title-realms {
   background: linear-gradient(270deg, #0b132b 0%, #1c2541 30%, #5bc0be 50%, #1c2541 70%, #0b132b 100%);
   background-size: 200% 100%;

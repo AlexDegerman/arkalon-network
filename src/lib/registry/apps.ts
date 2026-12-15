@@ -103,6 +103,20 @@ export const REGISTRY: ArkalonApp[] = [
     badge: { type: null, id: 'tower-defense-v1.0' }
   },
   {
+    slug: 'breach',
+    name: 'Arkalon Breach',
+    shortDescription:
+      'Fast wave shooter where you aim every shot. Survive the rift, spend your credits with Arkalon, and come back stronger every wave.',
+    extendedDescription:
+      'A rift has torn open beneath an Arkalon outpost, and you are the Warden holding the line. Aim and fire through 30 short, dense waves of Riftborn, then spend your credits at the Relay on weapons, upgrades and modules. Push a weapon to its limit and pair it with the right module to Overcharge it into a new form. When the horde closes in, call down Arkalon Death Strike. Three bosses stand between you and victory, and six Breach Depths wait for anyone who clears it.',
+    status: 'coming_soon',
+    categories: ['shooter', 'roguelite', 'action', 'arcade'],
+    route: 'https://breach.rpsleague.fi',
+    ctaLabel: 'COMING SOON',
+    public: true,
+    badge: { type: null, id: 'breach-v1.0' }
+  },
+  {
     slug: 'realms',
     name: 'Arkalon Realms',
     shortDescription:

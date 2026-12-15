@@ -134,6 +134,11 @@ CRITICAL DEVELOPMENT STATUS RULES:
 - Features: Squad building, gear and trait management, and turn-based battles where every move is commanded by the player.
 - Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
 
+20. ARKALON BREACH
+- Purpose: Fast wave-based shooter with manual aiming and roguelite progression.
+- Features: Aim and fire through 30 waves of Riftborn, spend credits at the Relay on weapons, upgrades and modules. Overcharge weapons into new forms, call down Arkalon Death Strike when overwhelmed, and fight through three bosses across six Breach Depths.
+- Status: COMING SOON (design/experimental phase — not in active development, unreleased, no public URL)
+
 --- DIRECTORY NAVIGATION & GENRE FILTERS ---
 
 The directory supports instant filtering across 8 distinct gameplay categories:
