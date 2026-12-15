@@ -77,6 +77,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'farms',
     name: 'Arkalon Farms',
+    logoUrl: '/app/farms.svg',
     shortDescription:
       'A cozy farm that keeps growing while you are away. No withering crops, no timers, no pressure.',
     extendedDescription:
@@ -91,6 +92,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'tower-defense',
     name: 'Arkalon TD',
+    logoUrl: '/app/td.svg',
     shortDescription:
       'Roguelite tower defense where every cleared stage hands you a new power card. Build a combo, then watch it explode.',
     extendedDescription:
@@ -105,6 +107,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'breach',
     name: 'Arkalon Breach',
+    logoUrl: '/app/breach.svg',
     shortDescription:
       'Fast wave shooter where you aim every shot. Survive the rift, spend your credits with Arkalon, and come back stronger every wave.',
     extendedDescription:
@@ -119,6 +122,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'realms',
     name: 'Arkalon Realms',
+    logoUrl: '/app/realms.svg',
     shortDescription:
       'Explore a dangerous shared world. Fight, loot, go deeper, and risk losing it all.',
     extendedDescription:
@@ -133,6 +137,7 @@ export const REGISTRY: ArkalonApp[] = [
   {
     slug: 'chaos-racing',
     name: 'Arkalon Chaos Racing',
+    logoUrl: '/app/chaos-racing.svg',
     shortDescription:
       'Physics-fueled arcade racing. Chain stunts, cause chaos, upgrade and go even bigger.',
     extendedDescription:
@@ -143,6 +148,36 @@ export const REGISTRY: ArkalonApp[] = [
     ctaLabel: 'COMING SOON',
     public: true,
     badge: { type: null, id: 'chaos-racing-v1.0' }
+  },
+  {
+    slug: 'colony',
+    name: 'Arkalon Colony',
+    logoUrl: '/app/colony.svg',
+    shortDescription:
+      'Grow a tiny settlement into a sprawling civilization, a few big decisions at a time.',
+    extendedDescription:
+      'Turn a small settlement into a massive civilization without micromanaging a single citizen. Check in, make the big calls on infrastructure and population, and come back later to see what your choices built.',
+    status: 'coming_soon',
+    categories: ['city-builder', 'idle', 'incremental', 'strategy'],
+    route: 'https://colony.rpsleague.fi',
+    ctaLabel: 'COMING SOON',
+    public: true,
+    badge: { type: null, id: 'colony-v1.0' }
+  },
+  {
+    slug: 'dreadwood',
+    name: 'Arkalon Dreadwood',
+    logoUrl: '/app/dreadwood.svg',
+    shortDescription:
+      'Venture into a haunted forest. Push your luck for more loot, or get out while you still can.',
+    extendedDescription:
+      'Explore a mysterious forest that does not want you there. Complete tasks, decide how much of your haul to risk on each expedition, and unlock stronger upgrades and equipment to go deeper next time.',
+    status: 'coming_soon',
+    categories: ['horror', 'exploration', 'incremental', 'survival'],
+    route: 'https://dreadwood.rpsleague.fi',
+    ctaLabel: 'COMING SOON',
+    public: true,
+    badge: { type: null, id: 'dreadwood-v1.0' }
   },
   {
     slug: 'market',
@@ -187,20 +222,6 @@ export const REGISTRY: ArkalonApp[] = [
     badge: { type: null, id: 'party-v1.0' }
   },
   {
-    slug: 'colony',
-    name: 'Arkalon Colony',
-    shortDescription:
-      'Grow a tiny settlement into a sprawling civilization, a few big decisions at a time.',
-    extendedDescription:
-      'Turn a small settlement into a massive civilization without micromanaging a single citizen. Check in, make the big calls on infrastructure and population, and come back later to see what your choices built.',
-    status: 'coming_soon',
-    categories: ['city-builder', 'idle', 'incremental', 'strategy'],
-    route: 'https://colony.rpsleague.fi',
-    ctaLabel: 'COMING SOON',
-    public: true,
-    badge: { type: null, id: 'colony-v1.0' }
-  },
-  {
     slug: 'arena',
     name: 'Arkalon Arena',
     shortDescription:
@@ -213,20 +234,6 @@ export const REGISTRY: ArkalonApp[] = [
     ctaLabel: 'COMING SOON',
     public: true,
     badge: { type: null, id: 'arena-v1.0' }
-  },
-  {
-    slug: 'dreadwood',
-    name: 'Arkalon Dreadwood',
-    shortDescription:
-      'Venture into a haunted forest. Push your luck for more loot, or get out while you still can.',
-    extendedDescription:
-      'Explore a mysterious forest that does not want you there. Complete tasks, decide how much of your haul to risk on each expedition, and unlock stronger upgrades and equipment to go deeper next time.',
-    status: 'coming_soon',
-    categories: ['horror', 'exploration', 'incremental', 'survival'],
-    route: 'https://dreadwood.rpsleague.fi',
-    ctaLabel: 'COMING SOON',
-    public: true,
-    badge: { type: null, id: 'dreadwood-v1.0' }
   },
   {
     slug: 'raids',

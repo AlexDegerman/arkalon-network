@@ -354,15 +354,15 @@
 }
 
 .title-colony {
-  background: linear-gradient(90deg, #5c1d06 0%, #ea580c 25%, #ffedd5 45%, #fed7aa 55%, #f97316 70%, #9a3412 85%, #5c1d06 100%);
+  background: linear-gradient(90deg, #14b8a6 0%, #5eead4 25%, #fef3c7 48%, #fcd34d 65%, #5eead4 85%, #14b8a6 100%);
   background-size: 200% auto;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  -webkit-text-stroke: 0.4px #451a03;
-  filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.75)) drop-shadow(0 0 12px rgba(234, 88, 12, 0.4));
-  animation: title-sweep-linear 3.5s linear infinite;
+  -webkit-text-stroke: 0.4px #134e4a;
+  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.6)) drop-shadow(0 0 14px rgba(252, 211, 77, 0.35));
+  animation: title-sweep-linear 5s linear infinite;
 }
 
 .title-arena {
@@ -377,15 +377,15 @@
 }
 
 .title-dreadwood {
-  background: linear-gradient(90deg, #450a0a 0%, #dc2626 30%, #f87171 50%, #991b1b 70%, #450a0a 100%);
+  background: linear-gradient(90deg, #3f3f46 0%, #71717a 22%, #d4d4d8 42%, #8b8b93 58%, #7f1d1d 80%, #3f3f46 100%);
   background-size: 200% auto;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  -webkit-text-stroke: 0.4px #450a0a;
-  filter: drop-shadow(0 0 4px rgba(220, 38, 38, 0.85)) drop-shadow(0 0 14px rgba(127, 29, 29, 0.6));
-  animation: title-sweep-linear 3.5s linear infinite;
+  -webkit-text-stroke: 0.4px rgba(212, 212, 216, 0.45);
+  filter: drop-shadow(0 0 4px rgba(161, 161, 170, 0.4)) drop-shadow(0 0 14px rgba(185, 28, 28, 0.6));
+  animation: title-sweep-linear 6s linear infinite;
 }
 
 .title-raids {
